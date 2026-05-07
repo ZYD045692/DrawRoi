@@ -1,7 +1,7 @@
 import axios from 'axios'
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios'
 
-export const BASE_URL = 'http://localhost:8080'
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
 const ACCESS_TOKEN_KEY = 'drawroi_user_token'
 const REFRESH_TOKEN_KEY = 'drawroi_user_refresh'
@@ -36,6 +36,12 @@ function processQueue(error: Error | null, token: string | null) {
     }
   })
   failedQueue = []
+}
+
+function clearTokensAndRedirect() {
+  sessionStorage.removeItem(ACCESS_TOKEN_KEY)
+  localStorage.removeItem(REFRESH_TOKEN_KEY)
+  window.location.href = '/'
 }
 
 // 响应拦截器
@@ -73,7 +79,7 @@ request.interceptors.response.use(
       }
       // refresh 失败意味着 session 真正过期
       if (url.includes('/refresh')) {
-        window.dispatchEvent(new CustomEvent('drawroi:session-expired'))
+        clearTokensAndRedirect()
         return Promise.reject(new Error(message))
       }
 
@@ -93,8 +99,7 @@ request.interceptors.response.use(
         const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
 
         if (!refreshToken) {
-          sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-          window.dispatchEvent(new CustomEvent('drawroi:session-expired'))
+          clearTokensAndRedirect()
           return Promise.reject(new Error(message))
         }
 
@@ -103,19 +108,16 @@ request.interceptors.response.use(
           const response = await axios.post(`${BASE_URL}/auth/refresh`, { refreshToken })
           const result = response.data.data
           const newToken = result.token
-          const newRefreshToken = result.refreshToken
 
           sessionStorage.setItem(ACCESS_TOKEN_KEY, newToken)
-          localStorage.setItem(REFRESH_TOKEN_KEY, newRefreshToken)
+          // refreshToken 仅在登录时更新，不清除也不轮换
 
           processQueue(null, newToken)
           originalRequest.headers.Authorization = `Bearer ${newToken}`
           return request(originalRequest)
         } catch (refreshError) {
           processQueue(refreshError as Error, null)
-          sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-          localStorage.removeItem(REFRESH_TOKEN_KEY)
-          window.dispatchEvent(new CustomEvent('drawroi:session-expired'))
+          clearTokensAndRedirect()
           return Promise.reject(refreshError)
         } finally {
           isRefreshing = false

@@ -38,6 +38,11 @@ import { authForm } from '@/views/navbar/auth'
 import { login, register } from '@/api/service'
 import { useMessage } from '@/utils/message'
 
+async function sha256(plain: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain))
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
 const msg = useMessage()
 const { t } = useI18n()
 const authStore = useAuthStore()
@@ -97,6 +102,9 @@ function closeAuthVisible() {
 }
 
 async function handleSubmit() {
+  // 邮箱格式校验
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
   // 根据当前视图执行登录或注册
   if (textState.value) {
     // 登录
@@ -104,8 +112,13 @@ async function handleSubmit() {
       msg.warning('请填写邮箱和密码')
       return
     }
+    if (!emailRegex.test(formData.email)) {
+      msg.warning('邮箱格式不正确')
+      return
+    }
     try {
-      const user = await login({ email: formData.email, password: formData.password })
+      const hashedPassword = await sha256(formData.password)
+      const user = await login({ email: formData.email, password: hashedPassword })
       authStore.signin(user)
       authStore.closeAuthVisible()
       msg.success('登录成功')
@@ -118,12 +131,21 @@ async function handleSubmit() {
       msg.warning('请填写用户名、邮箱和密码')
       return
     }
+    if (!emailRegex.test(formData.email)) {
+      msg.warning('邮箱格式不正确')
+      return
+    }
+    if (formData.password.length < 8) {
+      msg.warning('密码至少8位')
+      return
+    }
     if (formData.password !== formData.confirmPassword) {
       msg.warning('两次输入的密码不一致')
       return
     }
     try {
-      const user = await register({ name: formData.username, email: formData.email, password: formData.password })
+      const hashedPassword = await sha256(formData.password)
+      const user = await register({ name: formData.username, email: formData.email, password: hashedPassword })
       authStore.signin(user)
       authStore.closeAuthVisible()
       msg.success('注册成功')

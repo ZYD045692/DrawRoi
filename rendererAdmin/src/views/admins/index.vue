@@ -121,6 +121,11 @@ import { getAdminList, createAdmin, deleteAdmin } from '@/api/service'
 import { useAdminAuthStore } from '@/stores/adminAuth'
 import type { AdminManagerInfo } from '@/api/model/adminModel'
 
+async function sha256(plain: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain))
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
 const adminAuth = useAdminAuthStore()
 const isSuper = computed(() => adminAuth.adminInfo?.role === 1)
 
@@ -213,10 +218,11 @@ async function handleCreate() {
   await formRef.value.validate(async (valid) => {
     if (!valid) return
     try {
+      const hashedPassword = await sha256(createForm.value.password)
       await createAdmin({
         name: createForm.value.name,
         email: createForm.value.email,
-        password: createForm.value.password,
+        password: hashedPassword,
       })
       ElMessage.success('创建成功')
       showCreate.value = false
@@ -318,7 +324,7 @@ onMounted(fetchAdmins)
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: 999;
 }
 
 .create-container {
@@ -327,7 +333,7 @@ onMounted(fetchAdmins)
   border-radius: 8px;
   box-shadow: 2px 6px rgba(0, 0, 0, 0.1);
   padding: 30px 50px;
-  z-index: 10000;
+  z-index: 1000;
 }
 
 .create-top {

@@ -35,7 +35,7 @@ public class UserService {
                     user.setFirstName(names[0]);
                     user.setLastName(names[1]);
                     user.setEmail(email);
-                    user.setPasswordHash(passwordUtil.hash(password));
+                    user.setPasswordHash(password);
 
                     return Mono.fromCallable(() -> userRepository.save(user))
                             .subscribeOn(Schedulers.boundedElastic())
@@ -125,7 +125,7 @@ public class UserService {
             resp.setEmail(user.getEmail());
             resp.setAvatar(user.getAvatarUrl());
             resp.setToken(jwtUtil.generateToken(user.getId()));
-            resp.setRefreshToken(jwtUtil.generateRefreshToken(user.getId()));
+            resp.setRefreshToken(null);
             return resp;
         }).subscribeOn(Schedulers.boundedElastic());
     }

@@ -41,6 +41,7 @@ export default defineConfig({
     },
   },
   build: {
+    outDir: '../dist/renderer',
     rollupOptions: {
       // Optional: you can define split chunks here or leave it to Vite
     },

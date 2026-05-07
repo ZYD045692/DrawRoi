@@ -1,4 +1,19 @@
 {
+  "scripts": {
+    "install:all": "cd renderer && npm install && cd ../rendererAdmin && npm install",
+    "dev:model": "start \"Model\" /d model .venv\\Scripts\\python.exe api.py",
+    "dev:backend": "start \"Backend\" /d backend cmd /c \"set SPRING_PROFILES_ACTIVE=dev&&mvnw.cmd spring-boot:run\"",
+    "dev:frontend": "start \"User\" /d renderer npm run dev",
+    "dev:admin": "start \"Admin\" /d rendererAdmin npm run dev",
+    "dev": "npm run dev:model && npm run dev:backend && npm run dev:frontend && npm run dev:admin",
+    "build": "cd renderer && npm run build:dev && cd ../rendererAdmin && npm run build:dev && cd ../backend && mvnw package",
+    "build:prd": "cd renderer && npm run build && cd ../rendererAdmin && npm run build && cd ../backend && mvnw package",
+    "preview:model": "start \"Model\" /d model .venv\\Scripts\\python.exe api.py",
+    "preview:backend": "start \"Backend Preview\" /d . java -jar dist/backend/drawroi.jar --spring.profiles.active=dev",
+    "preview:frontend": "start \"User Preview\" /d renderer npm run preview -- --port 5200",
+    "preview:admin": "start \"Admin Preview\" /d rendererAdmin npm run preview -- --port 5201",
+    "preview": "npm run dev:model && npm run preview:backend && npm run preview:frontend && npm run preview:admin"
+  },
   "dependencies": {
     "sharp": "^0.34.5"
   }

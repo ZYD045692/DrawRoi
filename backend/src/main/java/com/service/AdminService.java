@@ -87,7 +87,7 @@ public class AdminService {
             resp.setAvatar(admin.getAvatarUrl());
             resp.setRole(admin.getRole());
             resp.setToken(jwtUtil.generateAdminToken(admin.getId()));
-            resp.setRefreshToken(jwtUtil.generateRefreshToken(admin.getId()));
+            resp.setRefreshToken(null);
             return resp;
         }).subscribeOn(Schedulers.boundedElastic());
     }
@@ -130,8 +130,7 @@ public class AdminService {
     public Mono<PageResult<AdminController.AdminUserInfo>> getUserList(
             int page, int pageSize, String keyword, String sortBy, String sortOrder) {
         return Mono.fromCallable(() -> {
-            Sort sort = Sort.by("desc".equalsIgnoreCase(sortOrder) ? Sort.Direction.DESC : Sort.Direction.ASC,
-                    sortBy != null ? sortBy : "createdAt");
+            Sort sort = Sort.by(Sort.Direction.ASC, "id");
             Pageable pageable = PageRequest.of(page - 1, pageSize, sort);
 
             Page<User> userPage;
@@ -153,9 +152,7 @@ public class AdminService {
             int page, int pageSize, Long userId, String taskType, Integer status,
             String keyword, Long id, String modelName, String sortBy, String sortOrder) {
         return Mono.fromCallable(() -> {
-            Sort sort = Sort.by("desc".equalsIgnoreCase(sortOrder) ? Sort.Direction.DESC : Sort.Direction.ASC,
-                    sortBy != null ? sortBy : "createdAt");
-            Pageable pageable = PageRequest.of(page - 1, pageSize, sort);
+            Pageable pageable = PageRequest.of(page - 1, pageSize, Sort.by(Sort.Direction.DESC, "createdAt"));
 
             String mn = (modelName != null && !modelName.isEmpty()) ? modelName : null;
             Page<Task> taskPage;
@@ -379,7 +376,7 @@ public class AdminService {
     public Mono<PageResult<AdminController.AdminManagerInfo>> getAdminList(
             int page, int pageSize, String keyword) {
         return Mono.fromCallable(() -> {
-            Pageable pageable = PageRequest.of(page - 1, pageSize, Sort.by(Sort.Direction.DESC, "createdAt"));
+            Pageable pageable = PageRequest.of(page - 1, pageSize, Sort.by(Sort.Direction.ASC, "id"));
             Page<AdminUser> adminPage;
             if (keyword != null && !keyword.isEmpty()) {
                 adminPage = adminUserRepository.findByNameContainingOrEmailContaining(keyword, keyword, pageable);
@@ -405,7 +402,7 @@ public class AdminService {
             AdminUser admin = new AdminUser();
             admin.setName(name);
             admin.setEmail(email);
-            admin.setPasswordHash(passwordUtil.hash(password));
+            admin.setPasswordHash(password);
             admin.setRole(0);
             AdminUser saved = adminUserRepository.save(admin);
             return toAdminManagerInfo(saved);

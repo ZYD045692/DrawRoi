@@ -121,6 +121,8 @@
 	</dependencies>
 
 	<build>
+		<directory>../dist/backend</directory>
+		<finalName>drawroi</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

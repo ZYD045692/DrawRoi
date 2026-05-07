@@ -118,6 +118,11 @@ import AppLogo from '@/components/AppLogo.vue'
 import { adminLogin } from '@/api/service'
 import { useAdminAuthStore } from '@/stores/adminAuth'
 
+async function sha256(plain: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain))
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
 const router = useRouter()
 const adminAuth = useAdminAuthStore()
 const loading = ref(false)
@@ -132,9 +137,19 @@ async function handleLogin() {
     ElMessage.warning('请输入邮箱和密码')
     return
   }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(form.email)) {
+    ElMessage.warning('邮箱格式不正确')
+    return
+  }
+  if (form.password.length < 8) {
+    ElMessage.warning('密码至少8位')
+    return
+  }
   loading.value = true
   try {
-    const data = await adminLogin(form)
+    const hashedPassword = await sha256(form.password)
+    const data = await adminLogin({ email: form.email, password: hashedPassword })
     adminAuth.signin(data)
     ElMessage.success('登录成功')
     router.push('/')

@@ -11,34 +11,22 @@ export const useAdminAuthStore = defineStore('adminAuth', () => {
   const adminInfo = ref<AdminAuthInfo | null>(null)
 
   const authReady = new Promise<void>((resolve) => {
-    const accessToken = sessionStorage.getItem(ACCESS_TOKEN_KEY)
-    if (accessToken) {
-      getAdminInfo().then(profile => {
-        const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY) || ''
-        adminInfo.value = { ...profile, token: accessToken, refreshToken }
-        isLoggedIn.value = true
-      }).catch(() => {
-        sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-        localStorage.removeItem(REFRESH_TOKEN_KEY)
-      }).finally(() => resolve())
-    } else {
-      const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
-      if (refreshToken) {
-        refreshAdminToken(refreshToken).then(data => {
-          sessionStorage.setItem(ACCESS_TOKEN_KEY, data.token)
-          localStorage.setItem(REFRESH_TOKEN_KEY, data.refreshToken)
-          return getAdminInfo().then(profile => {
-            adminInfo.value = { ...profile, token: data.token, refreshToken: data.refreshToken }
-            isLoggedIn.value = true
-          })
-        }).catch(() => {
-          sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-          localStorage.removeItem(REFRESH_TOKEN_KEY)
-        }).finally(() => resolve())
-      } else {
-        resolve()
-      }
+    const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
+    if (!refreshToken) {
+      resolve()
+      return
     }
+    refreshAdminToken(refreshToken).then(data => {
+      sessionStorage.setItem(ACCESS_TOKEN_KEY, data.token)
+      // 不更新 refreshToken（仅在登录时更新）
+      return getAdminInfo().then(profile => {
+        adminInfo.value = { ...profile, token: data.token, refreshToken }
+        isLoggedIn.value = true
+      })
+    }).catch(() => {
+      sessionStorage.removeItem(ACCESS_TOKEN_KEY)
+      localStorage.removeItem(REFRESH_TOKEN_KEY)
+    }).finally(() => resolve())
   })
 
   function signin(userData: AdminAuthInfo) {
@@ -53,17 +41,6 @@ export const useAdminAuthStore = defineStore('adminAuth', () => {
     adminInfo.value = null
     sessionStorage.removeItem(ACCESS_TOKEN_KEY)
     localStorage.removeItem(REFRESH_TOKEN_KEY)
-  }
-
-  // 页面关闭前同步 refreshToken 到 localStorage
-  if (typeof window !== 'undefined') {
-    const persistRefreshToken = () => {
-      if (adminInfo.value?.refreshToken) {
-        localStorage.setItem(REFRESH_TOKEN_KEY, adminInfo.value.refreshToken)
-      }
-    }
-    window.addEventListener('beforeunload', persistRefreshToken)
-    window.addEventListener('pagehide', persistRefreshToken)
   }
 
   return {

@@ -131,13 +131,15 @@ pip install -r requirements.txt
 
 ### 后端
 
-修改 `backend/src/main/resources/application.yml` 中的数据库连接信息：
+数据库配置在 `backend/src/main/resources/application-dev.yml` 中，开发环境默认使用 `root/123456`。
 
-```yaml
-spring.datasource:
-  url: jdbc:mysql://localhost:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
-  username: root
-  password: your_password
+生产环境通过环境变量配置：
+
+```bash
+export DB_URL=jdbc:mysql://your-host:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+export DB_USER=root
+export DB_PASSWORD=your_password
+export JWT_SECRET=your-secret-key
 ```
 
 ### 前端
@@ -151,7 +153,7 @@ cd rendererAdmin && npm install
 
 ### 一键启动（Windows）
 
-双击 `start-all.bat`，将依次打开 4 个命令行窗口启动全部服务，按任意键统一停止。
+双击 `start-all.bat` 或运行 `npm run dev`，将依次打开 4 个命令行窗口启动全部服务。
 
 ### 分别启动
 
@@ -160,9 +162,9 @@ cd rendererAdmin && npm install
 cd model
 python api.py                         # → http://localhost:5000
 
-# 终端 2：后端
+# 终端 2：后端（开发模式，热加载）
 cd backend
-./mvnw spring-boot:run                # → http://localhost:8080
+mvnw spring-boot:run -Dspring-boot.run.profiles=dev  # → http://localhost:8080
 
 # 终端 3：用户前端
 cd renderer
@@ -173,18 +175,63 @@ cd rendererAdmin
 npm run dev                           # → http://localhost:5174
 ```
 
+### 构建与预览
+
+```bash
+# 开发模式构建（默认）
+npm run build                         # → dist/
+
+# 生产模式构建
+npm run build:prd                     # → dist/
+
+# 预览构建产物（各开独立窗口）
+npm run preview                       # 后端 JAR :8080 + 前端预览 :5200/:5201
+```
+
 ### 生产部署
 
 ```bash
-# 前端构建
-cd renderer && npm run build          # → dist/
-cd rendererAdmin && npm run build     # → dist/
+# 一键构建（前端 production + 后端 JAR）
+npm run build:prd                     # 产物在 dist/
 
-# 后端打包
-cd backend && ./mvnw package          # → target/drawroi-0.0.1-SNAPSHOT.jar
+# 或分步执行
+cd renderer && npm run build          # → dist/renderer/
+cd rendererAdmin && npm run build     # → dist/rendererAdmin/
+cd backend && mvnw package            # → dist/backend/drawroi.jar
+
+# 启动后端 JAR（生产模式）
+java -jar dist/backend/drawroi.jar --spring.profiles.active=prod
 
 # Nginx 配置参考 nginx.conf
 ```
+
+### 环境配置
+
+项目通过 **环境变量** 和 **构建模式** 区分开发/生产环境：
+
+| 模式 | 命令 | 前端 API 地址 | 后端 Profile | 数据库 |
+|------|------|------|------|------|
+| 开发 | `npm run dev` | `localhost:8080` | dev | `root/123456` 本地 MySQL |
+| 构建（开发） | `npm run build` | `localhost:8080` | dev | 同上 |
+| 构建（生产） | `npm run build:prd` | `api.drawroi.top` | prod | 需设置环境变量 |
+| 预览（生产） | `npm run preview` | `api.drawroi.top` | prod | 需设置环境变量 |
+
+**前端环境变量**（`renderer/.env.*`、`rendererAdmin/.env.*`）：
+
+```
+VITE_API_BASE_URL=http://localhost:8080    # 后端 API 地址
+```
+
+**后端环境变量**（生产环境必设）：
+
+| 变量 | 说明 | 默认值（dev） |
+|------|------|------|
+| `DB_URL` | 数据库 JDBC 连接串 | `localhost:3306/drawroi` |
+| `DB_USER` | 数据库用户名 | `root` |
+| `DB_PASSWORD` | 数据库密码 | `123456` |
+| `JWT_SECRET` | JWT 签名密钥 | `drawroi-dev-secret-key` |
+| `APP_BASE_URL` | 后端公开地址 | `http://localhost:8080` |
+| `MODEL_ENDPOINT_URL` | 模型推理服务地址 | `http://localhost:5000` |
 
 ### 默认管理员
 

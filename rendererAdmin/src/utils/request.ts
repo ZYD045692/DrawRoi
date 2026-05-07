@@ -2,7 +2,7 @@ import axios from 'axios'
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios'
 // ElMessage 由 unplugin-auto-import 自动注入
 
-export const BASE_URL = 'http://localhost:8080'
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
 const ACCESS_TOKEN_KEY = 'drawroi_admin_token'
 const REFRESH_TOKEN_KEY = 'drawroi_admin_refresh'
@@ -39,6 +39,12 @@ function processQueue(error: Error | null, token: string | null) {
   failedQueue = []
 }
 
+function clearTokensAndRedirect() {
+  sessionStorage.removeItem(ACCESS_TOKEN_KEY)
+  localStorage.removeItem(REFRESH_TOKEN_KEY)
+  window.location.href = './#/login'
+}
+
 // 响应拦截器
 request.interceptors.response.use(
   (response) => {
@@ -67,14 +73,14 @@ request.interceptors.response.use(
     if (status === 401) {
       const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean }
 
-      // 不重试 refresh/login 请求本身
       const url = originalRequest.url || ''
-      if (url.includes('/refresh') || url.includes('/login')) {
-        sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-        localStorage.removeItem(REFRESH_TOKEN_KEY)
-        if (!window.location.hash.includes('#/login')) {
-          window.location.href = './#/login'
-        }
+      // login 的 401 是凭证错误，不是 session 过期，拒绝但不清 token
+      if (url.includes('/login')) {
+        return Promise.reject(new Error(message))
+      }
+      // refresh 失败意味着 session 真正过期
+      if (url.includes('/refresh')) {
+        clearTokensAndRedirect()
         return Promise.reject(new Error(message))
       }
 
@@ -94,30 +100,25 @@ request.interceptors.response.use(
         const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
 
         if (!refreshToken) {
-          sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-          window.location.href = './#/login'
+          clearTokensAndRedirect()
           return Promise.reject(new Error(message))
         }
 
         isRefreshing = true
         try {
-          // 用原生 axios 调 refresh，避免拦截器递归
           const response = await axios.post(`${BASE_URL}/admin/refresh`, { refreshToken })
           const result = response.data.data
           const newToken = result.token
-          const newRefreshToken = result.refreshToken
 
           sessionStorage.setItem(ACCESS_TOKEN_KEY, newToken)
-          localStorage.setItem(REFRESH_TOKEN_KEY, newRefreshToken)
+          // refreshToken 仅在登录时更新，不清除也不轮换
 
           processQueue(null, newToken)
           originalRequest.headers.Authorization = `Bearer ${newToken}`
           return request(originalRequest)
         } catch (refreshError) {
           processQueue(refreshError as Error, null)
-          sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-          localStorage.removeItem(REFRESH_TOKEN_KEY)
-          window.location.href = './#/login'
+          clearTokensAndRedirect()
           return Promise.reject(refreshError)
         } finally {
           isRefreshing = false

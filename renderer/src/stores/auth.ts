@@ -16,36 +16,23 @@ export const useAuthStore = defineStore('auth', () => {
 
   // 验证 token 并恢复登录状态
   const authReady = new Promise<void>((resolve) => {
-    const accessToken = sessionStorage.getItem(ACCESS_TOKEN_KEY)
-    if (!accessToken) {
+    const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
+    if (!refreshToken) {
       resolve()
       return
     }
-    getCurrentUser().then(profile => {
-      userInfo.value = profile
-      isLoggedIn.value = true
-    }).catch(() => {
-      tryRefresh()
-    }).finally(() => resolve())
-  })
-
-  async function tryRefresh(): Promise<boolean> {
-    const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
-    if (!refreshToken) return false
-    try {
-      const data = await refreshUserToken(refreshToken)
+    refreshUserToken(refreshToken).then(data => {
       sessionStorage.setItem(ACCESS_TOKEN_KEY, data.token)
-      localStorage.setItem(REFRESH_TOKEN_KEY, data.refreshToken)
-      const profile = await getCurrentUser()
-      userInfo.value = profile
-      isLoggedIn.value = true
-      return true
-    } catch {
+      // 不更新 refreshToken（仅在登录时更新）
+      return getCurrentUser().then(profile => {
+        userInfo.value = profile
+        isLoggedIn.value = true
+      })
+    }).catch(() => {
       sessionStorage.removeItem(ACCESS_TOKEN_KEY)
       localStorage.removeItem(REFRESH_TOKEN_KEY)
-      return false
-    }
-  }
+    }).finally(() => resolve())
+  })
 
   function signin(userData: UserInfo & { token?: string; refreshToken?: string }) {
     isLoggedIn.value = true
@@ -80,24 +67,6 @@ export const useAuthStore = defineStore('auth', () => {
 
   function closeAuthVisible() {
     isAuthVisible.value = false
-  }
-
-  if (typeof window !== 'undefined') {
-    // refresh 失败时静默清除所有状态（不弹窗）
-    window.addEventListener('drawroi:session-expired', () => {
-      signout()
-      message.warning('登录已过期，请重新登录')
-    })
-
-    // 页面关闭前同步 refreshToken 到 localStorage
-    const persistRefreshToken = () => {
-      const rt = localStorage.getItem(REFRESH_TOKEN_KEY)
-      if (rt) {
-        localStorage.setItem(REFRESH_TOKEN_KEY, rt)
-      }
-    }
-    window.addEventListener('beforeunload', persistRefreshToken)
-    window.addEventListener('pagehide', persistRefreshToken)
   }
 
   return {
