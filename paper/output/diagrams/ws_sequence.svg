@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+<style>
+  text { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+</style>
+<defs>
+  <marker id="arrow-solid" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+  </marker>
+  <marker id="arrow-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
+  </marker>
+  <marker id="arrow-ws" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="960" height="620" fill="#ffffff"/>
+<text x="480" y="30" text-anchor="middle" fill="#111827" font-size="16" font-weight="600">WebSocket 实时推送时序图</text>
+<rect x="50" y="60" width="140" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="120" y="84" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="600">用户前端</text>
+<rect x="370" y="60" width="140" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="440" y="84" text-anchor="middle" fill="#166534" font-size="13" font-weight="600">后端业务层</text>
+<rect x="690" y="60" width="140" height="36" rx="6" fill="#faf5ff" stroke="#ede9fe" stroke-width="1.5"/>
+<text x="760" y="84" text-anchor="middle" fill="#6d28d9" font-size="13" font-weight="600">模型推理服务</text>
+<line x1="120" y1="96" x2="120" y2="590" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="440" y1="96" x2="440" y2="590" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="760" y1="96" x2="760" y2="590" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="430" y="100" width="20" height="350" rx="2" fill="#bbf7d0" fill-opacity="0.3" stroke="none"/>
+<path d="M 200,110 L 410,110" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+<rect x="240" y="99" width="90" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="285" y="113" text-anchor="middle" fill="#2563eb" font-size="11">POST /tasks</text>
+<path d="M 410,145 L 230,145" fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+<rect x="250" y="134" width="78" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="289" y="148" text-anchor="middle" fill="#6b7280" font-size="11">taskId</text>
+<path d="M 200,180 L 410,180" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+<rect x="210" y="169" width="132" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="276" y="183" text-anchor="middle" fill="#2563eb" font-size="11">WS /ws/tasks/{id}</text>
+<path d="M 520,215 L 730,215" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+<rect x="560" y="204" width="100" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="610" y="218" text-anchor="middle" fill="#2563eb" font-size="11">HTTP /predict</text>
+<rect x="160" y="240" width="640" height="190" rx="6" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,3"/>
+<rect x="160" y="240" width="140" height="20" rx="4" fill="#94a3b8"/>
+<text x="230" y="254" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">loop  推理过程（多次推送）</text>
+<path d="M 730,275 L 550,275" fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+<rect x="568" y="264" width="72" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="604" y="278" text-anchor="middle" fill="#6b7280" font-size="11">推理结果</text>
+<path d="M 410,310 L 230,310" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-ws)"/>
+<rect x="240" y="299" width="110" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="295" y="313" text-anchor="middle" fill="#ea580c" font-size="11">WebSocket 进度推送</text>
+<text x="295" y="338" text-anchor="middle" fill="#9ca3af" font-size="14">. . . . . . . . .</text>
+<text x="604" y="338" text-anchor="middle" fill="#9ca3af" font-size="14">. . . . . . . . .</text>
+<path d="M 410,360 L 230,360" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-ws)"/>
+<rect x="240" y="349" width="110" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="295" y="363" text-anchor="middle" fill="#ea580c" font-size="11">WebSocket 进度推送</text>
+<path d="M 730,395 L 550,395" fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+<rect x="578" y="384" width="60" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="608" y="398" text-anchor="middle" fill="#6b7280" font-size="11">完成</text>
+<path d="M 410,440 L 230,440" fill="none" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-ws)"/>
+<rect x="248" y="429" width="90" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="293" y="443" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="600">COMPLETED</text>
+<path d="M 230,475 L 410,475" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow-dashed)"/>
+<rect x="262" y="464" width="54" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="289" y="478" text-anchor="middle" fill="#6b7280" font-size="11">断开连接</text>
+<rect x="700" y="540" width="180" height="70" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="710" y="558" fill="#111827" font-size="11" font-weight="600">图例</text>
+<line x1="710" y1="573" x2="740" y2="573" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+<text x="748" y="577" fill="#6b7280" font-size="11">请求 / 建立连接</text>
+<line x1="710" y1="590" x2="740" y2="590" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-ws)"/>
+<text x="748" y="594" fill="#6b7280" font-size="11">WebSocket 推送</text>
+<line x1="710" y1="607" x2="740" y2="607" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+<text x="748" y="611" fill="#6b7280" font-size="11">返回 / 断开</text>
+</svg>

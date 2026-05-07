@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d97757"/>
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7b8b5c"/>
+    </marker>
+    <marker id="arrowC" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8c6f5a"/>
+    </marker>
+    <marker id="arrowE" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#b45309"/>
+    </marker>
+    <marker id="arrowF" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#9a6fb0"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d97757"/>
+    </marker>
+    <marker id="arrowH" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8f8a80"/>
+    </marker>
+    <style>
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }
+    .title { font-size: 24px; font-weight: 700; fill: #141413; }
+    .subtitle { font-size: 13px; font-weight: 500; fill: #8f8a80; }
+    .section { font-size: 13px; font-weight: 700; fill: #8b7355; letter-spacing: 1.4px; }
+    .section-sub { font-size: 12px; font-weight: 500; fill: #b4aba0; }
+    .node-title { font-size: 18px; font-weight: 700; fill: #141413; }
+    .node-sub { font-size: 12px; font-weight: 500; fill: #6b6257; }
+    .node-type { font-size: 11px; font-weight: 700; fill: #a29a8f; letter-spacing: 0.08em; }
+    .arrow-label { font-size: 12px; font-weight: 600; fill: #6b6257; }
+    .legend { font-size: 12px; font-weight: 500; fill: #6b6257; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #a29a8f; }
+    </style>
+  </defs>
+  <rect width="1200.0" height="520.0" fill="#f8f6f3"/>
+  <text x="600.0" y="56" text-anchor="middle" class="title">Technology Roadmap</text>
+  <text x="600.0" y="82" text-anchor="middle" class="subtitle">DrawROI full-stack development lifecycle</text>
+  <path d="M 190.0,235.0 L 220.0,235.0" fill="none" stroke="#8c6f5a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+  <path d="M 350.0,235.0 L 380.0,235.0" fill="none" stroke="#8c6f5a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+  <path d="M 510.0,235.0 L 540.0,235.0" fill="none" stroke="#8c6f5a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+  <path d="M 670.0,235.0 L 700.0,235.0" fill="none" stroke="#8c6f5a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+  <path d="M 830.0,235.0 L 860.0,235.0" fill="none" stroke="#8c6f5a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+  <path d="M 990.0,235.0 L 1020.0,235.0" fill="none" stroke="#8c6f5a" stroke-width="2.0" marker-end="url(#arrowC)"/>
+  <rect x="60.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#e9f1fb" stroke="#8c6f5a" stroke-width="1.8"/>
+  <text x="125.0" y="218.0" text-anchor="middle" class="node-type">collection</text>
+  <text x="125.0" y="241.0" text-anchor="middle" class="node-title">Data Prep</text>
+  <rect x="220.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#f7ecda" stroke="#d0b893" stroke-width="1.8"/>
+  <text x="285.0" y="218.0" text-anchor="middle" class="node-type">calibration</text>
+  <text x="285.0" y="241.0" text-anchor="middle" class="node-title">Preprocess</text>
+  <rect x="380.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#f7ecda" stroke="#d0b893" stroke-width="1.8"/>
+  <text x="445.0" y="218.0" text-anchor="middle" class="node-type">BIT/Transformer</text>
+  <text x="445.0" y="241.0" text-anchor="middle" class="node-title">Model Build</text>
+  <rect x="540.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#c8e4db" stroke="#8c6f5a" stroke-width="1.8"/>
+  <text x="605.0" y="218.0" text-anchor="middle" class="node-type">TensorBoard</text>
+  <text x="605.0" y="241.0" text-anchor="middle" class="node-title">Training</text>
+  <rect x="700.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#c8e4db" stroke="#8c6f5a" stroke-width="1.8"/>
+  <text x="765.0" y="218.0" text-anchor="middle" class="node-type">F1-score</text>
+  <text x="765.0" y="241.0" text-anchor="middle" class="node-title">Evaluation</text>
+  <rect x="860.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#f4e4c1" stroke="#8c6f5a" stroke-width="1.8"/>
+  <text x="925.0" y="218.0" text-anchor="middle" class="node-type">Docker</text>
+  <text x="925.0" y="241.0" text-anchor="middle" class="node-title">Deployment</text>
+  <rect x="1020.0" y="200.0" width="130.0" height="70.0" rx="10.0" fill="#e9f1fb" stroke="#8c6f5a" stroke-width="1.8"/>
+  <text x="1085.0" y="218.0" text-anchor="middle" class="node-type">portal</text>
+  <text x="1085.0" y="241.0" text-anchor="middle" class="node-title">Application</text>
+</svg>

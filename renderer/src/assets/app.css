@@ -1,0 +1,44 @@
+:root {
+  --navbar-height: 90px;
+  --navbar-home-font-color: rgb(0, 0, 0);
+  --navbar-font-color: rgba(250, 250, 250, 0.8);
+  --navbar-font-family: neue-haas-grotesk-text, sans-serif;
+  --navbar-font-size: 16px;
+  --navbar-font-weight: 500;
+  --navbar-title-font-color-to-left: linear-gradient(to left, #f9f9f9, #e6e6e6, #c2c2c2);
+  --navbar-title-font-color-to-right: linear-gradient(to right, #f9f9f9, #e6e6e6, #c2c2c2);
+  /* maincontent */
+
+  --main-content-title-color-left: linear-gradient(to right, #f9f9f9, #e6e6e6, #c2c2c2);
+  --main-content-title-color-right: linear-gradient(to right, #f9f9f9, #e6e6e6, #c2c2c2);
+  --main-content-title-color: var(--main-content-title-color-right);
+  --main-content-subtitle-color: rgb(156, 163, 175);
+  --muted-white: rgb(250, 250, 250);
+  --muted-grey: rgb(153, 153, 161);
+  --edit-threshold-detect-color: linear-gradient(to left, #f9f9f9, #e6e6e6, #c2c2c2);
+
+  /* css 动画属性 */
+  --move-animation: transform 1.25s ease, border-radius 1.25s ease;
+  --animation-7s: .7s cubic-bezier(0.23, 1, 0.32, 1);
+  --animation-5s: .5s cubic-bezier(0.23, 1, 0.32, 1);
+  --animation-3s: .35s cubic-bezier(0.23, 1, 0.32, 1);
+  --gray-box-shadow-0: 0 0 8px 3px rgba(182, 181, 182, 0.9);
+  --gray-box-shadow-1: 0 0 5px 1px rgba(16, 16, 16, 0.5);
+}
+
+@font-face {
+  font-family: "CustomCodeFont";
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+  width: 0;
+}

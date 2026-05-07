@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+<style>text{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<defs>
+<marker id="a-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#2563eb"/>
+</marker>
+<marker id="a-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#ea580c"/>
+</marker>
+<marker id="a-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#059669"/>
+</marker>
+</defs>
+<rect width="960" height="600" fill="#ffffff"/>
+<text x="480" y="36" text-anchor="middle" fill="#111827" font-size="18" font-weight="600">文件存储数据流图</text>
+<rect x="40" y="80" width="200" height="480" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="50" y="102" fill="#64748b" font-size="11" font-weight="600">数据源</text>
+<rect x="340" y="80" width="280" height="480" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="350" y="102" fill="#64748b" font-size="11" font-weight="600">处理层</text>
+<rect x="720" y="80" width="200" height="480" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="730" y="102" fill="#64748b" font-size="11" font-weight="600">文件存储</text>
+<rect x="60" y="120" width="160" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="140" y="150" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="600">用户前端上传</text>
+<rect x="60" y="200" width="160" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="140" y="230" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="600">ZIP 批量上传</text>
+<rect x="60" y="380" width="160" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="140" y="410" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="600">前端访问</text>
+<rect x="370" y="120" width="220" height="55" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="480" y="143" text-anchor="middle" fill="#166534" font-size="13" font-weight="600">FileService</text>
+<text x="480" y="163" text-anchor="middle" fill="#6b7280" font-size="11">WebP 转换 · 目录存储</text>
+<rect x="370" y="210" width="220" height="55" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="480" y="233" text-anchor="middle" fill="#166534" font-size="13" font-weight="600">TaskService</text>
+<text x="480" y="253" text-anchor="middle" fill="#6b7280" font-size="11">ZIP 解压 · 文件配对</text>
+<rect x="370" y="295" width="220" height="55" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="480" y="318" text-anchor="middle" fill="#166534" font-size="13" font-weight="600">TaskSimulator</text>
+<text x="480" y="338" text-anchor="middle" fill="#6b7280" font-size="11">读取影像 · 写入结果</text>
+<rect x="370" y="380" width="220" height="55" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="480" y="403" text-anchor="middle" fill="#166534" font-size="13" font-weight="600">WebFlux 静态资源</text>
+<text x="480" y="423" text-anchor="middle" fill="#6b7280" font-size="11">/pictures/** → file:系统</text>
+<rect x="740" y="120" width="160" height="45" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+<text x="820" y="147" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="600">/pictures/opt/</text>
+<text x="820" y="160" text-anchor="middle" fill="#d97706" font-size="10">光学影像</text>
+<rect x="740" y="180" width="160" height="45" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+<text x="820" y="207" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="600">/pictures/sar/</text>
+<text x="820" y="220" text-anchor="middle" fill="#d97706" font-size="10">SAR影像</text>
+<rect x="740" y="260" width="160" height="45" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+<text x="820" y="287" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="600">/pictures/result/</text>
+<text x="820" y="300" text-anchor="middle" fill="#d97706" font-size="10">变化掩码</text>
+<rect x="740" y="320" width="160" height="45" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+<text x="820" y="347" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="600">/pictures/heatmap/</text>
+<text x="820" y="360" text-anchor="middle" fill="#d97706" font-size="10">热力图</text>
+<rect x="740" y="400" width="160" height="45" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+<text x="820" y="427" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="600">uploads/temp/</text>
+<text x="820" y="440" text-anchor="middle" fill="#d97706" font-size="10">临时文件</text>
+<rect x="740" y="460" width="160" height="45" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+<text x="820" y="487" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="600">uploads/batch/</text>
+<text x="820" y="500" text-anchor="middle" fill="#d97706" font-size="10">批量打包</text>
+<path d="M 220,145 L 370,145" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<rect x="255" y="137" width="36" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="273" y="150" text-anchor="middle" fill="#2563eb" font-size="10">上传</text>
+<path d="M 220,225 L 370,225" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<rect x="255" y="217" width="36" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="273" y="230" text-anchor="middle" fill="#2563eb" font-size="10">上传</text>
+<path d="M 590,133 L 740,133" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<rect x="630" y="125" width="36" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="648" y="138" text-anchor="middle" fill="#059669" font-size="10">写入</text>
+<path d="M 590,200 L 740,200" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<path d="M 740,142 L 680,142 L 680,322 L 590,322" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a-orange)"/>
+<rect x="640" y="225" width="36" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="658" y="238" text-anchor="middle" fill="#ea580c" font-size="10">读取</text>
+<path d="M 590,322 L 680,322 L 680,282 L 740,282" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<path d="M 590,322 L 680,322 L 680,342 L 740,342" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<path d="M 590,237 L 680,237 L 680,422 L 740,422" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<path d="M 220,405 L 370,405" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<rect x="255" y="397" width="36" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="273" y="410" text-anchor="middle" fill="#2563eb" font-size="10">请求</text>
+<path d="M 590,407 L 660,407 L 660,467 L 740,467" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<rect x="40" y="520" width="220" height="70" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="538" fill="#111827" font-size="11" font-weight="600">图例</text>
+<line x1="50" y1="553" x2="80" y2="553" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a-blue)"/>
+<text x="86" y="557" fill="#6b7280" font-size="11">上传 / 请求</text>
+<line x1="50" y1="568" x2="80" y2="568" stroke="#059669" stroke-width="1.5" marker-end="url(#a-green)"/>
+<text x="86" y="572" fill="#6b7280" font-size="11">写入</text>
+<line x1="50" y1="583" x2="80" y2="583" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a-orange)"/>
+<text x="86" y="587" fill="#6b7280" font-size="11">读取</text>
+</svg>
