@@ -21,7 +21,7 @@ public class AppConfig {
     private String uploadPath = "uploads";
     private String picturesPath = "pictures";
     private String tempPath = "uploads/temp";
-    private String batchPath = "uploads/batch";
+    private String batchPath = "uploads/temp";
     private long maxFileSize = 20 * 1024 * 1024L;
     private long maxBatchZipSize = 500 * 1024 * 1024L;
     private long maxAvatarSize = 5 * 1024 * 1024L;

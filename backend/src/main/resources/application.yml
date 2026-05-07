@@ -34,7 +34,7 @@ app:
   upload-path: uploads
   pictures-path: pictures
   temp-path: uploads/temp
-  batch-path: uploads/batch
+  batch-path: uploads/temp
 
 jwt:
   secret: ${JWT_SECRET:drawroi-default-secret-key-for-testing-only}

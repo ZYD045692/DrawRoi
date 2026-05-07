@@ -119,11 +119,18 @@ const selectedModelValue = computed({
 
 const filesCount = ref(0)
 
+/** 允许的压缩包 MIME 类型 */
+const ALLOWED_ZIP_TYPES = ['application/zip', 'application/x-zip-compressed']
+
 /**
  * 处理压缩包上传变化
  */
 const handleZipChange = async (uploadFile: UploadFile) => {
   if (!uploadFile.raw) return
+  if (!ALLOWED_ZIP_TYPES.includes(uploadFile.raw.type)) {
+    msg.error('仅支持 ZIP 格式的压缩包')
+    return
+  }
 
   try {
     const zip = await JSZip.loadAsync(uploadFile.raw)

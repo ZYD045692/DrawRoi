@@ -8,6 +8,7 @@
       <div class="upload-row">
         <!-- 光学图像上传组件 -->
         <el-upload class="custom-upload" drag action="#" :auto-upload="false" :show-file-list="false"
+          accept=".jpg,.jpeg,.png,.tif,.tiff,.webp"
           @change="(file: UploadFile) => handleImageChange(file, 'opt')">
           <div class="upload-content">
             <div class="upload-label">{{ t('editPage.optLabel') }}</div>
@@ -32,6 +33,7 @@
 
         <!-- SAR图像上传组件 -->
         <el-upload class="custom-upload" drag action="#" :auto-upload="false" :show-file-list="false"
+          accept=".jpg,.jpeg,.png,.tif,.tiff,.webp"
           @change="(file: UploadFile) => handleImageChange(file, 'sar')">
           <div class="upload-content">
             <div class="upload-label">{{ t('editPage.sarLabel') }}</div>
@@ -89,6 +91,7 @@ import { Upload, Delete, Aim } from '@element-plus/icons-vue'
 import type { UploadFile } from 'element-plus'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { message } from '@/utils/message'
 
 // Props 定义
 const props = defineProps<{
@@ -135,10 +138,19 @@ const selectedModelValue = computed({
   set: (value) => emit('update:selectedModel', value)
 })
 
+/** 支持的图片格式 */
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/tiff', 'image/webp']
+const MAX_FILE_SIZE = 20 * 1024 * 1024
+
 // 处理检测按钮点击
 const handleDetect = () => {
   emit('detect')
 }
+
+/**
+ * 检测图片格式是否合法
+ */
+const isValidImage = (file: File) => ALLOWED_IMAGE_TYPES.includes(file.type)
 
 /**
  * 处理图像上传变化
@@ -146,16 +158,23 @@ const handleDetect = () => {
  * @param type 图像类型：'opt'（光学）或 'sar'（SAR）
  */
 const handleImageChange = (file: UploadFile, type: 'opt' | 'sar') => {
-  if (file.raw) {
-    // 创建图像预览URL
-    const objectUrl = URL.createObjectURL(file.raw)
-    if (type === 'opt') {
-      emit('update:optImagePreview', objectUrl)
-      emit('update:optFile', file.raw)
-    } else {
-      emit('update:sarImagePreview', objectUrl)
-      emit('update:sarFile', file.raw)
-    }
+  if (!file.raw) return
+  if (!isValidImage(file.raw)) {
+    message.error('仅支持 JPG、PNG、TIF 或 WebP 格式的图片')
+    return
+  }
+  if (file.raw.size > MAX_FILE_SIZE) {
+    message.error('文件大小不能超过 20MB')
+    return
+  }
+  // 创建图像预览URL
+  const objectUrl = URL.createObjectURL(file.raw)
+  if (type === 'opt') {
+    emit('update:optImagePreview', objectUrl)
+    emit('update:optFile', file.raw)
+  } else {
+    emit('update:sarImagePreview', objectUrl)
+    emit('update:sarFile', file.raw)
   }
 }
 

@@ -39,7 +39,11 @@ app = Flask(__name__)
 
 WEIGHTS_DIR = os.path.join(os.path.dirname(__file__), "predict_weights")
 TMP_DIR = os.path.join(os.path.dirname(__file__), "tmp")
+RESULT_DIR = os.path.join(TMP_DIR, "result")
+HEATMAP_DIR = os.path.join(TMP_DIR, "heatmap")
 os.makedirs(TMP_DIR, exist_ok=True)
+os.makedirs(RESULT_DIR, exist_ok=True)
+os.makedirs(HEATMAP_DIR, exist_ok=True)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -310,18 +314,14 @@ def predict_batch_by_model(model_name):
         return jsonify({"code": 400, "message": "缺少 zip_file 文件"}), 400
 
     tmp_id = str(uuid.uuid4())
-    upload_zip_path = os.path.join(TMP_DIR, f"{tmp_id}_upload.zip")
     extract_dir = os.path.join(TMP_DIR, tmp_id)
-    result_dir = os.path.join(extract_dir, "result")
-    heatmap_dir = os.path.join(extract_dir, "heatmap")
-    os.makedirs(result_dir, exist_ok=True)
-    os.makedirs(heatmap_dir, exist_ok=True)
+    os.makedirs(extract_dir, exist_ok=True)
 
     try:
         file = request.files["zip_file"]
-        file.save(upload_zip_path)
+        file.save(os.path.join(TMP_DIR, f"{tmp_id}_upload.zip"))
 
-        with zipfile.ZipFile(upload_zip_path, 'r') as zf:
+        with zipfile.ZipFile(os.path.join(TMP_DIR, f"{tmp_id}_upload.zip"), 'r') as zf:
             zf.extractall(extract_dir)
 
         a_dir, b_dir = find_ab_dirs(extract_dir)
@@ -362,22 +362,21 @@ def predict_batch_by_model(model_name):
         pred_all = pred.cpu()
         prob_all = prob.cpu()
 
-        # 保存 mask 和 heatmap
+        # 保存 mask 和 heatmap 到磁盘
         for i, name in enumerate(valid_names):
             mask_np = postprocess_prediction(pred_all[i])
             Image.fromarray(mask_np, mode="L").save(
-                os.path.join(result_dir, f"{name}.webp"))
-
+                os.path.join(RESULT_DIR, f"{name}.webp"))
             prob_to_heatmap_png(prob_all[i].numpy(),
-                                os.path.join(heatmap_dir, f"{name}.webp"))
+                                os.path.join(HEATMAP_DIR, f"{name}.webp"))
 
-        # 打包 result + heatmap 为 ZIP 返回
+        # 打包 result + heatmap 为 ZIP
         result_zip_path = os.path.join(TMP_DIR, f"{tmp_id}_result.zip")
         with zipfile.ZipFile(result_zip_path, 'w', zipfile.ZIP_DEFLATED) as zf:
-            for fname in os.listdir(result_dir):
-                zf.write(os.path.join(result_dir, fname), arcname=f"result/{fname}")
-            for fname in os.listdir(heatmap_dir):
-                zf.write(os.path.join(heatmap_dir, fname), arcname=f"heatmap/{fname}")
+            for fname in os.listdir(RESULT_DIR):
+                zf.write(os.path.join(RESULT_DIR, fname), arcname=f"result/{fname}")
+            for fname in os.listdir(HEATMAP_DIR):
+                zf.write(os.path.join(HEATMAP_DIR, fname), arcname=f"heatmap/{fname}")
 
         return send_file(
             result_zip_path,
@@ -389,6 +388,26 @@ def predict_batch_by_model(model_name):
     except Exception as e:
         return jsonify({"code": 500, "message": f"批量推理失败: {str(e)}"}), 500
     finally:
+        # 清理临时文件
+        import shutil
+        for path in [os.path.join(TMP_DIR, f"{tmp_id}_upload.zip"), extract_dir]:
+            try:
+                if os.path.isfile(path):
+                    os.remove(path)
+                elif os.path.isdir(path):
+                    shutil.rmtree(path)
+            except Exception:
+                pass
+        for fname in os.listdir(RESULT_DIR):
+            try:
+                os.remove(os.path.join(RESULT_DIR, fname))
+            except Exception:
+                pass
+        for fname in os.listdir(HEATMAP_DIR):
+            try:
+                os.remove(os.path.join(HEATMAP_DIR, fname))
+            except Exception:
+                pass
         unload_model(model_name)
 
 

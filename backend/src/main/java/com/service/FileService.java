@@ -288,7 +288,7 @@ public class FileService {
     public Mono<Void> deleteTaskFiles(Long taskId) {
         return Mono.fromRunnable(() -> {
             try {
-                // 删除 uploads/batch/{taskId}/
+                // 删除 uploads/temp/{taskId}/
                 Path batchDir = getBatchBasePath().resolve(String.valueOf(taskId));
                 FileUtil.deleteDirectory(batchDir);
 
