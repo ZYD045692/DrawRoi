@@ -4,67 +4,40 @@
 
 ## 整体架构
 
-```
-                      ┌─────────────────────┐
-                      │      MySQL 8.0       │
-                      │   (localhost:3306)   │
-                      └──────────┬──────────┘
-                                 │ JDBC
-            ┌────────────────────┼────────────────────┐
-            │                    ▼                    │
-┌───────────┴───────────┐  ┌─────────────┐  ┌────────┴──────────┐
-│  `renderer/`          │  │  `backend/`  │  │  `rendererAdmin/`  │
-│  Vue 3 用户前端 :5173  │──│  Spring Boot │──│  Vue 3 管理前端     │
-│  无登录守卫            │  │  WebFlux     │  │  :5174             │
-│                        │  │  :8080       │  │  需登录守卫         │
-└────────────────────────┘  └──────┬───────┘  └───────────────────┘
-                                   │ HTTP multipart
-                                   │ /predict/{model}/single
-                                   │ /predict/{model}/batch
-                                   ▼
-                         ┌─────────────────────┐
-                         │  `model/api.py`      │
-                         │  Flask + PyTorch     │
-                         │  :5000               │
-                         │  BIT/DSIFN/DTCDSCN…  │
-                         └─────────────────────┘
+```mermaid
+flowchart TB
+    mysql[("MySQL 8.0 (localhost:3306)")]
+    renderer["renderer/ — Vue 3 用户前端 :5173"]
+    backend["backend/ — Spring Boot WebFlux :8080"]
+    admin["rendererAdmin/ — Vue 3 管理前端 :5174"]
+    model["model/api.py — Flask + PyTorch :5000<br/>BIT/DSIFN/DTCDSCN…"]
+
+    mysql -->|JDBC| backend
+    renderer <--> backend
+    admin <--> backend
+    backend -->|HTTP multipart /predict/...| model
 ```
 
 ## 目录结构
 
-```
-drawRoi/
-├── `renderer/`                # 用户前端 (Vue 3 + Element Plus + Pinia)
-│   ├── src/views/             # 首页、单图检测、批量检测、控制台、任务历史
-│   ├── src/stores/auth.ts     # JWT 登录态管理
-│   ├── src/api/service.ts     # 后端 API 调用封装
-│   ├── src/i18n/              # 中英文国际化
-│   └── src/utils/message.ts   # 统一消息管理（3 秒去重）
-├── `rendererAdmin/`           # 管理前端 (Vue 3 + Element Plus + ECharts)
-│   ├── src/views/             # 登录、仪表盘、用户/任务/标记/模型/管理员管理
-│   ├── src/stores/adminAuth.ts # 管理员 JWT 登录态
-│   └── ...
-├── `backend/drawroi/`         # Spring Boot 4.0.3 WebFlux 后端
-│   ├── src/main/java/com/
-│   │   ├── controller/        # 7 个 REST Controller
-│   │   ├── service/           # 业务逻辑（含 InferenceService 调用 Flask）
-│   │   ├── filter/            # JWT 认证 WebFilter
-│   │   ├── ws/                # WebSocket 任务进度推送
-│   │   └── entity/vo/         # VO/DTO 响应模型
-│   └── src/main/resources/application.yml
-├── `model/`                   # PyTorch 推理 + 训练
-│   ├── api.py                 # Flask 推理服务（单图 + 批量，端口 5000）
-│   ├── models/                # 7 种变化检测网络实现
-│   ├── train.py               # 训练脚本（YAML 配置驱动）
-│   ├── predict_weights/       # 推理权重（按模型分目录）
-│   └── utils/                 # 数据加载、损失函数、评估指标
-├── `scripts/`                 # 独立启动批处理（分模块启动）
-├── `paper/`                   # 毕业设计说明书生成工具（Markdown → Word）
-├── `others/`                  # Logo、背景图等静态资源
-├── `nginx.conf`               # Nginx 生产配置（SSL + 反向代理）
-├── `deploy.sh`                # Linux 部署脚本
-├── `start-all.bat`            # Windows 一键启动脚本
-└── `README.md`                # 本文件
+```mermaid
+flowchart LR
+    subgraph drawRoi/
+        R["renderer/<br/>用户前端 Vue 3"]
+        RA["rendererAdmin/<br/>管理前端 Vue 3"]
+        B["backend/<br/>Spring Boot WebFlux"]
+        M["model/<br/>PyTorch 推理 + 训练"]
+        S["scripts/<br/>启动批处理"]
+        P["paper/<br/>毕设说明书"]
+        O["others/<br/>Logo、背景图"]
+        N["nginx.conf"]
+        D["deploy.sh"]
+        SB["start-all.bat"]
+    end
+
+    B --> R
+    B --> RA
+    B --> M
 ```
 
 ## 技术栈总览
@@ -141,7 +114,7 @@ drawRoi/
 CREATE DATABASE drawroi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-后端使用 `spring.jpa.hibernate.ddl-auto: update` 自动建表/更新结构，首次启动即可完成表初始化。手动建表可参考 `backend/drawroi/db/schema.sql`。
+后端使用 `spring.jpa.hibernate.ddl-auto: update` 自动建表/更新结构，首次启动即可完成表初始化。手动建表可参考 `backend/db/schema.sql`。
 
 ### 模型服务
 
@@ -158,7 +131,7 @@ pip install -r requirements.txt
 
 ### 后端
 
-修改 `backend/drawroi/src/main/resources/application.yml` 中的数据库连接信息：
+修改 `backend/src/main/resources/application.yml` 中的数据库连接信息：
 
 ```yaml
 spring.datasource:
@@ -188,7 +161,7 @@ cd model
 python api.py                         # → http://localhost:5000
 
 # 终端 2：后端
-cd backend/drawroi
+cd backend
 ./mvnw spring-boot:run                # → http://localhost:8080
 
 # 终端 3：用户前端
@@ -208,7 +181,7 @@ cd renderer && npm run build          # → dist/
 cd rendererAdmin && npm run build     # → dist/
 
 # 后端打包
-cd backend/drawroi && ./mvnw package  # → target/drawroi-0.0.1-SNAPSHOT.jar
+cd backend && ./mvnw package          # → target/drawroi-0.0.1-SNAPSHOT.jar
 
 # Nginx 配置参考 nginx.conf
 ```

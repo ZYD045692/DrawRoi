@@ -69,7 +69,7 @@ DrawROI 是一个面向遥感影像智能解译的**变化检测全栈平台**�
 | `/marks` | 标记管理 | 集中管理标记记录、缩略图预览、批量下载 |
 | `/models` | 模型管理 | AI 模型增删改查、启用/禁用、推理地址配置 |
 
-### 3. 后端 — `backend/drawroi/`
+### 3. 后端 — `backend/`
 
 **Spring Boot 4.0.3 WebFlux** 响应式后端（Java 21），采用 Reactor 异步非阻塞模型处理高并发，Spring Data JPA 完成 MySQL ORM 映射。
 
