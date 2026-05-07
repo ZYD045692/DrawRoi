@@ -1,0 +1,59 @@
+[project]
+name = "drawRoi-model"
+version = "0.1.0"
+description = "Change detection & ROI drawing model"
+requires-python = ">=3.11,<3.13"  # 明确版本范围
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=2.0",
+  "pillow>=12.0",
+  "torch>=2.5",
+  "torchvision>=0.20",
+  "scikit-learn>=1.8",
+  "scipy>=1.17",
+  "tqdm>=4.67",
+  "jinja2>=3.1",
+  "networkx>=3.6",
+  "sympy>=1.13",
+  "typing-extensions>=4.15",
+  "torchsummary>=1.5.1",
+  "pandas>=3.0.1",
+  "ipykernel>=7.2.0",
+  "setuptools<82.0.0",
+  "tensorboard>=2.20.0",
+  "pyyaml>=6.0.3",
+  "polars>=1.39.3",
+  "einops>=0.8.2",
+  "flask>=3.0",
+  "requests>=2.33.1",
+  "matplotlib>=3.10.8",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
+exclude = ["data", "models", "logs", "weights"]
+
+[tool.uv]
+# 默认索引：清华源（用于所有通用包）
+index-url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+# 索引策略：从所有索引选择最佳版本
+index-strategy = "unsafe-best-match"
+# 加速配置
+concurrent-downloads = 40
+concurrent-builds = 10
+concurrent-installs = 10
+
+# 额外索引：PyTorch 官方源（仅用于 PyTorch 相关包）
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+
+[tool.uv.sources]
+# 强制 torch 和 torchvision 从 PyTorch 官方源安装
+torch = { index = "pytorch-cu118" }
+torchvision = { index = "pytorch-cu118" }

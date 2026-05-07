@@ -1,0 +1,143 @@
+package com.utils;
+
+import org.apache.commons.io.IOUtils;
+import org.springframework.http.codec.multipart.FilePart;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.nio.file.*;
+import java.util.UUID;
+import java.util.zip.*;
+
+public class FileUtil {
+
+    public static String generateFilename(String originalFilename) {
+        String ext = "";
+        if (originalFilename != null && originalFilename.contains(".")) {
+            ext = originalFilename.substring(originalFilename.lastIndexOf("."));
+        }
+        return UUID.randomUUID().toString().replace("-", "") + ext;
+    }
+
+    public static Mono<Path> saveFilePart(FilePart filePart, Path directory) {
+        String filename = generateFilename(filePart.filename());
+        Path target = directory.resolve(filename);
+        return filePart.transferTo(target)
+                .then(Mono.fromCallable(() -> target));
+    }
+
+    public static Mono<Void> ensureDirectory(Path path) {
+        return Mono.fromRunnable(() -> {
+            try {
+                Files.createDirectories(path);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to create directory: " + path, e);
+            }
+        }).subscribeOn(Schedulers.boundedElastic()).then();
+    }
+
+    public static void unzipFile(Path zipFile, Path targetDir) throws IOException {
+        Files.createDirectories(targetDir);
+        try (ZipInputStream zis = new ZipInputStream(new BufferedInputStream(Files.newInputStream(zipFile)))) {
+            ZipEntry entry;
+            while ((entry = zis.getNextEntry()) != null) {
+                Path entryPath = targetDir.resolve(entry.getName());
+                if (entry.isDirectory()) {
+                    Files.createDirectories(entryPath);
+                } else {
+                    Files.createDirectories(entryPath.getParent());
+                    try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(entryPath))) {
+                        IOUtils.copy(zis, out);
+                    }
+                }
+                zis.closeEntry();
+            }
+        }
+    }
+
+    public static Mono<Path> unzip(FilePart zipFilePart, Path targetDir) {
+        return Mono.fromCallable(() -> Files.createTempFile("upload_", ".zip"))
+                .subscribeOn(Schedulers.boundedElastic())
+                .flatMap(tempZip ->
+                    zipFilePart.transferTo(tempZip)
+                        .then(Mono.fromCallable(() -> {
+                            try (ZipInputStream zis = new ZipInputStream(new BufferedInputStream(Files.newInputStream(tempZip)))) {
+                                ZipEntry entry;
+                                while ((entry = zis.getNextEntry()) != null) {
+                                    Path entryPath = targetDir.resolve(entry.getName());
+                                    if (entry.isDirectory()) {
+                                        Files.createDirectories(entryPath);
+                                    } else {
+                                        Files.createDirectories(entryPath.getParent());
+                                        try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(entryPath))) {
+                                            IOUtils.copy(zis, out);
+                                        }
+                                    }
+                                    zis.closeEntry();
+                                }
+                            } finally {
+                                Files.deleteIfExists(tempZip);
+                            }
+                            return targetDir;
+                        }).subscribeOn(Schedulers.boundedElastic()))
+                );
+    }
+
+    public static Mono<Path> createZip(Path sourceDir, Path zipFile) {
+        return Mono.fromCallable(() -> {
+            Files.createDirectories(zipFile.getParent());
+            try (ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(Files.newOutputStream(zipFile)))) {
+                Files.walk(sourceDir).forEach(path -> {
+                    if (Files.isDirectory(path)) return;
+                    String zipEntryName = sourceDir.relativize(path).toString().replace("\\", "/");
+                    try {
+                        zos.putNextEntry(new ZipEntry(zipEntryName));
+                        Files.copy(path, zos);
+                        zos.closeEntry();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                });
+            }
+            return zipFile;
+        }).subscribeOn(Schedulers.boundedElastic());
+    }
+
+    public static void deleteDirectory(Path path) throws IOException {
+        if (!Files.exists(path)) return;
+        Files.walk(path)
+                .sorted((a, b) -> -a.compareTo(b))
+                .forEach(p -> {
+                    try {
+                        Files.deleteIfExists(p);
+                    } catch (IOException e) {
+                        // ignore
+                    }
+                });
+    }
+
+    public static void convertToWebp(Path source, Path target) throws IOException {
+        BufferedImage image = ImageIO.read(source.toFile());
+        if (image == null) {
+            throw new IOException("无法读取图片: " + source);
+        }
+        Files.createDirectories(target.getParent());
+        boolean written = ImageIO.write(image, "png", target.toFile());
+        if (!written) {
+            throw new IOException("无法写入图片格式: " + target);
+        }
+    }
+
+    public static byte[] webpToPngBytes(Path webpFile) throws IOException {
+        BufferedImage image = ImageIO.read(webpFile.toFile());
+        if (image == null) {
+            throw new IOException("无法读取 WebP 图片: " + webpFile);
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", out);
+        return out.toByteArray();
+    }
+}

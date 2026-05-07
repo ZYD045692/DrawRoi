@@ -1,0 +1,38 @@
+{
+  "single": {
+    "status": "pass",
+    "http_code": 200,
+    "time_s": 9.322,
+    "shape": [
+      256,
+      256
+    ],
+    "original_size": [
+      256,
+      256
+    ],
+    "model_input_size": [
+      256,
+      256
+    ],
+    "inference_time_ms": 8390.89,
+    "change_ratio": 18.6203,
+    "mask_base64_len": 1660,
+    "heatmap_base64_len": 33444
+  },
+  "batch": {
+    "status": "pass",
+    "http_code": 200,
+    "time_s": 0.424,
+    "zip_size_bytes": 3505,
+    "total_files": 4,
+    "masks_count": 4,
+    "heatmaps_count": 0,
+    "file_list": [
+      "result/1.png",
+      "result/2.png",
+      "result/3.png",
+      "result/4.png"
+    ]
+  }
+}

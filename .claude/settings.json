@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tskill 51980)",
+      "Bash(powershell *)",
+      "Bash(npm *)",
+      "Bash(node *)",
+      "Bash(node -e *)",
+      "Bash(node << *)",
+      "Bash(python -c ' *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(cat *)",
+      "Bash(grep *)",
+      "Bash(wc *)",
+      "Bash(head *)",
+      "Bash(cp *)",
+      "Bash(mkdir *)",
+      "Bash(curl *)"
+    ]
+  }
+}

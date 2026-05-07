@@ -1,0 +1,42 @@
+# --- Node ---
+node_modules/
+
+# --- Build output ---
+dist/
+target/
+
+# --- IDE & editors ---
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+
+# --- OS ---
+Thumbs.db
+.DS_Store
+
+# --- Java / Maven ---
+*.class
+*.jar
+*.war
+*.log
+mvnw
+mvnw.cmd
+.apt_generated
+.springBeans
+
+# --- large data files (zip) ---
+*.zip
+data/
+backend/drawroi/data/
+
+# --- temp ---
+tmp/
+backend/drawroi/tmp/
+backend/drawroi/uploads/
+
+# --- env ---
+.env
+.env.local
+.env.*.local

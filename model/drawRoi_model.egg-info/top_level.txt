@@ -1,0 +1,6 @@
+data
+tensorboard
+tmp
+train_config
+utils
+weights

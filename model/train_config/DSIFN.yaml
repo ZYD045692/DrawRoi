@@ -1,0 +1,12 @@
+# 训练配置文件
+model: "DSIFN"
+device: "cuda"
+model_save_dir: "weights"
+tensorboard_dir: "tensorboard"
+early_stop: 5
+random_seed: 42
+batch_size: 2
+val_batch_size: 2
+epochs: 2
+learning_rate: 0.01
+l2_weight_decay: 0.05

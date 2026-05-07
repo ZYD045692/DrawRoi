@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: drawroi
+  
+  # Disable Docker Compose support (since Docker is not installed)
+  docker:
+    compose:
+      enabled: false
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    driverClassName: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+    defer-datasource-initialization: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+# SpringDoc configurations
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+app:
+  base-url: http://localhost:8080
+  default-endpoint-url: http://localhost:5000
+  upload-path: uploads
+  pictures-path: pictures
+  temp-path: uploads/temp
+  batch-path: uploads/batch
+
+jwt:
+  secret: ${JWT_SECRET:drawroi-default-secret-key-drawroi-backend}
+  # 访问令牌（24小时）
+  expiration: 86400000    # 24小时
+
+  # 刷新令牌（长有效期，免登录）
+  refresh-expiration: 604800000 # 7天

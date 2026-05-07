@@ -1,0 +1,26 @@
+ssh-keygen -t rsa -C "git"
+cat ~/.ssh/id_rsa.pub
+git clone git@github.com:ZYD045692/drawroi_renderer.git
+ git clone git@github.com:ZYD045692/drawroi_renderer.git /tmp/drawroi_renderer
+apt install -y certbot python3-certbot-nginx
+certbot certonly --webroot -w /var/www/html -d drawroi.top -d www.drawroi.top --email 2214845593@qq.com --agree-tos -n
+
+docker exec nginx cat /etc/nginx/nginx.conf
+sed -i 's/\r$//' deploy.sh
+
+
+/etc/nginx/nginx.conf
+sudo cp /nginx_ssl.txt /etc/nginx/nginx.conf
+find / -name "nginx.conf" 2>/dev/null
+
+sudo docker run -d --name nginx -v /etc/nginx/nginx.conf:/etc/nginx/nginx.conf -v /var/ssl:/var/ssl -v /tmp/drawroi_renderer/dist:/tmp/drawroi_renderer/dist -p 80:80 -p 443:443 nginx
+
+ sudo docker inspect nginx
+
+!unzip data.zip -d ./
+
+!unzip model_package.zip -d ./
+
+!python train.py --config train_config/BIT1.yaml
+
+!tensorboard --logdir /root/tf-logs
