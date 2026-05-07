@@ -21,8 +21,6 @@ Thumbs.db
 *.jar
 *.war
 *.log
-mvnw
-mvnw.cmd
 .apt_generated
 .springBeans
 

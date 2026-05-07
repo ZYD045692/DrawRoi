@@ -20,7 +20,7 @@ drawRoi 后端服务，基于 Spring Boot WebFlux 提供 REST API、JWT 认证�
 ## 目录结构
 
 ```
-backend/drawroi/
+backend/
 ├── src/main/java/com/
 │   ├── SpringbootSchemaApplication.java   # @SpringBootApplication 入口
 │   ├── annotation/CurrentUser.java        # @CurrentUser 参数注解
@@ -163,7 +163,7 @@ spring.servlet.multipart.max-file-size: 500MB                  # 文件上传上
 ## 启动
 
 ```bash
-cd backend/drawroi
+cd backend
 
 # 1. 确保 MySQL 已运行，数据库 drawroi 已创建
 # 2. 启动后端
