@@ -17,6 +17,7 @@ services:
 
   model:
     build:
+      context: ./model
       dockerfile_inline: |
         FROM python:3.12-slim
         WORKDIR /app
