@@ -1,18 +1,19 @@
 import JSZip from 'jszip'
 import type { EditTask, BatchEditTask } from '@/api/model/editTaskModel'
 import { downloadTaskResult, downloadBatchResult } from '@/api/service/taskService'
+import { consoleLogger } from './console'
 
 /**
  * 通过 URL 直接下载文件
  */
 export const downloadFile = async (url: string, filename?: string) => {
   if (!url) {
-    console.error('Download failed: URL is empty')
+    consoleLogger.error('Download', '下载失败: URL为空')
     return
   }
 
   try {
-    console.log('Initiating download via Fetch:', url)
+    consoleLogger.info('Download', '开始下载:', url)
     const response = await fetch(url)
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
 
@@ -32,9 +33,9 @@ export const downloadFile = async (url: string, filename?: string) => {
     // Cleanup
     document.body.removeChild(link)
     window.URL.revokeObjectURL(blobUrl)
-    console.log('Download successful for:', derivedFilename)
+    consoleLogger.success('Download', '下载成功:', derivedFilename)
   } catch (error) {
-    console.warn('Fetch download failed, falling back to basic <a> click:', error)
+    consoleLogger.warn('Download', '回退到直链下载', error)
 
     // Fallback to simple anchor click if fetch fails (e.g. CORS)
     const link = document.createElement('a')
@@ -63,7 +64,7 @@ export const downloadZip = async (
       const blob = await response.blob()
       zip.folder(file.folder)?.file(file.filename, blob)
     } catch (error) {
-      console.error(`Failed to download ${file.url}:`, error)
+      consoleLogger.error('Download', '下载失败:', error)
     }
   })
 

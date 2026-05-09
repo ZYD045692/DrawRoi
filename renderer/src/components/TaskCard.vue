@@ -74,14 +74,8 @@ const props = defineProps<{
 }>()
 
 const handleDownloadClick = () => {
-  console.log('TaskCard download clicked, Task ID:', props.task.id)
   if (props.task.result && props.onDownload) {
     props.onDownload(props.task)
-  } else {
-    console.warn('TaskCard download aborted: result or onDownload missing', {
-      url: props.task.result,
-      hasOnDownload: !!props.onDownload
-    })
   }
 }
 

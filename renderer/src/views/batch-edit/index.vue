@@ -30,6 +30,7 @@ import { getModelList, createBatchTask, getTaskDetail, downloadBatchResult } fro
 import { connectTaskWebSocket } from '@/utils/taskWebSocket'
 import { useMessage } from '@/utils/message'
 import { useAuthStore } from '@/stores/auth'
+import { consoleLogger } from '@/utils/console'
 
 const msg = useMessage()
 const authStore = useAuthStore()
@@ -93,6 +94,7 @@ const handleDetect = async () => {
       zip_file: zipFile.value,
     })
     currentTaskId.value = task.id
+    consoleLogger.info('Task', '创建任务:', task.name)
     msg.success('批量任务创建成功')
     startWs(task.id)
   } catch (error) {

@@ -47,6 +47,7 @@
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import HomeNavbarButton from '@/components/HomeNavbarButton.vue';
+import { consoleLogger } from '@/utils/console';
 
 const { locale, t, messages } = useI18n();
 
@@ -95,6 +96,7 @@ const currentLanguageName = computed(() => {
 
 const selectLanguage = (code: string) => {
   locale.value = code;
+  consoleLogger.info('Lang', '切换语言:', code);
   isOpen.value = false;
 };
 

@@ -28,15 +28,7 @@ springdoc:
   swagger-ui:
     enabled: true
 
-app:
-  base-url: http://localhost:8080
-  default-endpoint-url: http://localhost:5000
-  upload-path: uploads
-  pictures-path: pictures
-  temp-path: uploads/temp
-  batch-path: uploads/batch
-
 jwt:
-  secret: ${JWT_SECRET:drawroi-default-secret-key-for-testing-only}
-  expiration: 86400000
-  refresh-expiration: 604800000
+  secret: ${JWT_SECRET:drawroi-default-jwt-secret-key-2026}
+  expiration: 86400
+  refresh-expiration: 604800

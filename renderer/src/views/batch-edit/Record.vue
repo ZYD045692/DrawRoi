@@ -89,6 +89,7 @@ import { useI18n } from 'vue-i18n'
 import { Download, Loading } from '@element-plus/icons-vue'
 import type { FilePair } from '@/api/model/batchEditModel'
 import type { BaseRecord } from '@/api/model/editTaskModel'
+import { consoleLogger } from '@/utils/console'
 import { useMessage } from '@/utils/message'
 
 const msg = useMessage()
@@ -161,7 +162,7 @@ const handleDownloadAll = async () => {
   try {
     await props.onDownloadBatch()
   } catch (error) {
-    console.error('下载失败:', error)
+    consoleLogger.error('Download', '批量下载失败', error)
   } finally {
     isZipping.value = false
   }

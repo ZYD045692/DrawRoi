@@ -60,6 +60,7 @@ import { handleDownload as unifiedDownload } from './index'
 import { getTaskList, deleteTask, getTaskDetail } from '@/api/service'
 import { useMessage } from '@/utils/message'
 import { useAuthStore } from '@/stores/auth'
+import { consoleLogger } from '@/utils/console'
 
 const msg = useMessage()
 const authStore = useAuthStore()
@@ -146,7 +147,7 @@ const handleViewDetails = async (task: EditTask | BatchEditTask) => {
       editDetailVisible.value = true
     }
   } catch (error) {
-    console.error('获取任务详情失败:', error)
+    consoleLogger.error('Task', '获取任务详情失败', error)
     msg.error('获取任务详情失败')
   } finally {
     loading.value = false

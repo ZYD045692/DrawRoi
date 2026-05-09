@@ -1,4 +1,5 @@
 import type { TaskStatusResponse } from '@/api/model/editTaskModel'
+import { consoleLogger } from './console'
 
 const BASE_WS_URL = 'ws://localhost:8080'
 const MAX_RETRIES = 5
@@ -38,7 +39,7 @@ export function connectTaskWebSocket(
     ws.onmessage = (event: MessageEvent) => {
       try {
         const data = JSON.parse(event.data)
-        console.log(`[WS] 任务 ${taskId} 进度推送:`, data)
+        consoleLogger.info('WS', '任务进度推送:', data)
         if (data.code === 200) {
           const status = data.data as TaskStatusResponse
           callbacks.onStatus(status)

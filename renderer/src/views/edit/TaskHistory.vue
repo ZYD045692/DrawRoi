@@ -23,7 +23,7 @@
       </div>
       <div v-else class="history-task-list" ref="scrollContainerRef">
         <TaskCard v-for="task in taskList" :key="task.id" :task="task" @delete="id => emit('delete', id)"
-          @fullscreen="task => emit('fullscreen', task)" :onDownload="onDownload" />
+          @fullscreen="task => emit('fullscreen', task)" :onDownload="handleDownload" />
       </div>
     </div>
   </div>
@@ -36,13 +36,19 @@ import { ref } from 'vue'
 import type { EditTask } from './index'
 import { useI18n } from 'vue-i18n'
 import TaskCard from '@/components/TaskCard.vue'
+import { consoleLogger } from '@/utils/console'
 const scrollContainerRef = ref<HTMLDivElement | null>(null)
 
 // Props
-defineProps<{
+const props = defineProps<{
   taskList: EditTask[]
   onDownload?: (task: EditTask) => void
 }>()
+
+const handleDownload = (task: EditTask) => {
+  consoleLogger.info('Task', '下载点击:', task.id)
+  props.onDownload?.(task)
+}
 
 // 定义滚动到顶部的方法
 const scrollToTop = () => {

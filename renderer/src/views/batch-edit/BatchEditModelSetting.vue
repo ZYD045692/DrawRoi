@@ -68,6 +68,7 @@
 
 <script setup lang="ts">
 import { Box, FolderChecked, Aim, Delete } from '@element-plus/icons-vue'
+import { consoleLogger } from '@/utils/console'
 import { useMessage } from '@/utils/message'
 import type { UploadFile } from 'element-plus'
 import { computed, ref } from 'vue'
@@ -194,7 +195,7 @@ const handleZipChange = async (uploadFile: UploadFile) => {
     emit('update:zipFile', uploadFile.raw)
 
   } catch (error) {
-    console.error('ZIP Error:', error)
+    consoleLogger.error('ZIP', '解析ZIP失败', error)
     msg.error('Error parsing ZIP file')
   }
 }

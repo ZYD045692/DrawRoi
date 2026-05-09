@@ -37,6 +37,7 @@ import AuthInput from '@/components/AuthInput.vue'
 import { authForm } from '@/views/navbar/auth'
 import { login, register } from '@/api/service'
 import { useMessage } from '@/utils/message'
+import { consoleLogger } from '@/utils/console'
 
 async function sha256(plain: string): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain))
@@ -121,6 +122,7 @@ async function handleSubmit() {
       const user = await login({ email: formData.email, password: hashedPassword })
       authStore.signin(user)
       authStore.closeAuthVisible()
+      consoleLogger.info('Auth', '登录成功')
       msg.success('登录成功')
     } catch (error) {
       msg.error(error instanceof Error ? error.message : '登录失败')
@@ -148,6 +150,7 @@ async function handleSubmit() {
       const user = await register({ name: formData.username, email: formData.email, password: hashedPassword })
       authStore.signin(user)
       authStore.closeAuthVisible()
+      consoleLogger.info('Auth', '注册成功')
       msg.success('注册成功')
     } catch (error) {
       msg.error(error instanceof Error ? error.message : '注册失败')

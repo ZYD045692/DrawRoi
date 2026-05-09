@@ -1,6 +1,8 @@
 # backend — 后端服务
 
-drawRoi 后端服务，基于 Spring Boot WebFlux 提供 REST API、JWT 认证、文件管理、任务调度及 WebSocket 进度推送，并代理调用 PyTorch 推理服务。
+drawRoi 后端服务，基于 Spring Boot 4.0.3 WebFlux（Java 21）的响应式非阻塞后端，提供 REST API、JWT 双体系认证、文件管理、任务调度、WebSocket 进度推送，并通过 WebClient 异步调用 PyTorch 推理服务。
+
+---
 
 ## 技术栈
 
@@ -17,6 +19,60 @@ drawRoi 后端服务，基于 Spring Boot WebFlux 提供 REST API、JWT 认证�
 | 工具 | commons-io, Lombok | 2.16.1 / latest |
 | 测试 | H2 in-memory DB | — |
 
+## 架构概览
+
+```mermaid
+flowchart TB
+    subgraph controllers [Controller 层 · 7 个]
+        Auth["/auth — 用户认证"]
+        Task["/tasks — 检测任务"]
+        Model["/models — 模型列表"]
+        ApiKey["/api-keys — API Key 管理"]
+        Admin["/admin/* — 管理后台"]
+        OpenApi["/drawRoi — 对外推理接口"]
+        Inference["/{modelName} — 统一推理入口"]
+    end
+
+    subgraph services [Service 层 · 9 个]
+        UserService["UserService"]
+        TaskService["TaskService"]
+        InferenceService["InferenceService"]
+        FileService["FileService"]
+        AdminService["AdminService"]
+        ModelService["ModelService"]
+        ApiKeyService["ApiKeyService"]
+        TaskSimulator["TaskSimulator"]
+        TaskProgressPublisher["TaskProgressPublisher"]
+    end
+
+    subgraph entities [Entity 层 · 7 个]
+        UserE["User"]
+        AdminU["AdminUser"]
+        TaskE["Task"]
+        Detail["TaskDetail"]
+        Mark["TaskDetailMark"]
+        ModelE["Model"]
+        Key["ApiKey"]
+    end
+
+    controllers --> services --> entities
+    InferenceService -->|WebClient| Flask["model/api.py :5000"]
+    TaskService --> ws["WebSocket: /ws/tasks/{taskId}"]
+    TaskProgressPublisher --> ws
+```
+
+**核心设计模式：**
+
+| 模式 | 说明 |
+|------|------|
+| 统一响应 | `{ code, message, data }` 结构，通过 WebFlux `Mono<T>` 异步返回 |
+| 分页格式 | `{ records, total, page, pageSize }` |
+| JWT 双体系 | user token 含 `role=user`，admin token 含 `role=admin`；`/admin/*` 路由限 admin |
+| 异步推理 | `InferenceService` 通过 `WebClient` 非阻塞调用 Flask，不阻塞 Netty 线程 |
+| WebSocket 推送 | `TaskProgressWebSocketHandler` 在 `/ws/tasks/{taskId}` 实时推送推理进度 |
+| 自动建表 | `spring.jpa.hibernate.ddl-auto: update`，无需手动迁移 |
+| 全局异常处理 | `GlobalExceptionHandler` 统一拦截业务异常，返回标准错误响应 |
+
 ## 目录结构
 
 ```
@@ -29,10 +85,10 @@ backend/
 │   │   └── WebFluxConfig.java            # CORS、静态资源 /pictures/**、WebSocket /ws/tasks/**
 │   ├── controller/
 │   │   ├── AuthController.java           # /auth/* — 用户注册/登录/登出/刷新/个人信息
-│   │   ├── AdminController.java          # /admin/* — 管理登录、用户/任务/标记/模型/管理员
+│   │   ├── AdminController.java          # /admin/* — 管理员登录、用户/任务/标记/模型/管理员
 │   │   ├── TaskController.java           # /tasks/* — 单图/批量检测任务 CRUD + 下载
 │   │   ├── ModelController.java          # /models — 公开模型列表
-│   │   ├── InferenceController.java      # /{modelName} — 用户端统一推理入口（multipart）
+│   │   ├── InferenceController.java      # /{modelName} — 用户端统一推理入口
 │   │   ├── ApiKeyController.java         # /api-keys — API Key CRUD
 │   │   └── OpenApiController.java        # /drawRoi — 对外开放推理（Api-Key header）
 │   ├── dao/                              # 7 个 JPA Repository
@@ -43,6 +99,7 @@ backend/
 │   ├── exception/BusinessException.java  # 业务异常
 │   ├── filter/JwtAuthenticationFilter.java  # JWT 认证 WebFilter（@Order -1）
 │   ├── handler/GlobalExceptionHandler.java  # @ControllerAdvice 全局异常处理
+│   ├── interceptor/                      # 请求拦截器
 │   ├── resolver/CurrentUserArgumentResolver.java  # @CurrentUser 参数解析
 │   ├── service/
 │   │   ├── UserService.java              # 用户注册/登录/刷新
@@ -61,21 +118,23 @@ backend/
 │   │   └── NameUtil.java                 # 中文姓名解析（识别复姓）
 │   └── ws/TaskProgressWebSocketHandler.java  # WebSocket 处理器（按 taskId 订阅）
 ├── src/main/resources/
-│   ├── application.yml                   # 数据库、JWT、文件路径、Flask 地址
+│   ├── application.yml                   # 通用配置：JPA、文件上传上限、JWT 密钥+过期、Swagger
+│   ├── application-dev.yml              # 开发环境：数据库 root/123456、路径、base-url、CORS
+│   └── application-prod.yml             # 生产环境：全部通过环境变量注入
 ├── db/schema.sql                         # MySQL 建表脚本
 ├── compose.yaml                          # Docker Compose (MySQL，默认禁用)
 ├── pom.xml
 └── mvnw / mvnw.cmd                       # Maven wrapper
 ```
 
-## 对外接口（API 端点）
+## API 端点
 
 ### 用户认证 — `/auth`
 
 | 方法 | 路径 | 鉴权 | 说明 |
 |------|------|------|------|
 | POST | `/auth/register` | 无 | 注册 |
-| POST | `/auth/login` | 无 | 登录 → access + refresh token |
+| POST | `/auth/login` | 无 | 登录 → 返回 access + refresh token |
 | POST | `/auth/logout` | Bearer | 登出 |
 | POST | `/auth/refresh` | 无 | 刷新 access token |
 | GET | `/auth/me` | Bearer | 获取个人信息 |
@@ -88,35 +147,35 @@ backend/
 | POST | `/tasks/single` | Bearer | 创建单图检测任务 (multipart: opt_image + sar_image) |
 | POST | `/tasks/batch` | Bearer | 创建批量检测任务 (multipart: zip_file) |
 | GET | `/tasks/{id}` | Bearer | 任务详情 |
-| GET | `/tasks/{id}/status` | Bearer | 轮询任务进度 |
+| GET | `/tasks/{id}/status` | Bearer | 轮询任务进度（未使用 WebSocket 时的替代方案） |
 | GET | `/tasks` | Bearer | 任务列表（分页、类型/状态/关键字筛选） |
 | DELETE | `/tasks/{id}` | Bearer | 删除任务 |
 | GET | `/tasks/{id}/download` | Bearer | 下载单图结果 (PNG) |
 | GET | `/tasks/{id}/download/batch` | Bearer | 下载批量结果 (ZIP) |
 
-### 管理 — `/admin`
+### 管理后台 — `/admin`
 
 | 方法 | 路径 | 鉴权 | 说明 |
 |------|------|------|------|
 | POST | `/admin/login` | 无 | 管理员登录 |
 | POST | `/admin/refresh` | 无 | 刷新管理员 token |
-| GET | `/admin/me` | admin Bearer | 管理员信息 |
-| GET | `/admin/users` | admin Bearer | 用户列表（分页、搜索） |
-| GET | `/admin/tasks` | admin Bearer | 全部任务（分页、多维筛选） |
-| GET | `/admin/tasks/{id}` | admin Bearer | 任务详情 |
-| GET | `/admin/tasks/{id}/details` | admin Bearer | 任务明细列表 |
-| DELETE | `/admin/tasks/{id}` | admin Bearer | 删除任务 |
-| GET | `/admin/tasks/{id}/download` | admin Bearer | 下载结果 |
-| GET | `/admin/stats` | admin Bearer | 系统统计数据 |
-| POST | `/admin/tasks/{taskId}/details/{detailId}/mark` | admin Bearer | 标记错误结果 |
-| DELETE | `/admin/tasks/{taskId}/details/{detailId}/mark` | admin Bearer | 取消标记 |
-| POST | `/admin/marks/download` | admin Bearer | 下载已标记结果 (ZIP) |
-| GET | `/admin/marks` | admin Bearer | 标记列表 |
-| GET | `/admin/models` | admin Bearer | 模型列表 |
-| POST | `/admin/models` | admin Bearer | 创建模型 |
-| PUT | `/admin/models/{id}` | admin Bearer | 更新模型 |
-| DELETE | `/admin/models/{id}` | admin Bearer | 删除模型 |
-| GET | `/admin/adminlist` | admin Bearer | 管理员列表 |
+| GET | `/admin/me` | admin | 管理员信息 |
+| GET | `/admin/users` | admin | 用户列表（分页、搜索） |
+| GET | `/admin/tasks` | admin | 全部任务（分页、多维筛选） |
+| GET | `/admin/tasks/{id}` | admin | 任务详情 |
+| GET | `/admin/tasks/{id}/details` | admin | 任务明细列表 |
+| DELETE | `/admin/tasks/{id}` | admin | 删除任务 |
+| GET | `/admin/tasks/{id}/download` | admin | 下载结果 |
+| GET | `/admin/stats` | admin | 系统统计数据 |
+| POST | `/admin/tasks/{taskId}/details/{detailId}/mark` | admin | 标记错误结果 |
+| DELETE | `/admin/tasks/{taskId}/details/{detailId}/mark` | admin | 取消标记 |
+| POST | `/admin/marks/download` | admin | 下载已标记结果 (ZIP) |
+| GET | `/admin/marks` | admin | 标记列表 |
+| GET | `/admin/models` | admin | 模型列表 |
+| POST | `/admin/models` | admin | 创建模型 |
+| PUT | `/admin/models/{id}` | admin | 更新模型 |
+| DELETE | `/admin/models/{id}` | admin | 删除模型 |
+| GET | `/admin/adminlist` | admin | 管理员列表 |
 | POST | `/admin/createadmin` | **superadmin** | 新建管理员 |
 | DELETE | `/admin/deleteadmin/{id}` | **superadmin** | 删除管理员 |
 
@@ -136,42 +195,86 @@ backend/
 
 ### Swagger UI
 
-- 地址：`http://localhost:8080/swagger-ui.html`
+地址：`http://localhost:8080/swagger-ui.html`
+
+## 业务流程：单图检测
+
+```mermaid
+sequenceDiagram
+    participant User as 用户前端
+    participant Backend as Backend
+    participant DB as MySQL
+    participant Flask as Flask :5000
+
+    User->>Backend: POST /tasks/single (OPT+SAR)
+    Backend->>Backend: 保存图片到 uploads/
+    Backend->>DB: 创建 Task + TaskDetail 记录
+    Backend->>Flask: POST /predict/{model}/single (multipart)
+    Flask->>Flask: 加载模型权重 → 推理
+    Flask-->>Backend: JSON { mask_base64, heatmap_base64 }
+    Backend->>Backend: 保存 mask + heatmap 文件
+    Backend->>DB: 更新任务状态 (completed)
+    Backend-->>User: WebSocket 推送进度
+    User->>Backend: GET /tasks/{id}/download
+```
+
+## 数据库设计
+
+| 表 | 关键字段 | 用途 |
+|----|---------|------|
+| `user` | id, email, password, nickname, avatar_url | 普通用户 |
+| `admin_user` | id, email, password, role (0=common, 1=super) | 管理员 |
+| `task` | id, user_id, task_name, type (single/batch), status, progress | 检测任务 |
+| `task_detail` | id, task_id, opt_url, sar_url, result_url, heatmap_url, is_marked | 任务明细 |
+| `task_detail_mark` | id, task_detail_id, note, marked_by, created_at | 错误标记 |
+| `model` | id, name, display_name, enabled, base_url | AI 模型配置 |
+| `api_key` | id, user_id, key, description, enabled | API Key |
+
+## 配置体系
+
+三个 YAML 文件通过 Spring Profile 分层覆盖：
+
+| 层级 | 文件 | 包含内容 |
+|------|------|---------|
+| 通用 | `application.yml` | JPA、文件上传上限、JWT 密钥+过期、Swagger |
+| 开发 | `application-dev.yml` | 数据库连接、路径、base-url、CORS（默认激活） |
+| 生产 | `application-prod.yml` | 全部通过环境变量注入 |
+
+```yaml
+# application.yml — 通用配置
+spring.jpa.hibernate.ddl-auto: update           # 自动建表
+spring.servlet.multipart.max-file-size: 500MB    # 上传上限
+jwt.secret: ${JWT_SECRET:drawroi-default-secret-key-...}   # 密钥
+jwt.expiration: 86400                           # access token 有效期（秒），86400 = 1天
+jwt.refresh-expiration: 604800                  # refresh token 有效期（秒），604800 = 7天
+```
+
+开发环境默认使用 `spring.profiles.active: dev`。关键环境变量：
+
+| 变量 | 默认值（dev） | 说明 |
+|------|-------------|------|
+| `DB_URL` | `localhost:3306/drawroi` | JDBC 连接串 |
+| `DB_USER` | `root` | 数据库用户 |
+| `DB_PASSWORD` | `123456` | 数据库密码 |
+| `JWT_SECRET` | dev 默认 | JWT 签名密钥 |
+| `APP_BASE_URL` | `http://localhost:8080` | 后端公开地址 |
 
 ## 依赖关系
 
 | 方向 | 模块 | 方式 |
 |------|------|------|
-| **被调用 ←** | `renderer` (:5173) | HTTP REST + WebSocket（任务进度推送 `/ws/tasks/{taskId}`） |
+| **被调用 ←** | `renderer` (:5173) | HTTP REST + WebSocket |
 | **被调用 ←** | `rendererAdmin` (:5174) | HTTP REST |
-| **调用 →** | `model/api.py` (:5000) | HTTP multipart（WebClient），端点 `/predict/{model}/single`、`/predict/{model}/batch` |
-| **依赖** | MySQL 8.0 | JDBC（`localhost:3306/drawroi`） |
-
-## 配置要点
-
-`application.yml` 关键项：
-
-```yaml
-spring.datasource.url: jdbc:mysql://localhost:3306/drawroi   # 数据库
-app.default-endpoint-url: http://localhost:5000                # Flask 推理地址
-jwt.secret: ${JWT_SECRET:drawroi-default-secret-key-...}      # JWT 签名密钥
-jwt.token-expiration: 1800000                                  # 30 分钟
-jwt.refresh-expiration: 604800000                              # 7 天
-spring.servlet.multipart.max-file-size: 500MB                  # 文件上传上限
-```
+| **调用 →** | `model/api.py` (:5000) | HTTP multipart (WebClient) |
+| **依赖** | MySQL 8.0 | JDBC |
 
 ## 启动
 
 ```bash
 cd backend
-
-# 1. 确保 MySQL 已运行，数据库 drawroi 已创建
-# 2. 启动后端
-./mvnw spring-boot:run
-
-# 或在 IDE 中运行 SpringbootSchemaApplication.java
-
-# Hibernate ddl-auto: update 会自动建表/更新表结构
+# 确保 MySQL 已运行且 drawroi 数据库已创建
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+# Swagger UI → http://localhost:8080/swagger-ui.html
 ```
 
-**启动顺序依赖**：MySQL 必须先于后端启动；Flask（:5000）建议先于后端或同时启动，推理接口调用时才需要。
+启动顺序：MySQL → Flask(:5000) → backend(:8080)

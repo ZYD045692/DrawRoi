@@ -1,31 +1,71 @@
 # 论文图片清单
 
 ### 图3.1 System Use Case Diagram
-![图3.1 System Use Case Diagram](../output/diagrams/use_case.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/use_case.svg" />
+</div>
+</div>
 
 ### 图3.2 System Architecture Overview
-![图3.2 System Architecture Overview](../output/diagrams/system_architecture.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/system_architecture.svg" />
+</div>
+</div>
 
 ### 图4.1 File Storage Data Flow
-![图4.1 File Storage Data Flow](../output/diagrams/file_storage.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/file_storage.svg" />
+</div>
+</div>
 
 ### 图4.2 Business Layer Component Diagram
-![图4.2 Business Layer Component Diagram](../output/diagrams/backend_components.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/backend_components.svg" />
+</div>
+</div>
 
 ### 图4.3 Model Inference Pipeline
-![图4.3 Model Inference Pipeline](../output/diagrams/inference_pipeline.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/inference_pipeline.svg" />
+</div>
+</div>
 
 ### 图4.4 Database ER Diagram
-![图4.4 Database ER Diagram](../output/diagrams/er_diagram.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/er_diagram.svg" />
+</div>
+</div>
 
 ### 图4.5 Cross-modal Flood Change Detection Flow
-![图4.5 Cross-modal Flood Change Detection Flow](../output/diagrams/single_detection_flow.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/single_detection_flow.svg" />
+</div>
+</div>
 
 ### 图4.6 Batch Detection Flow
-![图4.6 Batch Detection Flow](../output/diagrams/batch_detection_flow.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/batch_detection_flow.svg" />
+</div>
+</div>
 
 ### 图4.7 Review Mark Flow
-![图4.7 Review Mark Flow](../output/diagrams/review_mark_flow.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/review_mark_flow.svg" />
+</div>
+</div>
 
 ### 图6.1 Production Deployment Topology
-![图6.1 Production Deployment Topology](../output/diagrams/deploy_topology.svg)
+<div style="text-align:center">
+<div style="display:inline-block; border:5px solid #ccc; border-radius:6px; padding:0; margin:0">
+<img src="../output/diagrams/deploy_topology.svg" />
+</div>
+</div>

@@ -16,7 +16,10 @@
       "Bash(head *)",
       "Bash(cp *)",
       "Bash(mkdir *)",
-      "Bash(curl *)"
+      "Bash(curl *)",
+      "Bash(paper/rsvg/rsvg-convert.exe paper/output/diagrams/system_architecture.svg -o paper/output/diagrams/system_architecture.png)",
+      "PowerShell(npm run preview)",
+      "PowerShell(Get-WmiObject Win32_Process -Filter \"Name='java.exe' AND CommandLine LIKE '%drawroi%'\")"
     ]
   }
 }

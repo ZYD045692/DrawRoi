@@ -326,6 +326,7 @@ import { ref, reactive, computed, onMounted, onActivated } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Document, Key, Cpu, Plus, Delete, CopyDocument } from '@element-plus/icons-vue'
 import { useMessage } from '@/utils/message'
+import { consoleLogger } from '@/utils/console'
 import { useAuthStore } from '@/stores/auth'
 import MainContainer from '@/components/MainContainer.vue'
 import { BASE_URL, getCodeSnippets, type CodeTab } from './index'
@@ -378,6 +379,7 @@ const confirmCreate = async () => {
   try {
     const key = await createApiKey({ name: createForm.name.trim() })
     await loadApiKeys()
+    consoleLogger.info('APIKey', '创建:', createForm.name.trim())
     createdKeyValue.value = key.keyValue
     createDialogVisible.value = false
     resultDialogVisible.value = true
@@ -391,9 +393,11 @@ const confirmCreate = async () => {
 const confirmDelete = async () => {
   if (!authStore.getIsLoggedIn) { msg.warning('请先登录'); return }
   if (pendingDeleteId.value === null) return
+  const keyName = apiKeys.value.find(k => k.id === pendingDeleteId.value)?.name || `#${pendingDeleteId.value}`
   try {
     await deleteApiKey(pendingDeleteId.value)
     await loadApiKeys()
+    consoleLogger.warn('APIKey', '删除:', keyName)
     msg.success(t('consolePage.apiKeys.deleteSuccess'))
   } catch {
     msg.error(t('consolePage.apiKeys.deleteError'))
@@ -417,6 +421,7 @@ const copyText = async (text: string) => {
       document.execCommand('copy')
       document.body.removeChild(ta)
     }
+    consoleLogger.info('APIKey', '复制到剪贴板')
     msg.success(t('consolePage.messages.copySuccess'))
   } catch {
     msg.error(t('consolePage.messages.copyError'))

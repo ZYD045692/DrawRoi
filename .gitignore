@@ -34,6 +34,9 @@ tmp/
 backend/drawroi/tmp/
 backend/drawroi/uploads/
 
+# --- Claude worktrees ---
+.claude/worktrees/
+
 # --- env ---
 .env
 .env.local

@@ -12,6 +12,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 @Slf4j
 @Data
@@ -26,7 +27,7 @@ public class AppConfig {
     private long maxBatchZipSize = 500 * 1024 * 1024L;
     private long maxAvatarSize = 5 * 1024 * 1024L;
     private String baseUrl = "http://localhost:8080";
-    private String defaultEndpointUrl = "http://localhost:5000";
+    private List<String> corsAllowedOrigins = List.of("*");
 
     @EventListener(ApplicationReadyEvent.class)
     public void init() {

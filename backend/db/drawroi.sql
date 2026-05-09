@@ -11,7 +11,7 @@
  Target Server Version : 80033 (8.0.33)
  File Encoding         : 65001
 
- Date: 07/05/2026 20:06:43
+ Date: 09/05/2026 16:36:58
 */
 
 SET NAMES utf8mb4;
@@ -37,8 +37,8 @@ CREATE TABLE `admin_user`  (
 -- ----------------------------
 -- Records of admin_user
 -- ----------------------------
-INSERT INTO `admin_user` VALUES (1, 'https://c-ssl.duitang.com/uploads/blog/202402/25/DWS6zmynidlvN6q.jpeg', '2026-04-25 12:58:16.074804', '2214845593@qq.com', '刘青峰', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', '2026-05-03 10:36:25.572715', 1);
-INSERT INTO `admin_user` VALUES (2, 'https://k.sinaimg.cn/n/sinakd20113/613/w705h708/20231115/9d58-830e7ca2679db8f9a3538f64356d651e.jpg/w700d1q75cms.jpg', '2026-05-07 19:33:14.493367', '3431267563@qq.com', '张译丹', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', '2026-05-07 19:33:14.493367', 0);
+INSERT INTO `admin_user` VALUES (1, 'https://c-ssl.duitang.com/uploads/blog/202402/25/DWS6zmynidlvN6q.jpeg', '2023-05-02 20:13:14.000000', '2214845593@qq.com', '刘青峰', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', '2026-05-03 10:36:25.572715', 1);
+INSERT INTO `admin_user` VALUES (2, 'https://k.sinaimg.cn/n/sinakd20113/613/w705h708/20231115/9d58-830e7ca2679db8f9a3538f64356d651e.jpg/w700d1q75cms.jpg', '2023-05-02 20:13:14.000000', '3431267563@qq.com', '张译丹', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', '2026-05-07 19:33:14.493367', 0);
 
 -- ----------------------------
 -- Table structure for api_key
@@ -57,12 +57,11 @@ CREATE TABLE `api_key`  (
   UNIQUE INDEX `key_value`(`key_value` ASC) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   CONSTRAINT `fk_api_key_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = 'API密钥表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 14 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = 'API密钥表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of api_key
 -- ----------------------------
-INSERT INTO `api_key` VALUES (11, 1, 'sk-drawroi-7ad8a440dde547adba0db573b44bab65', 'cc', 1, '2026-05-03 23:10:06', NULL, NULL);
 
 -- ----------------------------
 -- Table structure for model
@@ -109,7 +108,7 @@ CREATE TABLE `task`  (
   INDEX `fk_task_model`(`model_id` ASC) USING BTREE,
   CONSTRAINT `fk_task_model` FOREIGN KEY (`model_id`) REFERENCES `model` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `fk_task_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 109 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '检测任务表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 117 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '检测任务表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of task
@@ -135,7 +134,7 @@ CREATE TABLE `task_detail`  (
   INDEX `idx_task_id`(`task_id` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE,
   CONSTRAINT `fk_detail_task` FOREIGN KEY (`task_id`) REFERENCES `task` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 230 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '任务明细表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 239 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '任务明细表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of task_detail
@@ -175,12 +174,12 @@ CREATE TABLE `user`  (
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `email`(`email` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES (1, '刘青峰', '刘', '青峰', '2214845593@qq.com', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', 'https://c-ssl.duitang.com/uploads/blog/202402/25/DWS6zmynidlvN6q.jpeg', '2026-04-22 11:41:54', '2026-05-07 19:37:29');
-INSERT INTO `user` VALUES (2, '张译丹', '张', '译丹', '3431267563@qq.com', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', 'https://k.sinaimg.cn/n/sinakd20113/613/w705h708/20231115/9d58-830e7ca2679db8f9a3538f64356d651e.jpg/w700d1q75cms.jpg', '2026-05-03 08:01:06', '2026-05-07 19:37:45');
+INSERT INTO `user` VALUES (1, '刘青峰', '刘', '青峰', '2214845593@qq.com', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', 'https://c-ssl.duitang.com/uploads/blog/202402/25/DWS6zmynidlvN6q.jpeg', '2023-05-02 20:13:14', '2026-05-09 16:33:03');
+INSERT INTO `user` VALUES (2, '张译丹', '张', '译丹', '3431267563@qq.com', '4a924c38c2de0f39cd7783881e4ce979f3a6636f31973cad1c361912e90549c7', 'https://k.sinaimg.cn/n/sinakd20113/613/w705h708/20231115/9d58-830e7ca2679db8f9a3538f64356d651e.jpg/w700d1q75cms.jpg', '2023-05-02 20:13:14', '2026-05-09 16:33:18');
 
 SET FOREIGN_KEY_CHECKS = 1;

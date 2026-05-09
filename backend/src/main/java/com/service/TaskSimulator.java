@@ -8,6 +8,7 @@ import com.entity.TaskDetail;
 import com.entity.vo.TaskStatusResponse;
 import com.utils.FileUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import reactor.core.publisher.Mono;
@@ -22,6 +23,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TaskSimulator {
@@ -114,7 +116,7 @@ public class TaskSimulator {
                     resp.setProgress((int) ((double) current / total * 100));
                     publisher.publish(taskId, resp);
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("单图推理失败: taskId={}, detail={}", taskId, details.get(index).getName(), e);
                     failDetail(task, details.get(index), processed, total);
                 }
             }, (index + 1) * 2L, TimeUnit.SECONDS);
@@ -222,7 +224,7 @@ public class TaskSimulator {
                     publisher.publish(taskId, resp);
 
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("批量推理失败: taskId={}, batchIdx={}", taskId, bIdx, e);
                     int start = bIdx * batchSize;
                     int end = Math.min(start + batchSize, total);
                     for (int j = start; j < end; j++) {

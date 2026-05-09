@@ -3,6 +3,7 @@ package com.utils;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -10,23 +11,27 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
+@Slf4j
 @Component
 public class JwtUtil {
 
     @Value("${jwt.secret}")
     private String secret;
 
-    @Value("${jwt.expiration:86400000}")
-    private long expiration;
+    @Value("${jwt.expiration:86400}")
+    private long expirationSec;
 
-    @Value("${jwt.refresh-expiration:604800000}")
-    private long refreshExpiration;
+    @Value("${jwt.refresh-expiration:604800}")
+    private long refreshExpirationSec;
 
     private SecretKey key;
 
     @PostConstruct
     public void init() {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        log.info("JWT \naccess token: {}s ({}天)\nrefresh token: {}s ({}天)",
+                expirationSec, expirationSec / 86400,
+                refreshExpirationSec, refreshExpirationSec / 86400);
     }
 
     public String generateToken(Long userId) {
@@ -42,7 +47,7 @@ public class JwtUtil {
                 .subject(String.valueOf(userId))
                 .claim("role", role)
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + expiration))
+                .expiration(new Date(System.currentTimeMillis() + expirationSec * 1000))
                 .signWith(key)
                 .compact();
     }
@@ -51,7 +56,7 @@ public class JwtUtil {
         return Jwts.builder()
                 .subject(String.valueOf(userId))
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + refreshExpiration))
+                .expiration(new Date(System.currentTimeMillis() + refreshExpirationSec * 1000))
                 .signWith(key)
                 .compact();
     }

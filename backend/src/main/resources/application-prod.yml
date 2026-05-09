@@ -1,13 +1,16 @@
 spring:
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false}
-    driverClassName: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD:123456}
+    url: jdbc:mysql://localhost:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    driverClassName: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
 
 app:
-  base-url: ${APP_BASE_URL:http://localhost:8080}
-  default-endpoint-url: ${MODEL_ENDPOINT_URL:http://localhost:5000}
-
-jwt:
-  secret: ${JWT_SECRET:drawroi-prod-secret-key-for-testing-only}
+  base-url: http://localhost:8080
+  upload-path: dist/data/uploads
+  pictures-path: dist/data/pictures
+  temp-path: dist/data/uploads/temp
+  batch-path: dist/data/uploads/temp
+  cors-allowed-origins:
+    - "http://localhost:5200"
+    - "http://localhost:5201"

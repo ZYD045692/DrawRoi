@@ -57,6 +57,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useI18n } from 'vue-i18n';
 import type { UserInfo } from '@/api/model/userInfoModel';
 import { logout, updateCurrentUser } from '@/api/service';
+import { consoleLogger } from '@/utils/console';
 import { useMessage } from '@/utils/message';
 
 const msg = useMessage()
@@ -123,13 +124,13 @@ const updateUserInfo = async () => {
       name: userForm.value.name || undefined,
       avatar: userForm.value.avatar || undefined,
     }
-    console.log('更新用户参数:', params)
+    consoleLogger.info('User', '更新用户参数:', params)
     const updated = await updateCurrentUser(params)
-    console.log('更新成功，返回:', updated)
+    consoleLogger.success('User', '更新成功')
     authStore.signin(updated)
     msg.success('更新成功')
   } catch (err: unknown) {
-    console.error('更新失败:', err)
+    consoleLogger.error('User', '更新失败', err)
     msg.error(err instanceof Error ? err.message : '更新失败')
   }
 };
@@ -141,6 +142,7 @@ const signout = async () => {
   } catch {
     // 忽略退出接口错误
   } finally {
+    consoleLogger.info('Auth', '退出登录');
     authStore.signout();
   }
 };

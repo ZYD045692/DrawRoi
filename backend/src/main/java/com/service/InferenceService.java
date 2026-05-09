@@ -1,6 +1,5 @@
 package com.service;
 
-import com.config.AppConfig;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -27,16 +26,13 @@ import java.util.zip.ZipInputStream;
 @RequiredArgsConstructor
 public class InferenceService {
 
-    private final AppConfig appConfig;
     private final WebClient.Builder webClientBuilder;
 
     public record SingleResult(byte[] maskBytes, byte[] heatmapBytes) {}
     public record BatchEntry(String name, byte[] maskBytes, byte[] heatmapBytes) {}
 
     private String buildPredictUrl(String endpointUrl, String modelName, String mode) {
-        String base = (endpointUrl != null && !endpointUrl.isEmpty())
-                ? endpointUrl : appConfig.getDefaultEndpointUrl();
-        return base + "/predict/" + modelName + "/" + mode;
+        return endpointUrl + "/predict/" + modelName + "/" + mode;
     }
 
     public Mono<SingleResult> predictSingle(Path imageA, Path imageB, String endpointUrl, String modelName) {

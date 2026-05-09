@@ -32,6 +32,7 @@ import { getModelList, createSingleTask, getTaskList, deleteTask, getTaskDetail 
 import { connectTaskWebSocket } from '@/utils/taskWebSocket'
 import { useMessage } from '@/utils/message'
 import { useAuthStore } from '@/stores/auth'
+import { consoleLogger } from '@/utils/console'
 
 const msg = useMessage()
 const authStore = useAuthStore()
@@ -71,6 +72,8 @@ const handleDownload = (task: EditTask | BatchEditTask) => {
 const handleDelete = async (id: number) => {
   try {
     await deleteTask(id)
+    const taskName = taskList.value.find(t => t.id === id)?.name || `#${id}`
+    consoleLogger.warn('Task', '删除:', taskName)
     taskList.value = taskList.value.filter(t => t.id !== id)
     stopWs(id)
     msg.success('删除成功')
@@ -152,6 +155,7 @@ const handleDetect = async () => {
     optFile.value = undefined
     sarFile.value = undefined
 
+    consoleLogger.info('Task', '创建任务:', task.name)
     msg.success('任务创建成功')
   } catch (error) {
     msg.error(error instanceof Error ? error.message : '创建检测任务失败')

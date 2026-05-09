@@ -2,7 +2,7 @@
   <div class="auth-input-container">
     <div class="auth-input-wrapper">
       <input :type="showPassword ? 'text' : type" :placeholder="placeholder" class="auth-input" :value="modelValue"
-        @input="handleInput" />
+        :autocomplete="type === 'password' ? 'current-password' : 'off'" @input="handleInput" />
     </div>
     <div v-if="quickSelectOptions && quickSelectOptions.length > 0" class="auth-input-quick-select">
       <button v-for="(option, index) in quickSelectOptions" :key="index" class="quick-select-button"
