@@ -17,7 +17,7 @@ echo "$output"
 echo "代码更新完成"
 
 echo "设置文件权限..."
-chmod a+r dist/*
+chmod a+r ./*
 
 echo "重载 Nginx 配置..."
 docker exec nginx nginx -s reload

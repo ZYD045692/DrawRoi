@@ -1,16 +1,16 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    url: jdbc:mysql://mysql:3306/drawroi?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
     driverClassName: com.mysql.cj.jdbc.Driver
     username: root
     password: 123456
 
 app:
-  base-url: http://localhost:8080
-  upload-path: dist/data/uploads
-  pictures-path: dist/data/pictures
-  temp-path: dist/data/uploads/temp
-  batch-path: dist/data/uploads/temp
+  base-url: https://drawroi.top
+  upload-path: /var/drawroidata/uploads
+  pictures-path: /var/drawroidata/pictures
+  temp-path: /var/drawroidata/uploads/temp
+  batch-path: /var/drawroidata/uploads/temp
   cors-allowed-origins:
-    - "http://localhost:5200"
-    - "http://localhost:5201"
+    - "https://drawroi.top"
+    - "https://www.drawroi.top"
