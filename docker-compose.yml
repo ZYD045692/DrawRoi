@@ -15,12 +15,13 @@ services:
       timeout: 5s
       retries: 5
 
-  model:
+  python:
     build:
       context: ./model
       dockerfile_inline: |
         FROM python:3.12-slim
         WORKDIR /app
+        COPY pip.conf /etc/pip.conf
         COPY pyproject1.toml ./pyproject.toml
         RUN pip install --no-cache-dir -e .
         COPY api1.py ./api.py
@@ -35,10 +36,10 @@ services:
       dockerfile_inline: |
         FROM maven:3.9-amazoncorretto-21 AS build
         WORKDIR /app
-        COPY pom.xml ./
-        RUN mvn dependency:go-offline -B
+        COPY pom.xml settings.xml ./
+        RUN --mount=type=cache,target=/root/.m2 mvn -s settings.xml dependency:go-offline -B
         COPY src src
-        RUN mvn package -DskipTests -B
+        RUN --mount=type=cache,target=/root/.m2 mvn -s settings.xml package -DskipTests -B
         FROM eclipse-temurin:21-jre-noble
         WORKDIR /app
         COPY --from=build /dist/backend/drawroi.jar app.jar
