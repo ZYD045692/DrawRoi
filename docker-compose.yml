@@ -54,7 +54,7 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
-      model:
+      python:
         condition: service_started
 
   nginx:
