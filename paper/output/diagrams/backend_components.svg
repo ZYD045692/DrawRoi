@@ -1,92 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 780">
   <style>
-    text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }
+    text { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
   </style>
   <defs>
-    <filter id="shadowSoft" x="-20%" y="-20%" width="140%" height="160%">
-      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
-    </filter>
-    <marker id="arrow-control" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    <marker id="a-rest" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c02660"/>
     </marker>
-    <marker id="arrow-read" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    <marker id="a-ws" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4b5563"/>
     </marker>
-    <marker id="arrow-data" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
+    <marker id="a-data" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#15803d"/>
     </marker>
-    <marker id="arrow-async" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    <marker id="a-http" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c2410c"/>
     </marker>
-    <marker id="arrow-feedback" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
-    </marker>
-    <marker id="arrow-neutral" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
+    <marker id="a-default" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#5a5a5a"/>
     </marker>
   </defs>
-  <rect width="960" height="700" fill="#ffffff"/>
-  <rect x="380" y="50" width="200" height="40" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="480.0" y="75.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">JWT认证过滤器</text>
-  <rect x="110" y="120" width="120" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="170.0" y="147.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">AuthController</text>
-  <line x1="480" y1="90" x2="170" y2="120" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="280" y="120" width="120" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="340.0" y="147.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskController</text>
-  <line x1="480" y1="90" x2="340" y2="120" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="450" y="120" width="120" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="510.0" y="147.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">InferenceController</text>
-  <line x1="480" y1="90" x2="510" y2="120" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="620" y="120" width="120" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="680.0" y="147.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">AdminController</text>
-  <line x1="480" y1="90" x2="680" y2="120" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="790" y="120" width="120" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="850.0" y="147.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">ModelController</text>
-  <line x1="480" y1="90" x2="850" y2="120" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="190" y="210" width="140" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="260.0" y="236.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">AuthService</text>
-  <rect x="370" y="210" width="140" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="440.0" y="236.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskService</text>
-  <rect x="550" y="210" width="140" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="620.0" y="236.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">InferenceService</text>
-  <rect x="730" y="210" width="140" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="800.0" y="236.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">FileService</text>
-  <line x1="170" y1="165" x2="330" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="340" y1="165" x2="330" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="340" y1="165" x2="510" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="510" y1="165" x2="510" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="510" y1="165" x2="690" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="680" y1="165" x2="690" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="680" y1="165" x2="870" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <line x1="850" y1="165" x2="870" y2="210" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-neutral)"/>
-  <rect x="340" y="290" width="280" height="45" rx="6" fill="#e9d5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="480.0" y="317.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">Spring Data JPA Repository</text>
-  <line x1="330" y1="252" x2="480" y2="290" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <line x1="510" y1="252" x2="480" y2="290" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <line x1="690" y1="252" x2="480" y2="290" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <line x1="870" y1="252" x2="480" y2="290" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <path d="M 380 380 A 100.0 10 0 0 0 580 380 L 580 420 A 100.0 10 0 0 1 380 420 Z" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
-  <ellipse cx="480.0" cy="380" rx="100.0" ry="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="480.0" y="405.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">MySQL Database</text>
-  <line x1="480" y1="335" x2="480" y2="370" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-control)"/>
-  <rect x="465.5" y="342.5" width="29" height="18" fill="#ffffff" opacity="0.94" rx="2"/>
-  <text x="480.0" y="356.5" text-anchor="middle" font-size="12px" font-weight="600" fill="#6b7280">JPA</text>
-  <rect x="80" y="290" width="160" height="45" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="160.0" y="317.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">全局异常处理器</text>
-  <line x1="160" y1="290" x2="160" y2="252" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="4 2" marker-end="url(#arrow-feedback)"/>
-  <rect x="720" y="290" width="200" height="45" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="820.0" y="310.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskProgressPublisher</text>
-  <text x="820.0" y="328.5" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">WebSocket推送</text>
-  <line x1="720" y1="312" x2="660" y2="252" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="4 2" marker-end="url(#arrow-async)"/>
-  <line x1="820" y1="335" x2="820" y2="370" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-read)"/>
-  <rect x="805.5" y="342.5" width="29" height="18" fill="#ffffff" opacity="0.94" rx="2"/>
-  <text x="820.0" y="356.5" text-anchor="middle" font-size="12px" font-weight="600" fill="#6b7280">客户端</text>
-  <line x1="810" y1="480" x2="834" y2="480" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-control)"/>
-  <text x="842" y="484" font-size="12px" font-weight="500" fill="#6b7280">数据持久化</text>
-  <line x1="810" y1="502" x2="834" y2="502" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-read)"/>
-  <text x="842" y="506" font-size="12px" font-weight="500" fill="#6b7280">WebSocket 推送</text>
-  <line x1="810" y1="524" x2="834" y2="524" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-async)"/>
-  <text x="842" y="528" font-size="12px" font-weight="500" fill="#6b7280">异步通知</text>
-  <line x1="810" y1="546" x2="834" y2="546" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrow-feedback)"/>
-  <text x="842" y="550" font-size="12px" font-weight="500" fill="#6b7280">异常处理</text>
+  <rect width="1040" height="780" fill="#ffffff"/>
+  <!-- 客户端请求 -->
+  <rect x="265" y="20" width="250" height="34" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="390" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">客户端请求</text>
+  <!-- JWT认证过滤器 -->
+  <rect x="35" y="72" width="710" height="82" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="390" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">JWT 认证过滤器 (JwtAuthenticationFilter)</text>
+  <text x="390" y="110" text-anchor="middle" font-size="11" font-weight="400" fill="#6b7280">校验Token签名与有效期 · 路径分级处理</text>
+  <text x="390" y="126" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6b7280">公开路径放行(/auth/, /pictures/, /drawRoi)</text>
+  <text x="390" y="142" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6b7280">/admin/ 额外校验管理员角色</text>
+  <!-- Controller层 -->
+  <rect x="35" y="174" width="710" height="110" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="47" y="190" text-anchor="start" font-size="12" font-weight="600" fill="#6b7280">Controller 层</text>
+  <!-- AuthController -->
+  <rect x="54" y="204" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="99" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">AuthController</text>
+  <text x="99" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4000</text>
+  <!-- AdminController -->
+  <rect x="152" y="204" width="90" height="36" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="197" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">AdminController</text>
+  <text x="197" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4001</text>
+  <!-- TaskController -->
+  <rect x="250" y="204" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="295" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">TaskController</text>
+  <text x="295" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4002</text>
+  <!-- InferenceController -->
+  <rect x="348" y="204" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="393" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">InferenceController</text>
+  <text x="393" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4003</text>
+  <!-- ModelController -->
+  <rect x="446" y="204" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="491" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">ModelController</text>
+  <text x="491" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4004</text>
+  <!-- ApiKeyController -->
+  <rect x="544" y="204" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="589" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">ApiKeyController</text>
+  <text x="589" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4005</text>
+  <!-- OpenAPIController -->
+  <rect x="642" y="204" width="90" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="687" y="222" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">OpenAPIController</text>
+  <text x="687" y="254" text-anchor="middle" font-size="9" font-weight="400" fill="#999999">4006</text>
+  <!-- Service层 -->
+  <rect x="35" y="306" width="710" height="100" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="47" y="322" text-anchor="start" font-size="12" font-weight="600" fill="#6b7280">Service 层</text>
+  <!-- TaskService -->
+  <rect x="54" y="336" width="160" height="36" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="134" y="354" text-anchor="middle" font-size="11" font-weight="400" fill="#111827">TaskService</text>
+  <!-- InferenceService -->
+  <rect x="222" y="336" width="160" height="36" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="302" y="354" text-anchor="middle" font-size="11" font-weight="400" fill="#111827">InferenceService</text>
+  <!-- FileService -->
+  <rect x="390" y="336" width="160" height="36" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="470" y="354" text-anchor="middle" font-size="11" font-weight="400" fill="#111827">FileService</text>
+  <!-- TaskSimulator -->
+  <rect x="558" y="336" width="160" height="36" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="638" y="354" text-anchor="middle" font-size="11" font-weight="400" fill="#111827">TaskSimulator</text>
+  <!-- Repository层 -->
+  <rect x="35" y="430" width="710" height="70" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="47" y="446" text-anchor="start" font-size="12" font-weight="600" fill="#6b7280">Repository 层</text>
+  <!-- UserRepository -->
+  <rect x="59" y="458" width="155" height="28" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="136" y="473" text-anchor="middle" font-size="9.5" font-weight="400" fill="#111827">UserRepository</text>
+  <!-- TaskRepository -->
+  <rect x="222" y="458" width="155" height="28" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="299" y="473" text-anchor="middle" font-size="9.5" font-weight="400" fill="#111827">TaskRepository</text>
+  <!-- TaskDetailRepository -->
+  <rect x="385" y="458" width="155" height="28" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="462" y="473" text-anchor="middle" font-size="9.5" font-weight="400" fill="#111827">TaskDetailRepository</text>
+  <!-- ApiKeyRepository -->
+  <rect x="548" y="458" width="155" height="28" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="625" y="473" text-anchor="middle" font-size="9.5" font-weight="400" fill="#111827">ApiKeyRepository</text>
+  <!-- MySQL cylinder -->
+  <ellipse cx="390" cy="535" rx="110" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <line x1="280" y1="535" x2="280" y2="590" stroke="#86efac" stroke-width="1.5"/>
+  <line x1="500" y1="535" x2="500" y2="590" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="280" y="535" width="220" height="55" fill="#f0fdf4" stroke="none"/>
+  <ellipse cx="390" cy="590" rx="110" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="390" y="560" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">MySQL 数据库</text>
+  <text x="390" y="577" text-anchor="middle" font-size="10" font-weight="400" fill="#6b7280">JDBC / JPA</text>
+  <!-- TaskProgressPublisher -->
+  <rect x="790" y="290" width="150" height="72" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="865" y="307" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">TaskProgressPublisher</text>
+  <text x="865" y="322" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">(WebSocket)</text>
+  <text x="865" y="339" text-anchor="middle" font-size="9" font-weight="400" fill="#6b7280">维护任务标识与</text>
+  <text x="865" y="352" text-anchor="middle" font-size="9" font-weight="400" fill="#6b7280">WebSocket会话映射</text>
+  <!-- 模型推理服务 -->
+  <rect x="790" y="400" width="150" height="58" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="865" y="422" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">模型推理服务 :5000</text>
+  <text x="865" y="440" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">Flask + PyTorch</text>
+  <!-- 全局异常处理器 -->
+  <rect x="790" y="495" width="150" height="58" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="865" y="512" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">全局异常处理器</text>
+  <text x="865" y="527" text-anchor="middle" font-size="10" font-weight="400" fill="#111827">GlobalExceptionHandler</text>
+  <text x="865" y="543" text-anchor="middle" font-size="9" font-weight="400" fill="#6b7280">统一错误响应格式</text>
+  <!-- Connections -->
+  <!-- 1) 客户端 → JWT -->
+  <line x1="390" y1="54" x2="390" y2="72" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-default)"/>
+  <!-- 2) JWT → Controller -->
+  <line x1="390" y1="154" x2="390" y2="174" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-default)"/>
+  <!-- 3) Controller → Service -->
+  <line x1="390" y1="284" x2="390" y2="306" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-default)"/>
+  <!-- 4) Service → Repository -->
+  <line x1="390" y1="372" x2="390" y2="430" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-default)"/>
+  <!-- 5) Repository → MySQL -->
+  <line x1="390" y1="486" x2="390" y2="525" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-data)"/>
+  <!-- 6) TaskSimulator → TaskProgressPublisher (horizontal, dashed) -->
+  <polyline points="638,354 745,354 745,326 790,326" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-ws)" stroke-dasharray="5,3"/>
+  <!-- 7) InferenceService → 模型推理服务 (L-shape, http) -->
+  <polyline points="302,372 302,418 770,418 770,429 790,429" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-http)"/>
+  <!-- 8) Service → 全局异常处理器 (Z-shape, default) -->
+  <polyline points="115,372 115,418 770,418 770,524 790,524" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-default)"/>
+  <!-- Legend (bottom-right) -->
+  <rect x="790" y="640" width="220" height="110" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="802" y="658" text-anchor="start" font-size="12" font-weight="600" fill="#111827">图例</text>
+  <line x1="802" y1="672" x2="832" y2="672" stroke="#c02660" stroke-width="1.5" marker-end="url(#a-rest)"/>
+  <text x="838" y="676" text-anchor="start" font-size="9.5" font-weight="400" fill="#111827">REST 请求</text>
+  <line x1="802" y1="687" x2="832" y2="687" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a-ws)" stroke-dasharray="5,3"/>
+  <text x="838" y="691" text-anchor="start" font-size="9.5" font-weight="400" fill="#111827">WebSocket 事件</text>
+  <line x1="802" y1="702" x2="832" y2="702" stroke="#15803d" stroke-width="1.5" marker-end="url(#a-data)"/>
+  <text x="838" y="706" text-anchor="start" font-size="9.5" font-weight="400" fill="#111827">数据访问</text>
+  <line x1="802" y1="717" x2="832" y2="717" stroke="#c2410c" stroke-width="1.5" marker-end="url(#a-http)"/>
+  <text x="838" y="721" text-anchor="start" font-size="9.5" font-weight="400" fill="#111827">HTTP 调用</text>
+  <line x1="802" y1="732" x2="832" y2="732" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-default)"/>
+  <text x="838" y="736" text-anchor="start" font-size="9.5" font-weight="400" fill="#111827">默认流程</text>
 </svg>

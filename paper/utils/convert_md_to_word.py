@@ -734,8 +734,62 @@ def add_three_line_table(doc, table_data: dict) -> None:
 
 
 
+def _add_svg(doc, svg_path: str, width_inches: float = 5.5) -> None:
+    """SVG 直接嵌入 Word，a:blip 直接引用 SVG 图片 part。"""
+    import uuid
+    from docx.opc.part import Part
+    from docx.opc.packuri import PackURI
+
+    with open(svg_path, 'rb') as f:
+        svg_bytes = f.read()
+
+    svg_name = os.path.basename(svg_path)
+    part_name = f'/word/media/{uuid.uuid4().hex[:8]}_{svg_name}'
+    svg_part = Part(PackURI(part_name), 'image/svg+xml', svg_bytes, doc.part.package)
+    svg_rId = doc.part.relate_to(svg_part, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image')
+
+    cx = int(width_inches * 914400)
+    cy = int(width_inches * 0.6 * 914400)
+
+    drawing_xml = (
+        f'<w:drawing xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+        f' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+        f' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+        f' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        f'  <wp:inline distT="0" distB="0" distL="0" distR="0">'
+        f'    <wp:extent cx="{cx}" cy="{cy}"/>'
+        f'    <wp:docPr id="1" name="{svg_name}"/>'
+        f'    <a:graphic>'
+        f'      <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'        <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'          <pic:nvPicPr>'
+        f'            <pic:cNvPr id="0" name="{svg_name}"/>'
+        f'            <pic:cNvPicPr/>'
+        f'          </pic:nvPicPr>'
+        f'          <pic:blipFill>'
+        f'            <a:blip r:embed="{svg_rId}"/>'
+        f'            <a:stretch><a:fillRect/></a:stretch>'
+        f'          </pic:blipFill>'
+        f'          <pic:spPr>'
+        f'            <a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+        f'            <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+        f'          </pic:spPr>'
+        f'        </pic:pic>'
+        f'      </a:graphicData>'
+        f'    </a:graphic>'
+        f'  </wp:inline>'
+        f'</w:drawing>'
+    )
+
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_elem = OxmlElement('w:r')
+    run_elem.append(parse_xml(drawing_xml))
+    p._element.append(run_elem)
+
+
 def add_image_to_doc(doc, img_path: str, alt_text: str, base_dir: str) -> None:
-    """插入图片并添加图注。"""
+    """插入图片并添加图注。根据文件后缀选择对应处理方式。"""
     if not os.path.isabs(img_path):
         img_path = os.path.join(base_dir, img_path)
     img_path = os.path.abspath(img_path)
@@ -747,10 +801,13 @@ def add_image_to_doc(doc, img_path: str, alt_text: str, base_dir: str) -> None:
         run.font.color.rgb = RGBColor(0xFF, 0x00, 0x00)
         return
 
-    paragraph = doc.add_paragraph()
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = paragraph.add_run()
-    run.add_picture(img_path, width=Inches(5.5))
+    if img_path.lower().endswith('.svg'):
+        _add_svg(doc, img_path, width_inches=5.5)
+    else:
+        paragraph = doc.add_paragraph()
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = paragraph.add_run()
+        run.add_picture(img_path, width=Inches(5.5))
 
     format_image_caption(doc.add_paragraph(), alt_text)
 
@@ -831,17 +888,17 @@ def insert_abstract_page_en(doc, md_path: str) -> None:
     with open(md_path, "r", encoding="utf-8") as f:
         for line in f:
             stripped = line.strip()
-            if stripped.startswith("# ") and not stripped.startswith("## "):
-                title = stripped[2:]
-                in_abstract = False
-                in_keywords = False
-            elif stripped.startswith("## Abstract"):
+            if re.match(r'^#{1,2}\s+Abstract', stripped):
                 in_abstract = True
                 in_keywords = False
             elif stripped.startswith("Keywords"):
                 in_abstract = False
                 in_keywords = True
                 keywords = stripped
+            elif stripped.startswith("# ") and not stripped.startswith("## "):
+                title = stripped[2:]
+                in_abstract = False
+                in_keywords = False
             elif in_keywords:
                 keywords += stripped
             elif in_abstract and stripped:
@@ -899,7 +956,8 @@ def insert_toc_page(doc) -> None:
 
     # TOC 域字段
     p_toc = doc.add_paragraph()
-    p_toc.paragraph_format.line_spacing = LINE_SPACING_1_5
+    p_toc.paragraph_format.line_spacing = Pt(18)
+    p_toc.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
     p_toc.paragraph_format.first_line_indent = None
 
     run_begin = p_toc.add_run()
@@ -1350,6 +1408,8 @@ def main():
                         para.Range.Font.Size = SIZE_XIAOSI
                         para.Range.Font.Name = FONT_TIMES
                         para.Range.Font.NameFarEast = "宋体"
+                        para.Range.ParagraphFormat.LineSpacingRule = 4  # wdLineSpaceExactly
+                        para.Range.ParagraphFormat.LineSpacing = 18
                 except Exception:
                     pass
 

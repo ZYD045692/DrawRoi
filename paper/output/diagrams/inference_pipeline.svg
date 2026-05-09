@@ -1,80 +1,100 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
   <style>
-    text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }
+    text { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
   </style>
   <defs>
-    <filter id="shadowSoft" x="-20%" y="-20%" width="140%" height="160%">
-      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
-    </filter>
-    <marker id="arrow-control" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
-    </marker>
-    <marker id="arrow-read" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    <marker id="arrow-neutral" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
     </marker>
     <marker id="arrow-data" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
       <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
     </marker>
-    <marker id="arrow-async" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
-    </marker>
     <marker id="arrow-feedback" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
       <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
     </marker>
-    <marker id="arrow-neutral" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
-    </marker>
   </defs>
+
   <rect width="960" height="720" fill="#ffffff"/>
-  <rect x="100" y="50" width="160" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="180.0" y="73.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">输入影像对</text>
-  <text x="180.0" y="91.0" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">opt + sar</text>
-  <rect x="340" y="50" width="200" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="440.0" y="73.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">预处理</text>
-  <text x="440.0" y="91.0" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">缩放 256x256 / 归一化</text>
-  <line x1="260" y1="75" x2="340" y2="75" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="620" y="50" width="240" height="50" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="740.0" y="73.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">神经网络前向传播</text>
-  <text x="740.0" y="91.0" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">BIT / FC-EF / DSIFN / HAFF</text>
-  <line x1="540" y1="75" x2="620" y2="75" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="420" y="140" width="180" height="42" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="510.0" y="166.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">输出 logits (2通道)</text>
-  <line x1="740" y1="100" x2="510" y2="140" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="260" y="225" width="180" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="350.0" y="248.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">argmax</text>
-  <text x="350.0" y="266.0" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">二值变化掩码</text>
-  <line x1="460" y1="182" x2="350" y2="225" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="520" y="225" width="220" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="630.0" y="248.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">Softmax + Jet 映射</text>
-  <text x="630.0" y="266.0" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">概率热力图</text>
-  <line x1="510" y1="182" x2="630" y2="225" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="260" y="320" width="180" height="45" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="350.0" y="347.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">WebP 编码</text>
-  <line x1="350" y1="275" x2="350" y2="320" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="520" y="320" width="220" height="45" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="630.0" y="347.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">WebP 编码</text>
-  <line x1="630" y1="275" x2="630" y2="320" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
-  <rect x="380" y="410" width="260" height="45" rx="8" fill="#e9d5ff" stroke="#a855f7" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="510.0" y="437.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">JSON / ZIP 返回业务层</text>
-  <line x1="350" y1="365" x2="450" y2="410" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-data)"/>
-  <line x1="630" y1="365" x2="570" y2="410" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-data)"/>
-  <rect x="720" y="410" width="200" height="45" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" filter="url(#shadowSoft)"/>
-  <text x="820.0" y="430.5" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">推理结束</text>
-  <text x="820.0" y="448.5" text-anchor="middle" font-size="12px" font-weight="500" fill="#6b7280">卸载模型 + 释放显存</text>
-  <line x1="640" y1="432" x2="720" y2="432" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arrow-feedback)"/>
-  <rect x="80" y="520" width="780" height="50" rx="6" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <rect x="100" y="532" width="110" height="26" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="155.0" y="550.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">接收ZIP</text>
-  <rect x="230" y="532" width="100" height="26" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="280.0" y="550.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">解压配对</text>
-  <line x1="210" y1="545.0" x2="230" y2="545.0" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="350" y="532" width="110" height="26" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="405.0" y="550.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">批次打包</text>
-  <line x1="330" y1="545.0" x2="350" y2="545.0" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="480" y="532" width="130" height="26" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="545.0" y="550.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">批量前向传播</text>
-  <line x1="460" y1="545.0" x2="480" y2="545.0" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
-  <rect x="630" y="532" width="130" height="26" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="695.0" y="550.0" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">结果ZIP返回</text>
-  <line x1="610" y1="545.0" x2="630" y2="545.0" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
+
+  <!-- Row 1: Input → Preprocessing → Forward -->
+  <rect x="80" y="50" width="170" height="55" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="165" y="73.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">输入影像对</text>
+  <text x="165" y="89.5" text-anchor="middle" font-size="12" font-weight="500" fill="#6b7280">opt + sar</text>
+  <line x1="250" y1="77" x2="310" y2="77" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+  <rect x="310" y="50" width="210" height="55" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="415" y="73.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">预处理</text>
+  <text x="415" y="89.5" text-anchor="middle" font-size="12" font-weight="500" fill="#6b7280">缩放 256×256 / 归一化</text>
+  <line x1="520" y1="77" x2="580" y2="77" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+  <rect x="580" y="50" width="260" height="55" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="710" y="73.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">神经网络前向传播</text>
+  <text x="710" y="89.5" text-anchor="middle" font-size="12" font-weight="500" fill="#6b7280">BIT / FC-EF / DSIFN / HAFF</text>
+
+  <!-- Row 2: Output logits -->
+  <rect x="400" y="140" width="200" height="45" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="500" y="167.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">输出 logits (2通道)</text>
+  <polyline points="710,105 710,122 500,122 500,140" fill="none" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+
+  <!-- Row 3: Two branches -->
+  <rect x="240" y="225" width="200" height="55" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="340" y="248.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">argmax</text>
+  <text x="340" y="264.5" text-anchor="middle" font-size="12" font-weight="500" fill="#6b7280">二值变化掩码</text>
+  <polyline points="460,185 460,205 340,205 340,225" fill="none" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+
+  <rect x="500" y="225" width="240" height="55" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="620" y="248.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Softmax + Jet 映射</text>
+  <text x="620" y="264.5" text-anchor="middle" font-size="12" font-weight="500" fill="#6b7280">概率热力图</text>
+  <polyline points="540,185 540,205 620,205 620,225" fill="none" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+
+  <!-- Row 4: WebP encoding -->
+  <rect x="240" y="320" width="200" height="45" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="340" y="347.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">WebP 编码</text>
+  <line x1="340" y1="280" x2="340" y2="320" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+
+  <rect x="500" y="320" width="240" height="45" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="620" y="347.5" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">WebP 编码</text>
+  <line x1="620" y1="280" x2="620" y2="320" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+
+  <!-- Row 5: Return + cleanup -->
+  <rect x="300" y="410" width="280" height="48" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="440" y="439" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">JSON / ZIP 返回业务层</text>
+  <polyline points="340,365 340,387 440,387 440,410" fill="none" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-data)"/>
+  <polyline points="620,365 620,387 540,387 540,410" fill="none" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-data)"/>
+
+  <rect x="700" y="410" width="180" height="48" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="790" y="430" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">推理结束</text>
+  <text x="790" y="446" text-anchor="middle" font-size="12" font-weight="500" fill="#6b7280">卸载模型 + 释放显存</text>
+  <line x1="580" y1="434" x2="700" y2="434" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arrow-feedback)"/>
+
+  <!-- Row 6: Batch mode -->
+  <rect x="80" y="500" width="800" height="60" rx="6" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="92" y="517" font-size="11" font-weight="500" fill="#6b7280">批量模式</text>
+
+  <rect x="100" y="520" width="110" height="28" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="155" y="539" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">接收ZIP</text>
+
+  <rect x="230" y="520" width="100" height="28" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="280" y="539" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">解压配对</text>
+  <line x1="210" y1="534" x2="230" y2="534" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
+
+  <rect x="350" y="520" width="110" height="28" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="405" y="539" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">批次打包</text>
+  <line x1="330" y1="534" x2="350" y2="534" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
+
+  <rect x="480" y="520" width="140" height="28" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="550" y="539" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">批量前向传播</text>
+  <line x1="460" y1="534" x2="480" y2="534" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
+
+  <rect x="640" y="520" width="130" height="28" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="705" y="539" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">结果ZIP返回</text>
+  <line x1="620" y1="534" x2="640" y2="534" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arrow-neutral)"/>
+
+  <!-- Legend (bottom-right) -->
+  <rect x="740" y="600" width="180" height="100" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="752" y="620" font-size="13" font-weight="600" fill="#374151">图例</text>
+  <line x1="752" y1="636" x2="782" y2="636" stroke="#6b7280" stroke-width="2.4" marker-end="url(#arrow-neutral)"/>
+  <text x="790" y="640" font-size="12" font-weight="500" fill="#6b7280">处理流程</text>
+  <line x1="752" y1="660" x2="782" y2="660" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-data)"/>
+  <text x="790" y="664" font-size="12" font-weight="500" fill="#6b7280">数据流</text>
+  <line x1="752" y1="684" x2="782" y2="684" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrow-feedback)"/>
+  <text x="790" y="688" font-size="12" font-weight="500" fill="#6b7280">清理/结束</text>
 </svg>

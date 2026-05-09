@@ -73,10 +73,12 @@ def _set_run_font(run, font_name: str, font_size, east_asia: str = None,
     if italic is not None:
         run.font.italic = italic
     run.font.color.rgb = None
-    if underline is not None:
-        run.font.underline = underline
     ea = east_asia or font_name
-    rpr = run._element.rPr
+    rpr = run._element.get_or_add_rPr()
+    if underline is not None:
+        u_elem = OxmlElement('w:u')
+        u_elem.set(qn('w:val'), 'single' if underline else 'none')
+        rpr.append(u_elem)
     rpr.rFonts.set(qn('w:eastAsia'), ea)
     rpr.rFonts.set(qn('w:ascii'), font_name)
     rpr.rFonts.set(qn('w:hAnsi'), font_name)
@@ -429,7 +431,8 @@ def parse_table(table_lines: list) -> dict:
 # 复制 .doc 前 N 页到新 .docx
 # =============================================================================
 
-def copy_doc_first_n_pages(src_doc_path: str, dst_docx_path: str, num_pages: int = 1) -> bool:
+def copy_doc_first_n_pages(src_doc_path: str, dst_docx_path: str, num_pages: int = 1,
+                           word=None) -> bool:
     """
     复制 .doc 文件的前 num_pages 页内容，并另存为 .docx 格式。
 
@@ -442,19 +445,22 @@ def copy_doc_first_n_pages(src_doc_path: str, dst_docx_path: str, num_pages: int
         src_doc_path: 源 .doc 文件路径
         dst_docx_path: 目标 .docx 文件路径
         num_pages: 要复制的页数
+        word: 外部 Word 实例（复用时可传入），为 None 时自动创建
 
     返回:
         操作是否成功
     """
-    try:
-        import win32com.client
-    except ImportError:
-        print("[错误] 缺少 pywin32，无法在 Windows 上操作旧版 .doc 文件。")
-        print("[建议] 请执行: uv add pywin32")
-        return False
-
-    word = win32com.client.Dispatch("Word.Application")
-    word.Visible = False
+    own_word = False
+    if word is None:
+        try:
+            import win32com.client
+        except ImportError:
+            print("[错误] 缺少 pywin32，无法在 Windows 上操作旧版 .doc 文件。")
+            print("[建议] 请执行: uv add pywin32")
+            return False
+        word = win32com.client.Dispatch("Word.Application")
+        word.Visible = False
+        own_word = True
 
     success = False
     try:
@@ -484,7 +490,8 @@ def copy_doc_first_n_pages(src_doc_path: str, dst_docx_path: str, num_pages: int
     except Exception as e:
         print(f"[错误] 复制前 {num_pages} 页时发生异常: {e}")
     finally:
-        word.Quit()
+        if own_word:
+            word.Quit()
 
     return success
 
@@ -529,9 +536,19 @@ def _set_outline_level(pPr, level: str):
     outlineLvl.set(qn('w:val'), level)
 
 
+def _add_heading_with_spaces(paragraph, text: str, font_name: str, font_size, bold: bool = None):
+    """添加标题文本，空格部分使用宋体小四，标题文字使用指定字体。"""
+    parts = re.split(r'(\s+)', text)
+    for part in parts:
+        if part.isspace():
+            _set_run_font(paragraph.add_run(part), FONT_SONGTI, Pt(SIZE_XIAOSI))
+        elif part:
+            _set_run_font(paragraph.add_run(part), font_name, font_size, bold=bold)
+
+
 def format_heading1(paragraph, text: str) -> None:
     """一级标题：小3号黑体，加粗，段前段后0.5行，1.5倍行距。"""
-    _set_run_font(paragraph.add_run(text), FONT_HEITI, Pt(SIZE_XIAOSAN), bold=True)
+    _add_heading_with_spaces(paragraph, text, FONT_HEITI, Pt(SIZE_XIAOSAN), bold=True)
     paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
     paragraph.paragraph_format.line_spacing = LINE_SPACING_1_5
     paragraph.paragraph_format.first_line_indent = None
@@ -542,7 +559,7 @@ def format_heading1(paragraph, text: str) -> None:
 
 def format_heading2(paragraph, text: str) -> None:
     """二级标题：4号黑体，加粗，段前段后0行，1.5倍行距。"""
-    _set_run_font(paragraph.add_run(text), FONT_HEITI, Pt(SIZE_SIHAO), bold=True)
+    _add_heading_with_spaces(paragraph, text, FONT_HEITI, Pt(SIZE_SIHAO), bold=True)
     paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
     paragraph.paragraph_format.line_spacing = LINE_SPACING_1_5
     paragraph.paragraph_format.first_line_indent = None
@@ -553,7 +570,7 @@ def format_heading2(paragraph, text: str) -> None:
 
 def format_heading3(paragraph, text: str) -> None:
     """三级标题：小4号黑体，不加粗，段前段后0行，1.5倍行距。"""
-    _set_run_font(paragraph.add_run(text), FONT_HEITI, Pt(SIZE_XIAOSI), bold=False)
+    _add_heading_with_spaces(paragraph, text, FONT_HEITI, Pt(SIZE_XIAOSI), bold=False)
     paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
     paragraph.paragraph_format.line_spacing = LINE_SPACING_1_5
     paragraph.paragraph_format.first_line_indent = None
@@ -814,17 +831,17 @@ def insert_abstract_page_en(doc, md_path: str) -> None:
     with open(md_path, "r", encoding="utf-8") as f:
         for line in f:
             stripped = line.strip()
-            if stripped.startswith("# ") and not stripped.startswith("## "):
-                title = stripped[2:]
-                in_abstract = False
-                in_keywords = False
-            elif stripped.startswith("## Abstract"):
+            if re.match(r'^#{1,2}\s+Abstract', stripped):
                 in_abstract = True
                 in_keywords = False
             elif stripped.startswith("Keywords"):
                 in_abstract = False
                 in_keywords = True
                 keywords = stripped
+            elif stripped.startswith("# ") and not stripped.startswith("## "):
+                title = stripped[2:]
+                in_abstract = False
+                in_keywords = False
             elif in_keywords:
                 keywords += stripped
             elif in_abstract and stripped:
@@ -882,7 +899,8 @@ def insert_toc_page(doc) -> None:
 
     # TOC 域字段
     p_toc = doc.add_paragraph()
-    p_toc.paragraph_format.line_spacing = LINE_SPACING_1_5
+    p_toc.paragraph_format.line_spacing = Pt(18)
+    p_toc.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
     p_toc.paragraph_format.first_line_indent = None
 
     run_begin = p_toc.add_run()
@@ -1251,6 +1269,16 @@ def main():
 
     total_start = time.time()
 
+    # 启动 Word（仅一次，步骤 1 和步骤 5 复用）
+    word_app = None
+    try:
+        import win32com.client
+        word_app = win32com.client.Dispatch("Word.Application")
+        word_app.ScreenUpdating = False
+        word_app.DisplayAlerts = False
+    except ImportError:
+        print("[警告] 缺少 pywin32，将跳过依赖 Word 的步骤。")
+
     # 步骤 1：复制模板
     step_start = time.time()
     print("=" * 60)
@@ -1258,8 +1286,10 @@ def main():
     print("=" * 60)
 
     temp_docx = "output/temp/_temp_first_n_pages.docx"
-    ok = copy_doc_first_n_pages(src_doc, temp_docx, args.template_pages)
+    ok = copy_doc_first_n_pages(src_doc, temp_docx, args.template_pages, word=word_app)
     if not ok:
+        if word_app:
+            word_app.Quit()
         print("[错误] 模板复制失败，程序终止。")
         sys.exit(1)
     print(f"[耗时] {time.time() - step_start:.2f}s")
@@ -1296,19 +1326,15 @@ def main():
         os.remove(output_docx)
     os.rename(temp_docx, output_docx)
 
-    # 步骤 5+6：刷新目录 & 转 PDF
+    # 步骤 5：刷新目录
     step_start = time.time()
     print("\n" + "=" * 60)
-    print("步骤 5: 刷新目录 & 转 PDF...")
+    print("步骤 5: 刷新目录...")
     print("=" * 60)
-    try:
-        import win32com.client
-        word = win32com.client.Dispatch("Word.Application")
-        word.ScreenUpdating = False
-        word.DisplayAlerts = False
+    if word_app:
         try:
             abs_out = os.path.abspath(output_docx)
-            doc = word.Documents.Open(abs_out)
+            doc = word_app.Documents.Open(abs_out)
 
             toc_count = doc.TablesOfContents.Count
             print(f"[信息] 目录域数量: {toc_count}")
@@ -1325,21 +1351,39 @@ def main():
                         para.Range.Font.Size = SIZE_XIAOSI
                         para.Range.Font.Name = FONT_TIMES
                         para.Range.Font.NameFarEast = "宋体"
+                        para.Range.ParagraphFormat.LineSpacingRule = 4  # wdLineSpaceExactly
+                        para.Range.ParagraphFormat.LineSpacing = 18
                 except Exception:
                     pass
 
             doc.Save()
+        except Exception as e:
+            print(f"[警告] 刷新目录失败（可手动操作）: {e}")
+    else:
+        print("[跳过] 无 Word 实例。")
+    print(f"[耗时] {time.time() - step_start:.2f}s")
 
+    # 步骤 6：转 PDF
+    step_start = time.time()
+    print("\n" + "=" * 60)
+    print("步骤 6: 转 PDF...")
+    print("=" * 60)
+    if word_app:
+        try:
             pdf_path = os.path.splitext(abs_out)[0] + ".pdf"
             doc.SaveAs2(pdf_path, FileFormat=17)
             doc.Close()
             print(f"[成功] PDF 已保存至: {pdf_path}")
-        finally:
-            word.ScreenUpdating = True
-            word.Quit()
-    except Exception as e:
-        print(f"[警告] 自动刷新目录/转 PDF 失败（可手动操作）: {e}")
+        except Exception as e:
+            print(f"[警告] 转 PDF 失败: {e}")
+    else:
+        print("[跳过] 无 Word 实例。")
     print(f"[耗时] {time.time() - step_start:.2f}s")
+
+    # 关闭 Word
+    if word_app:
+        word_app.ScreenUpdating = True
+        word_app.Quit()
 
     print("\n" + "=" * 60)
     print(f"全部完成！总耗时 {time.time() - total_start:.2f}s")
