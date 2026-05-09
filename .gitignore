@@ -2,8 +2,11 @@
 node_modules/
 
 # --- Build output ---
-# dist/
-# target/
+# dist/ — 前端构建产物，需提交以便服务器直接拉取部署
+#          renderer npm run build → dist/renderer/
+#          rendererAdmin npm run build → dist/rendererAdmin/
+#          后端 mvnw package → dist/backend/drawroi.jar
+target/
 
 # --- IDE & editors ---
 .vscode/

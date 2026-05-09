@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# --- Build output ---
+dist/
+
+# --- Runtime data ---
+pictures/
+uploads/
+tmp/

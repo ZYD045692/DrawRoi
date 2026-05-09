@@ -3,7 +3,7 @@
 #返回上目录
 cd ~
 
-cd /tmp/drawroi_renderer
+cd /DrawRoi
 
 echo "git pull 并捕获输出"
 output=$(git pull 2>&1)
