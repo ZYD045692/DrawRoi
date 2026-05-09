@@ -23,3 +23,5 @@ echo "重载 Nginx 配置..."
 docker exec nginx nginx -s reload
 
 echo "全部完成！代码已更新 + Nginx 已重启"
+
+# 执行docker-compose.yml

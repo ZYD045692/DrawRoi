@@ -1,550 +1,478 @@
 <template>
-  <MainContainer>
-    <!-- Hero Section -->
+  <div class="home">
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-bg-glow" />
       <div class="hero-content">
-        <div class="hero-badge">遥感影像变化检测平台</div>
-        <div class="hero-logo">
-          <AppLogo :size="56" custom-class="hero-app-logo" />
+        <h1 class="hero-title">发现每一寸<br />地表变化</h1>
+        <p class="hero-desc">基于深度学习的双时相遥感影像变化检测</p>
+        <router-link to="/edit" class="hero-cta">开始使用</router-link>
+      </div>
+      <div class="hero-scroll">
+        <span>向下滚动</span>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat" v-for="s in stats" :key="s.label">
+        <div class="stat-num">{{ s.value }}</div>
+        <div class="stat-label">{{ s.label }}</div>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+    <section class="showcase">
+      <div
+        class="showcase-item"
+        v-for="(item, idx) in showcases"
+        :key="item.title"
+        :class="{ reverse: idx % 2 === 1 }"
+      >
+        <div class="showcase-image">
+          <img :src="item.image" :alt="item.title" loading="lazy" />
         </div>
-        <h1 class="hero-title">
-          <span class="text-draw">draw</span><span class="text-roi">Roi</span>
-        </h1>
-        <p class="hero-subtitle">基于 AI 的光学与合成孔径雷达双时相影像协同变化检测</p>
-        <div class="hero-actions">
-          <router-link to="/edit" class="btn-primary">
-            <el-icon><Upload /></el-icon>
-            开始检测
-          </router-link>
-          <router-link to="/batch-edit" class="btn-secondary">
-            <el-icon><FolderOpened /></el-icon>
-            批量处理
-          </router-link>
-          <router-link to="/console" class="btn-secondary">
-            <el-icon><Connection /></el-icon>
-            API 控制台
-          </router-link>
-        </div>
-        <div class="hero-scroll-indicator">
-          <span class="scroll-text">探索更多</span>
-          <el-icon class="scroll-arrow"><ArrowDown /></el-icon>
+        <div class="showcase-text">
+          <span class="showcase-tag">{{ item.tag }}</span>
+          <h2 class="showcase-title">{{ item.title }}</h2>
+          <p class="showcase-desc">{{ item.desc }}</p>
         </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
-      <div class="section-header">
-        <h2 class="section-title">核心功能</h2>
-        <p class="section-desc">一站式遥感变化检测，从数据输入到结果输出</p>
-      </div>
-      <div class="features-grid">
-        <router-link :to="feat.route" class="feature-card" v-for="feat in features" :key="feat.title">
-          <div class="feature-icon-wrapper" :style="{ background: feat.gradient }">
-            <el-icon class="feature-icon"><component :is="feat.icon" /></el-icon>
-          </div>
-          <h3 class="feature-title">{{ feat.title }}</h3>
-          <p class="feature-desc">{{ feat.desc }}</p>
-          <div class="feature-arrow">
-            <el-icon><ArrowRight /></el-icon>
-          </div>
-        </router-link>
-      </div>
-    </section>
-
-    <!-- Stats / Workflow Section -->
+    <!-- Workflow -->
     <section class="workflow">
-      <div class="section-header">
-        <h2 class="section-title">工作流程</h2>
-        <p class="section-desc">三步完成遥感影像变化检测</p>
+      <div class="workflow-header">
+        <h2>三步完成检测</h2>
       </div>
       <div class="workflow-steps">
         <div class="step" v-for="(step, idx) in steps" :key="idx">
-          <div class="step-number">{{ idx + 1 }}</div>
-          <div class="step-divider" v-if="idx < steps.length - 1" />
-          <div class="step-content">
-            <div class="step-icon-wrapper">
-              <el-icon class="step-icon"><component :is="step.icon" /></el-icon>
-            </div>
-            <h3 class="step-title">{{ step.title }}</h3>
-            <p class="step-desc">{{ step.desc }}</p>
-          </div>
+          <span class="step-num">0{{ idx + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
         </div>
       </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- CTA -->
     <section class="cta">
-      <div class="cta-card">
-        <h2 class="cta-title">准备好开始了吗？</h2>
-        <p class="cta-desc">上传你的遥感影像，体验 AI 驱动的变化检测</p>
-        <router-link to="/edit" class="btn-primary cta-btn">
-          <el-icon><Upload /></el-icon>
-          立即开始
-        </router-link>
-      </div>
+      <h2>准备好开始了吗？</h2>
+      <router-link to="/edit" class="btn-primary">开始使用</router-link>
     </section>
-  </MainContainer>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-brand">drawRoi</span>
+      <span class="footer-desc">跨模态遥感影像变化检测平台</span>
+    </footer>
+  </div>
 </template>
 
 <script setup lang="ts">
-import MainContainer from '@/components/MainContainer.vue'
-import AppLogo from '@/components/AppLogo.vue'
-import { Upload, FolderOpened, Connection, ArrowRight, ArrowDown, Picture, Files, Cpu, DataAnalysis } from '@element-plus/icons-vue'
+const stats = [
+  { value: '5+', label: '检测模型' },
+  { value: '<30s', label: '单图检测耗时' },
+  { value: '256²', label: '标准处理分辨率' },
+  { value: 'REST', label: '标准 API 接口' },
+]
 
-const features = [
+const showcases = [
   {
-    icon: Picture,
-    title: '单图检测',
-    desc: '上传光学与 SAR 双时相影像，快速获取变化检测结果与可视化热力图',
-    route: '/edit',
-    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    tag: '光学影像',
+    title: '灾前地表记录',
+    desc: '上传灾前获取的光学遥感影像，清晰记录地表原始状态。支持多波段、多分辨率影像输入。',
+    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop',
   },
   {
-    icon: Files,
-    title: '批量处理',
-    desc: '支持 ZIP 压缩包批量上传，自动识别文件对，高效处理大规模数据集',
-    route: '/batch-edit',
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+    tag: 'SAR 雷达',
+    title: '全天候灾后监测',
+    desc: '合成孔径雷达不受云雨天气影响，穿透云雾，灾后第一时间获取高分辨率地表影像。',
+    image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1600&auto=format&fit=crop',
   },
   {
-    icon: Cpu,
-    title: '多模型支持',
-    desc: '集成 BIT、DSIFN、FC-EF、HAFF、DTCDSCN 等多种主流变化检测模型',
-    route: '/console',
-    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-  },
-  {
-    icon: Connection,
-    title: 'API 接口',
-    desc: '提供标准 RESTful API，无缝集成到你的遥感影像处理工作流中',
-    route: '/console',
-    gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+    tag: 'AI 分析',
+    title: '智能变化检测',
+    desc: '基于深度学习的双时相比对分析，自动生成二值变化掩码图与概率热力图，精准定位变化区域。',
+    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1600&auto=format&fit=crop',
   },
 ]
 
 const steps = [
-  {
-    icon: Upload,
-    title: '上传影像',
-    desc: '上传同一区域的双时相光学（OPT）和合成孔径雷达（SAR）影像',
-  },
-  {
-    icon: Cpu,
-    title: 'AI 推理',
-    desc: '选择检测模型，系统自动完成影像配准、变化检测与结果生成',
-  },
-  {
-    icon: DataAnalysis,
-    title: '分析结果',
-    desc: '查看变化检测掩膜与热力图，下载结果用于后续 GIS 分析',
-  },
+  { title: '上传影像', desc: '上传同一区域的双时相光学和 SAR 影像' },
+  { title: 'AI 推理', desc: '选择检测模型，系统自动完成变化检测' },
+  { title: '查看结果', desc: '获取掩膜图与热力图，下载用于后续分析' },
 ]
 </script>
 
 <style scoped>
-/* ========== Hero Section ========== */
-.hero {
-  position: relative;
-  min-height: calc(100vh - var(--navbar-height) - 80px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px 80px;
-  overflow: hidden;
+.home {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  background: #fff;
+  color: #111;
 }
 
-.hero-bg-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 700px;
-  height: 700px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(64, 158, 255, 0.08) 0%, transparent 70%);
-  pointer-events: none;
+.home::-webkit-scrollbar {
+  display: none;
+}
+
+/* ====================
+   Hero
+   ==================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--navbar-height, 90px) + 40px) 24px 80px;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)),
+    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2832&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
   text-align: center;
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: var(--muted-grey);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 24px;
-}
-
-.hero-logo {
-  margin-bottom: 16px;
-}
-
-.hero-app-logo {
-  color: var(--muted-white);
-  opacity: 0.6;
-  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+  max-width: 720px;
 }
 
 .hero-title {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 72px;
-  font-weight: 700;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
   margin: 0 0 20px;
-  letter-spacing: 4px;
 }
 
-.text-draw {
-  color: var(--muted-white);
+.hero-desc {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 36px;
 }
 
-.text-roi {
-  color: var(--muted-grey);
-}
-
-.hero-subtitle {
-  font-size: 18px;
-  color: var(--main-content-subtitle-color);
-  line-height: 1.7;
-  margin: 0 0 40px;
-  max-width: 520px;
-  opacity: 0.8;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  color: #000;
-  background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.15);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 12px;
-  font-size: 16px;
+.hero-cta {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 100px;
+  font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  color: var(--muted-white);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #111;
+  background: #fff;
+  transition: all 0.25s ease;
 }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+.hero-cta:hover {
+  background: rgba(255, 255, 255, 0.9);
   transform: translateY(-2px);
 }
 
-.hero-scroll-indicator {
+.hero-scroll {
   position: absolute;
-  bottom: 0;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+/* ====================
+   Stats
+   ==================== */
+.stats {
   display: flex;
-  flex-direction: column;
+  justify-content: space-around;
   align-items: center;
-  gap: 6px;
-  animation: fadeInUp 1s ease 1s both;
+  padding: 100px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 48px;
 }
 
-.scroll-text {
-  font-size: 12px;
-  color: var(--muted-grey);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.scroll-arrow {
-  color: var(--muted-grey);
-  font-size: 18px;
-  animation: bounceDown 2s ease-in-out infinite;
-}
-
-@keyframes bounceDown {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ========== Section Common ========== */
-.section-header {
+.stat {
   text-align: center;
-  margin-bottom: 48px;
 }
 
-.section-title {
-  font-size: 36px;
-  font-weight: 700;
-  margin: 0 0 12px;
-  background-image: var(--main-content-title-color);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: 2px;
+.stat-num {
+  font-size: 52px;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
-.section-desc {
-  font-size: 17px;
-  color: var(--main-content-subtitle-color);
-  margin: 0;
-  opacity: 0.8;
-}
-
-/* ========== Features Section ========== */
-.features {
-  padding: 80px 20px;
-  max-width: 1100px;
-  margin: 0 auto;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-}
-
-.feature-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  opacity: 0;
-  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.03), transparent 40%);
-  transition: opacity 0.5s;
-  pointer-events: none;
-}
-
-.feature-card:hover::before {
-  opacity: 1;
-}
-
-.feature-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.feature-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  flex-shrink: 0;
-}
-
-.feature-icon {
-  font-size: 22px;
-  color: #fff;
-}
-
-.feature-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--muted-white);
-  margin: 0 0 10px;
-}
-
-.feature-desc {
+.stat-label {
   font-size: 14px;
-  color: var(--muted-grey);
-  line-height: 1.6;
-  margin: 0;
-  flex: 1;
+  color: #888;
+  letter-spacing: 0.5px;
 }
 
-.feature-arrow {
-  margin-top: 16px;
-  color: var(--muted-grey);
-  font-size: 16px;
-  transition: transform 0.3s;
-}
-
-.feature-card:hover .feature-arrow {
-  transform: translateX(4px);
-  color: var(--muted-white);
-}
-
-/* ========== Workflow Section ========== */
-.workflow {
-  padding: 80px 20px 100px;
-  max-width: 900px;
+/* ====================
+   Showcase
+   ==================== */
+.showcase {
+  padding: 0 48px 160px;
+  max-width: 1400px;
   margin: 0 auto;
+}
+
+.showcase-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  margin-bottom: 160px;
+}
+
+.showcase-item:last-child {
+  margin-bottom: 0;
+}
+
+.showcase-item.reverse {
+  direction: rtl;
+}
+
+.showcase-item.reverse > * {
+  direction: ltr;
+}
+
+.showcase-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.showcase-image img {
   width: 100%;
-  box-sizing: border-box;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-item:hover .showcase-image img {
+  transform: scale(1.04);
+}
+
+.showcase-text {
+  padding: 20px 0;
+  max-width: 440px;
+}
+
+.showcase-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 20px;
+}
+
+.showcase-title {
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin: 0 0 20px;
+}
+
+.showcase-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #666;
+  margin: 0;
+}
+
+/* ====================
+   Workflow
+   ==================== */
+.workflow {
+  padding: 140px 48px;
+  background: #f6f6f6;
+}
+
+.workflow-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.workflow-header h2 {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin: 0;
 }
 
 .workflow-steps {
   display: flex;
-  flex-direction: column;
-  gap: 0;
+  gap: 80px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .step {
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
-  position: relative;
-}
-
-.step-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 16px;
-  font-weight: 700;
-  color: #000;
-  background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.step-divider {
-  position: absolute;
-  left: 19.5px;
-  top: 40px;
-  bottom: -20px;
-  width: 1px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
-}
-
-.step-content {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 48px;
   flex: 1;
 }
 
-.step-icon-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+.step-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #aaa;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
 }
 
-.step-icon {
-  font-size: 20px;
-  color: var(--muted-white);
-  opacity: 0.7;
+.step h3 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #111;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
 }
 
-.step-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--muted-white);
+.step p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
   margin: 0;
 }
 
-.step-desc {
-  font-size: 14px;
-  color: var(--muted-grey);
-  line-height: 1.6;
-  margin: 6px 0 0;
-}
-
-/* ========== CTA Section ========== */
+/* ====================
+   CTA
+   ==================== */
 .cta {
-  padding: 40px 20px 100px;
-  max-width: 800px;
-  margin: 0 auto;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.cta-card {
+  padding: 160px 24px;
   text-align: center;
-  padding: 60px 40px;
-  border-radius: 24px;
-  background: radial-gradient(ellipse at center, rgba(64, 158, 255, 0.06), transparent);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0a0a;
 }
 
-.cta-title {
-  font-size: 32px;
-  font-weight: 700;
-  margin: 0 0 12px;
-  background-image: var(--main-content-title-color);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.cta-desc {
-  font-size: 16px;
-  color: var(--muted-grey);
+.cta h2 {
+  font-size: 44px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -0.02em;
   margin: 0 0 32px;
-  opacity: 0.8;
 }
 
-.cta-btn {
+.btn-primary {
+  display: inline-block;
   padding: 16px 40px;
-  font-size: 17px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #111;
+  background: #fff;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-2px);
+}
+
+/* ====================
+   Footer
+   ==================== */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: -0.01em;
+}
+
+.footer-desc {
+  font-size: 14px;
+  color: #999;
+}
+
+/* ====================
+   Responsive
+   ==================== */
+@media (max-width: 900px) {
+  .hero-title {
+    font-size: 52px;
+  }
+
+  .showcase {
+    padding: 0 24px 100px;
+  }
+
+  .showcase-item {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 100px;
+  }
+
+  .showcase-item.reverse {
+    direction: ltr;
+  }
+
+  .showcase-title {
+    font-size: 32px;
+  }
+
+  .workflow {
+    padding: 100px 24px;
+  }
+
+  .workflow-steps {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .cta h2 {
+    font-size: 32px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    padding: 60px 24px;
+  }
+
+  .stat-num {
+    font-size: 40px;
+  }
 }
 </style>
