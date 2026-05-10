@@ -13,6 +13,7 @@ echo "代码更新完成"
 
 echo "设置文件权限..."
 chmod a+r ./*
+chmod +x deploy.sh
 
 echo "重载 Nginx 配置..."
 docker exec drawroi-nginx-1 nginx -s reload
