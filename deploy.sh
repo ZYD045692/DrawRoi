@@ -12,8 +12,8 @@ echo "设置文件权限..."
 chmod a+r ./*
 chmod +x deploy.sh
 
-echo "重载 Nginx 配置..."
-docker exec drawroi-nginx-1 nginx -s reload
+echo "重启 Nginx 容器..."
+docker restart drawroi-nginx-1
 
 echo "全部完成！代码已更新 + Nginx 已重启"
 
