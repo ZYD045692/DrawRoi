@@ -1,7 +1,7 @@
 import type { TaskStatusResponse } from '@/api/model/editTaskModel'
 import { consoleLogger } from './console'
 
-const BASE_WS_URL = 'ws://localhost:8080'
+const BASE_WS_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/^http/, 'ws')
 const MAX_RETRIES = 5
 const BASE_DELAY = 1000
 
