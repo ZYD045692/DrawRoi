@@ -4,11 +4,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: 123456
       MYSQL_DATABASE: drawroi
+    command: --default-authentication-plugin=mysql_native_password
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - /DrawRoi/backend/db/drawroi.sql:/docker-entrypoint-initdb.d/drawroi.sql
+      - ./backend/db/drawroi.sql:/docker-entrypoint-initdb.d/drawroi.sql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

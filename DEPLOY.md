@@ -11,8 +11,8 @@
 ## 服务器目录
 
 ```
-/                       ← Linux 根
-└── DrawRoi/            ← git 仓库（根目录下），所有命令在此执行
+~/
+└── DrawRoi/            ← git 仓库（家目录下），所有命令在此执行
     ├── backend/          ← Spring Boot 后端源码
     ├── renderer/         ← 用户前端源码
     ├── rendererAdmin/    ← 管理前端源码
@@ -26,7 +26,7 @@
 ```bash
 cd /
 git clone <仓库地址> DrawRoi
-cd /DrawRoi
+cd ~/DrawRoi
 docker compose up -d
 ```
 
@@ -38,7 +38,7 @@ docker compose up -d
 代码变更后重新构建并启动有变动的服务：
 
 ```bash
-cd /DrawRoi
+cd ~/DrawRoi
 git pull
 docker compose up -d --build
 ```
@@ -55,7 +55,7 @@ docker compose restart backend
 
 | 服务 | 构建上下文 | 说明 |
 |------|----------|------|
-| `model` | 当前目录（`/DrawRoi/`） | 基于 `pyproject1.toml` 装依赖（flask/pillow，无 torch），拷 `api1.py` |
+| `model` | 当前目录（`~/DrawRoi/`） | 基于 `pyproject1.toml` 装依赖（flask/pillow，无 torch），拷 `api1.py` |
 | `backend` | `./backend/` | 多阶段构建：Maven 编译打包 → JRE 运行，`pom.xml` 和 `src/` 基于 backend/ 目录 |
 
 ## 服务说明
