@@ -81,8 +81,32 @@ docker compose restart backend
 docker compose stop
 docker compose start
 docker compose down
+docker compose down -v              # 同时删除数据卷（MySQL 重置）
 
 # 进入容器
 docker compose exec backend sh
 docker compose exec mysql mysql -uroot -p123456 drawroi
 ```
+
+## 故障排查
+
+### `Public Key Retrieval is not allowed`
+
+MySQL 8.0 默认使用 `caching_sha2_password` 认证插件，连接时 JDBC 驱动需要检索服务器公钥。
+
+`docker-compose.yml` 已配置 `command: --default-authentication-plugin=mysql_native_password`，但**该参数仅在 MySQL 首次初始化时生效**（即 `mysql_data` 卷为空时）。如果卷中已有旧数据，root 用户早已以 `caching_sha2_password` 创建，改 command 不会追溯修改。
+
+**解决方法**：强制重建镜像（确保最新配置打入 JAR）+ 销毁旧数据卷 + 重启。
+
+```bash
+# 1. 强制重建镜像（跳过 Docker/Maven 缓存）
+docker compose build --no-cache backend
+
+# 2. 销毁旧 MySQL 数据卷，让 MySQL 以 mysql_native_password 初始化
+docker compose down -v
+
+# 3. 重新启动
+docker compose up -d
+```
+
+⚠ `-v` 会清空数据库，仅适用于开发/测试环境或确认数据可丢弃时。生产环境应导出数据后恢复，或改用 JDBC URL 参数 `allowPublicKeyRetrieval=true`。
