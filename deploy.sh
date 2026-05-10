@@ -1,9 +1,6 @@
 #!/bin/bash
 
-#返回上目录
-cd ~
-
-cd /DrawRoi
+cd ~/DrawRoi || exit 1
 
 echo "强制同步远程代码..."
 git fetch origin
