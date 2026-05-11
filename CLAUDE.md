@@ -6,7 +6,9 @@
 
 - 禁止主动向用户建议 git 相关操作（commit、push、branch 等），除非用户明确要求。
 - `dist/` 为前端构建产物目录，仅供部署使用，不参与开发修改，无需关注。
+- 生成 SVG 文件后，自动调用 `paper/rsvg/rsvg-convert.exe` 转换为同名 PNG。
 - 除非用户主动询问，否则不讨论 `.gitignore` 相关话题。
+- git 命令必须在仓库根目录（`d:\Desktop\drawRoi`）下执行，勿在子目录中执行。
 
 ## 项目简介
 
@@ -21,7 +23,7 @@ DrawROI — 遥感影像变化检测全栈平台。支持光学（OPT）与合�
 | `backend/` | Spring Boot 4.0.3 WebFlux + JPA + JWT + WebSocket |
 | `model/` | PyTorch 2.7 + Flask 3 推理服务 + 训练系统 |
 | `paper/` | 毕业设计说明书 Word 生成工具链 |
-| `paper/rsvg/` | SVG→PNG 转换工具 (rsvg-convert.exe) |
+| `paper/rsvg/` | SVG→PNG 转换工具 (`rsvg-convert.exe`) |
 | `paper/tmp/` | 调试/测试脚本 |
 | `scripts/` | 启动/部署脚本 |
 | `dist/` | 构建产物 |
