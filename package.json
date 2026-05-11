@@ -13,8 +13,5 @@
     "preview:frontend": "start \"User Preview\" /d renderer npm run preview -- --port 5200",
     "preview:admin": "start \"Admin Preview\" /d rendererAdmin npm run preview -- --port 5201",
     "preview": "npm run dev:model && npm run preview:backend && npm run preview:frontend && npm run preview:admin"
-  },
-  "dependencies": {
-    "sharp": "^0.34.5"
   }
 }
