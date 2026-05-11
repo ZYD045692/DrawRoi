@@ -8,6 +8,13 @@
 | Docker Compose | V2 |
 | Git | — |
 
+## 生产环境
+
+| 应用 | 访问地址 |
+|------|---------|
+| 用户端 | [https://drawroi.top](https://drawroi.top) |
+| 管理端 | [https://drawroi.top/admin/](https://drawroi.top/admin/) |
+
 ## 服务器目录
 
 ```
@@ -17,9 +24,19 @@
     ├── renderer/         ← 用户前端源码
     ├── rendererAdmin/    ← 管理前端源码
     ├── model/            ← 推理服务（Flask）
+    ├── conf/nginx/       ← Nginx 生产配置
     ├── dist/             ← 构建产物（提交到 git）
     └── docker-compose.yml
 ```
+
+## Docker 挂载目录
+
+| 宿主机路径 | 挂载至 | 说明 |
+|-----------|--------|------|
+| `/var/drawroidata/` | backend 容器 `/var/drawroidata/` | 上传影像、推理结果 |
+| `/var/ssl/` | nginx 容器 `/var/ssl/` | SSL 证书 |
+| `/var/log/nginx/` | nginx 容器 `/var/log/nginx/` | Nginx 日志 |
+| `/var/cache/nginx/` | nginx 容器 `/var/cache/nginx/` | Nginx 缓存 |
 
 ## 首次部署
 
@@ -55,7 +72,7 @@ docker compose restart backend
 
 | 服务 | 构建上下文 | 说明 |
 |------|----------|------|
-| `model` | 当前目录（`~/DrawRoi/`） | 基于 `pyproject1.toml` 装依赖（flask/pillow，无 torch），拷 `api1.py` |
+| `model` | `./model/` | 基于 `pyproject1.toml` 装依赖（flask/pillow，无 torch），拷 `api1.py` |
 | `backend` | `./backend/` | 多阶段构建：Maven 编译打包 → JRE 运行，`pom.xml` 和 `src/` 基于 backend/ 目录 |
 
 ## 服务说明

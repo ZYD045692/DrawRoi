@@ -84,6 +84,41 @@ def _set_run_font(run, font_name: str, font_size, east_asia: str = None,
     rpr.rFonts.set(qn('w:hAnsi'), font_name)
 
 
+def _add_space_run(paragraph, count: int = 1, font_name: str = None, font_size = None) -> None:
+    """在段落中添加 count 个空格，可指定字体和字号。默认宋体小四。"""
+    fn = font_name or FONT_SONGTI
+    fs = font_size or Pt(SIZE_XIAOSI)
+    _set_run_font(paragraph.add_run(" " * count), fn, fs)
+
+
+def _end_section(doc, start_type) -> None:
+    """在最后一个段落的 pPr 上附加分节符，避免 add_section 产生空行。"""
+    from copy import deepcopy
+    from docx.oxml.ns import qn
+    body = doc._element.body
+    old_sectPr = body.find(qn('w:sectPr'))
+    if old_sectPr is None:
+        return
+    body.remove(old_sectPr)
+    break_sectPr = deepcopy(old_sectPr)
+    for child in list(break_sectPr):
+        if child.tag == qn('w:type'):
+            break_sectPr.remove(child)
+    type_elem = OxmlElement('w:type')
+    type_map = {WD_SECTION_START.NEW_PAGE: 'nextPage', WD_SECTION_START.NEW_COLUMN: 'nextColumn',
+                WD_SECTION_START.CONTINUOUS: 'continuous', WD_SECTION_START.EVEN_PAGE: 'evenPage',
+                WD_SECTION_START.ODD_PAGE: 'oddPage'}
+    type_elem.set(qn('w:val'), type_map.get(start_type, 'nextPage'))
+    break_sectPr.append(type_elem)
+    last_p = body.findall(qn('w:p'))[-1]
+    pPr = last_p.find(qn('w:pPr'))
+    if pPr is None:
+        pPr = OxmlElement('w:pPr')
+        last_p.insert(0, pPr)
+    pPr.append(break_sectPr)
+    body.append(old_sectPr)
+
+
 def _insert_blank_lines(doc, count: int, line_spacing=LINE_SPACING_1_5,
                         page_break_first: bool = False):
     """插入空白行（带显式段间距和空格 run）。page_break_first=True 时第一页带分页符。"""
@@ -118,7 +153,7 @@ def _add_inline_math_paragraph(paragraph, text: str):
     for part in parts:
         if part.startswith('<math'):
             try:
-                paragraph._element.append(mathml_to_omml(part))
+                _add_omml_to_paragraph(paragraph, mathml_to_omml(part))
             except Exception:
                 formula_text = re.sub(r'<[^>]+>', '', part).strip()
                 _add_body_run(paragraph, formula_text, is_formula=True)
@@ -248,6 +283,27 @@ def mathml_to_omml(mathml_str: str) -> 'OxmlElement':
     return parse_xml(omml_xml)
 
 
+def _add_omml_to_paragraph(paragraph, omml_element, font_size=None) -> None:
+    """将 OMML 公式元素包在 run 中追加到段落，并设 Cambria Math 字号。默认小四。"""
+    fs = font_size or Pt(SIZE_XIAOSI)
+    r = OxmlElement('w:r')
+    rPr = OxmlElement('w:rPr')
+    rFonts = OxmlElement('w:rFonts')
+    rFonts.set(qn('w:ascii'), FONT_CAMBRIA_MATH)
+    rFonts.set(qn('w:hAnsi'), FONT_CAMBRIA_MATH)
+    rFonts.set(qn('w:eastAsia'), FONT_SONGTI)
+    rPr.append(rFonts)
+    sz = OxmlElement('w:sz')
+    sz.set(qn('w:val'), str(int(fs.pt * 2)))
+    rPr.append(sz)
+    szCs = OxmlElement('w:szCs')
+    szCs.set(qn('w:val'), str(int(fs.pt * 2)))
+    rPr.append(szCs)
+    r.append(rPr)
+    r.append(omml_element)
+    paragraph._element.append(r)
+
+
 # =============================================================================
 # 解析 Markdown 文件
 # =============================================================================
@@ -273,7 +329,7 @@ def parse_markdown(md_path: str) -> list:
         结构化内容列表
     """
     content_list = []
-    with open(md_path, "r", encoding="utf-8") as f:
+    with open(md_path, "r", encoding="utf-8-sig") as f:
         lines = f.readlines()
 
     i = 0
@@ -359,9 +415,8 @@ def parse_markdown(md_path: str) -> list:
             i += 1
             continue
 
-        # 表注：表X.Y  title（后接 | 表格）
-        table_cap_match = re.match(r'^(表\d+\.\d+\s+\S)', stripped)
-        if table_cap_match and i + 1 < len(lines):
+        # 表注：非空行 + 下一行是 | 表格
+        if stripped and not stripped.startswith("|") and i + 1 < len(lines):
             next_line = lines[i + 1].rstrip("\n").strip()
             if next_line.startswith("|"):
                 caption = stripped
@@ -543,7 +598,7 @@ def _add_heading_with_spaces(paragraph, text: str, font_name: str, font_size, bo
         if part.isspace():
             _set_run_font(paragraph.add_run(part), FONT_SONGTI, Pt(SIZE_XIAOSI))
         elif part:
-            _set_run_font(paragraph.add_run(part), font_name, font_size, bold=bold)
+            _set_run_font(paragraph.add_run(part), FONT_TIMES, font_size, east_asia=font_name, bold=bold)
 
 
 def format_heading1(paragraph, text: str) -> None:
@@ -580,7 +635,7 @@ def format_heading3(paragraph, text: str) -> None:
 
 
 def _add_body_run(paragraph, text: str, is_formula: bool = False) -> None:
-    """在段落中添加正文或公式 run。"""
+    """在段落中添加正文或公式 run，中文字体走 east_asia，西文走 ascii。"""
     if is_formula:
         _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=True)
     else:
@@ -616,17 +671,35 @@ def format_image_caption(paragraph, text: str) -> None:
 format_table_caption = format_image_caption
 
 
-def format_display_math(paragraph, text: str = "", mathml: str = "") -> None:
-    """块级公式：优先 MathML→OMML，否则 Cambria Math 斜体。居中，段前段后6pt。"""
+def format_display_math(paragraph, text: str = "", mathml: str = "", eq_number: str = None) -> None:
+    """块级公式：优先 MathML→OMML，否则 Cambria Math 斜体。eq_number 时右顶格排。"""
+    if eq_number:
+        pPr = paragraph._element.get_or_add_pPr()
+        tabs_elem = OxmlElement('w:tabs')
+        center_tab = OxmlElement('w:tab')
+        center_tab.set(qn('w:val'), 'center')
+        center_tab.set(qn('w:pos'), '4536')
+        tabs_elem.append(center_tab)
+        right_tab = OxmlElement('w:tab')
+        right_tab.set(qn('w:val'), 'right')
+        right_tab.set(qn('w:pos'), '9072')
+        tabs_elem.append(right_tab)
+        pPr.append(tabs_elem)
+        paragraph.add_run('\t')
+
     if mathml:
         try:
-            paragraph._element.append(mathml_to_omml(mathml))
+            _add_omml_to_paragraph(paragraph, mathml_to_omml(mathml))
         except Exception:
             _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=True)
     else:
         _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=True)
 
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    if eq_number:
+        paragraph.add_run('\t')
+        _set_run_font(paragraph.add_run(eq_number), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI))
+
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER if not eq_number else WD_ALIGN_PARAGRAPH.LEFT
     paragraph.paragraph_format.line_spacing = LINE_SPACING_1_5
     paragraph.paragraph_format.first_line_indent = None
     paragraph.paragraph_format.space_before = Pt(6)
@@ -692,7 +765,7 @@ def add_three_line_table(doc, table_data: dict) -> None:
         for part in parts:
             if part.startswith('<math'):
                 try:
-                    p._element.append(mathml_to_omml(part))
+                    _add_omml_to_paragraph(p, mathml_to_omml(part), Pt(SIZE_WUHAO))
                 except Exception:
                     formula_text = re.sub(r'<[^>]+>', '', part).strip()
                     _set_run_font(p.add_run(formula_text), FONT_CAMBRIA_MATH,
@@ -734,8 +807,62 @@ def add_three_line_table(doc, table_data: dict) -> None:
 
 
 
-def add_image_to_doc(doc, img_path: str, alt_text: str, base_dir: str) -> None:
-    """插入图片并添加图注。"""
+def _add_svg(doc, svg_path: str, width_inches: float = 5.5) -> None:
+    """SVG 直接嵌入 Word，a:blip 直接引用 SVG 图片 part。"""
+    import uuid
+    from docx.opc.part import Part
+    from docx.opc.packuri import PackURI
+
+    with open(svg_path, 'rb') as f:
+        svg_bytes = f.read()
+
+    svg_name = os.path.basename(svg_path)
+    part_name = f'/word/media/{uuid.uuid4().hex[:8]}_{svg_name}'
+    svg_part = Part(PackURI(part_name), 'image/svg+xml', svg_bytes, doc.part.package)
+    svg_rId = doc.part.relate_to(svg_part, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image')
+
+    cx = int(width_inches * 914400)
+    cy = int(width_inches * 0.6 * 914400)
+
+    drawing_xml = (
+        f'<w:drawing xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+        f' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+        f' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+        f' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        f'  <wp:inline distT="0" distB="0" distL="0" distR="0">'
+        f'    <wp:extent cx="{cx}" cy="{cy}"/>'
+        f'    <wp:docPr id="1" name="{svg_name}"/>'
+        f'    <a:graphic>'
+        f'      <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'        <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'          <pic:nvPicPr>'
+        f'            <pic:cNvPr id="0" name="{svg_name}"/>'
+        f'            <pic:cNvPicPr/>'
+        f'          </pic:nvPicPr>'
+        f'          <pic:blipFill>'
+        f'            <a:blip r:embed="{svg_rId}"/>'
+        f'            <a:stretch><a:fillRect/></a:stretch>'
+        f'          </pic:blipFill>'
+        f'          <pic:spPr>'
+        f'            <a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+        f'            <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+        f'          </pic:spPr>'
+        f'        </pic:pic>'
+        f'      </a:graphicData>'
+        f'    </a:graphic>'
+        f'  </wp:inline>'
+        f'</w:drawing>'
+    )
+
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_elem = OxmlElement('w:r')
+    run_elem.append(parse_xml(drawing_xml))
+    p._element.append(run_elem)
+
+
+def add_image_to_doc(doc, img_path: str, alt_text: str, base_dir: str, fig_number: str = None) -> None:
+    """插入图片并添加图注（fig_number 如 "图2.1"）。"""
     if not os.path.isabs(img_path):
         img_path = os.path.join(base_dir, img_path)
     img_path = os.path.abspath(img_path)
@@ -747,12 +874,16 @@ def add_image_to_doc(doc, img_path: str, alt_text: str, base_dir: str) -> None:
         run.font.color.rgb = RGBColor(0xFF, 0x00, 0x00)
         return
 
-    paragraph = doc.add_paragraph()
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = paragraph.add_run()
-    run.add_picture(img_path, width=Inches(5.5))
+    if img_path.lower().endswith('.svg'):
+        _add_svg(doc, img_path, width_inches=5.5)
+    else:
+        paragraph = doc.add_paragraph()
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = paragraph.add_run()
+        run.add_picture(img_path, width=Inches(5.5))
 
-    format_image_caption(doc.add_paragraph(), alt_text)
+    caption_text = f"{fig_number}  {alt_text}" if fig_number else alt_text
+    format_image_caption(doc.add_paragraph(), caption_text)
 
 
 def insert_abstract_page_zh(doc, md_path: str) -> None:
@@ -766,7 +897,7 @@ def insert_abstract_page_zh(doc, md_path: str) -> None:
         print(f"[警告] 摘要文件不存在: {md_path}")
         return
 
-    with open(md_path, "r", encoding="utf-8") as f:
+    with open(md_path, "r", encoding="utf-8-sig") as f:
         for line in f:
             stripped = line.strip()
             if stripped.startswith("# "):
@@ -828,7 +959,7 @@ def insert_abstract_page_en(doc, md_path: str) -> None:
         print(f"[警告] 摘要文件不存在: {md_path}")
         return
 
-    with open(md_path, "r", encoding="utf-8") as f:
+    with open(md_path, "r", encoding="utf-8-sig") as f:
         for line in f:
             stripped = line.strip()
             if re.match(r'^#{1,2}\s+Abstract', stripped):
@@ -933,7 +1064,7 @@ def insert_acknowledgments(doc, md_path: str) -> None:
         print(f"[警告] 致谢文件不存在: {md_path}")
         return
 
-    with open(md_path, "r", encoding="utf-8") as f:
+    with open(md_path, "r", encoding="utf-8-sig") as f:
         content_text = "".join(f.readlines())
     content_text = re.sub(r'^# .*\n', '', content_text, count=1).strip()
 
@@ -965,7 +1096,7 @@ def insert_references(doc, md_path: str) -> None:
         print(f"[警告] 参考文献文件不存在: {md_path}")
         return
 
-    with open(md_path, "r", encoding="utf-8") as f:
+    with open(md_path, "r", encoding="utf-8-sig") as f:
         lines = f.readlines()
 
     refs = [line.strip() for line in lines if line.strip() and not line.strip().startswith("# ")]
@@ -1170,10 +1301,14 @@ def fill_markdown_to_docx(docx_path: str, md_content: list, base_dir: str,
         insert_abstract_page_en(doc, abstract_en)
     insert_toc_page(doc)
 
-    # 插入分节符，正文归入第 2 节（阿拉伯页码）
-    doc.add_section(WD_SECTION_START.NEW_PAGE)
+    # 插入分节符（挂到目录最后一段上），正文归入第 2 节（阿拉伯页码）
+    _end_section(doc, WD_SECTION_START.NEW_PAGE)
 
     first_h1 = True  # 第一个 h1 已由分节符分页，不再加分页符
+    current_chapter = 0
+    fig_counter = 0
+    tbl_counter = 0
+    eq_counter = 0
     for item in md_content:
         item_type = item["type"]
 
@@ -1187,6 +1322,12 @@ def fill_markdown_to_docx(docx_path: str, md_content: list, base_dir: str,
                 run.add_break(WD_BREAK.PAGE)
             first_h1 = False
             format_heading1(p, item["text"])
+            # 解析章号，重置节内计数器
+            ch_match = re.match(r'(\d+)', item["text"])
+            current_chapter = int(ch_match.group(1)) if ch_match else current_chapter + 1
+            fig_counter = 0
+            tbl_counter = 0
+            eq_counter = 0
 
         elif item_type == "h2":
             p = doc.add_paragraph()
@@ -1201,21 +1342,27 @@ def fill_markdown_to_docx(docx_path: str, md_content: list, base_dir: str,
             format_body(p, item["text"])
 
         elif item_type == "display_math":
+            eq_counter += 1
             p = doc.add_paragraph()
-            format_display_math(p, item.get("text", ""), item.get("mathml", ""))
+            format_display_math(p, item.get("text", ""), item.get("mathml", ""),
+                                eq_number=f"({current_chapter}.{eq_counter})")
 
         elif item_type == "image":
-            add_image_to_doc(doc, item["path"], item["alt"], base_dir)
+            fig_counter += 1
+            fig_number = f"图{current_chapter}.{fig_counter}"
+            add_image_to_doc(doc, item["path"], item["alt"], base_dir, fig_number)
 
         elif item_type == "quote":
             p = doc.add_paragraph()
             format_quote(p, item["text"])
 
         elif item_type == "table":
+            tbl_counter += 1
             # 若有表注，先居中排于表的上方
             if "caption" in item["data"]:
                 p = doc.add_paragraph()
-                format_table_caption(p, item["data"]["caption"])
+                caption_text = f"表{current_chapter}.{tbl_counter}  {item['data']['caption']}"
+                format_table_caption(p, caption_text)
             add_three_line_table(doc, item["data"])
 
     # 正文后插入致谢和参考文献
@@ -1248,7 +1395,7 @@ def main():
 
     parser = argparse.ArgumentParser(description="将 Markdown 转换为毕业设计格式 Word 文档")
     parser.add_argument("--md", default="doc/thesis.md", help="输入 Markdown 文件路径")
-    parser.add_argument("--out", default="output/thesis/thesis.docx", help="输出 Word 文件路径")
+    parser.add_argument("--out", default="output/thesis/刘青峰_221210100105_基于BIT的跨模态洪水淹没范围变化检测系统的设计与实现.docx", help="输出 Word 文件路径")
     parser.add_argument("--abstract-zh", default="doc/Abstract_zh.md", help="中文摘要 md 文件")
     parser.add_argument("--abstract-en", default="doc/Abstract_en.md", help="英文摘要 md 文件")
     parser.add_argument("--acknowledgments", default="doc/Acknowledgments.md", help="致谢 md 文件")

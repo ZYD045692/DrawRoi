@@ -29,7 +29,8 @@ Thumbs.db
 
 # --- large data files (zip) ---
 *.zip
-data/
+data/             # 训练数据集（CAU-FLOOD 等）
+model/data/           # 模型训练/验证数据
 backend/drawroi/data/
 
 # --- temp ---
@@ -44,3 +45,14 @@ backend/drawroi/uploads/
 .env
 .env.local
 .env.*.local
+
+# --- 目录说明（不参与 git 忽略，仅作注释） ---
+# renderer/        — 用户前端 Vue 3 + TypeScript
+# rendererAdmin/   — 管理端前端 Vue 3 + ECharts
+# backend/         — Spring Boot WebFlux 后端 API
+# model/           — PyTorch 模型训练与 Flask 推理服务
+# conf/            — Nginx 生产配置
+# paper/           — 毕业论文 Markdown 源码
+# scripts/         — 开发/部署脚本
+# dist/            — 构建产物（需提交）
+# data/            — 数据集（gitignored）

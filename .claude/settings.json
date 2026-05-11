@@ -17,7 +17,9 @@
       "Bash(cp *)",
       "Bash(mkdir *)",
       "Bash(curl *)",
-      "Bash(~/.claude/skills/browser/browser/scripts/start.js)"
+      "Bash(~/.claude/skills/browser/browser/scripts/start.js)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ]
   }
 }
