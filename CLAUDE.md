@@ -5,6 +5,7 @@
 ## 规则
 
 - 禁止主动向用户建议 git 相关操作（commit、push、branch 等），除非用户明确要求。
+- 重大功能更新时同步修改对应模块的 README 文件。
 - `dist/` 为前端构建产物目录，仅供部署使用，不参与开发修改，无需关注。
 - 生成 SVG 文件后，自动调用 `paper/rsvg/rsvg-convert.exe` 转换为同名 PNG。
 - 除非用户主动询问，否则不讨论 `.gitignore` 相关话题。
