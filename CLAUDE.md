@@ -25,7 +25,8 @@ DrawROI — 遥感影像变化检测全栈平台。支持光学（OPT）与合�
 | `model/` | PyTorch 2.7 + Flask 3 推理服务 + 训练系统 |
 | `paper/` | 毕业设计说明书 Word 生成工具链 |
 | `paper/rsvg/` | SVG→PNG 转换工具 (`rsvg-convert.exe`) |
-| `paper/tmp/` | 调试/测试脚本 |
+| `paper/scripts/` | ER 图生成、调试/测试脚本 |
+| `paper/tmp/` | 临时文件 |
 | `scripts/` | 启动/部署脚本 |
 | `dist/` | 构建产物 |
 | `data/` | 数据集 (gitignored) |

@@ -24,56 +24,49 @@ BIT（Bitemporal Image Transformer）针对变化检测任务对Transformer进�
 采用前后端分离的四层架构，表现层分用户端与管理端独立部署，业务层基于响应式框架构建，模型服务层与业务层解耦，层间通过REST API与WebSocket通信。
 （3）平台实现
 围绕用户端与管理端两类功能性需求设计数据库，支撑洪水检测、批量洪水检测与审查标记三个核心业务流程，经测试验证系统在功能完整性、推理性能与安全性方面均达到设计要求。
-# 2  相关技术基础
-## 2.1  遥感影像变化检测
-给定同一地理区域不同时相的两幅已配准（像素坐标与地理坐标对齐）遥感影像，设其分别为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></math>和<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>2</mn></msub></mrow></math>，地理区域为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A9;</mi><mo>&#x02282;</mo><msup><mi>&#x0211D;</mi><mn>2</mn></msup></mrow></math>，目标是学习一个二元标记函数将每个像素分类为变化或未变化：
+# 2  跨模态洪水淹没范围变化检测系统实现相关技术基础
+## 2.1  变化检测的问题定义
+变化检测可抽象为一个逐像素的二元分类问题：根据同一区域在不同时刻获取的观测数据，判断每个像素是否发生变化。其数学形式化如下。
+给定同一区域在不同时刻获取的两幅已配准（像素坐标与地理坐标对齐）观测数据，设其分别为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></math>和<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>2</mn></msub></mrow></math>，地理区域为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A9;</mi><mo>&#x02282;</mo><msup><mi>&#x0211D;</mi><mn>2</mn></msup></mrow></math>，目标是学习一个二元标记函数将每个像素分类为变化或未变化：
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mi>:</mi><mi>&#x003A9;</mi><mo>&#x02192;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 表示该位置发生变化，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>表示未变化。给定模型参数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi></mrow></math>，变化检测通过最大化条件概率来估计最优标记：
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>arg</mi><msub><mo>max</mo><mrow><mi>y</mi></mrow></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub><mi>;</mi><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
 在有监督学习中，利用标注数据集<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D49F;</mi></mrow></math>通过最小化损失函数优化模型参数：
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x00398;</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mi>arg</mi><msub><mo>min</mo><mrow><mi>&#x00398;</mi></mrow></msub><munder><mo>&#x02211;</mo><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mi>&#x1D49F;</mi></mrow></munder><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub><mi>;</mi><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
-其中<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mi>;</mi><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo></mrow></math>为参数化的变化检测模型，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math>为损失函数。在本文的跨模态场景中，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></math>为灾前光学影像，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>2</mn></msub></mrow></math>为灾后SAR影像，二者成像机理与数据分布存在本质差异，像素值不可直接比较。模型需分别对两种模态提取特征，映射至共享特征空间后进行比较判别：
+其中<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mi>;</mi><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo></mrow></math>为参数化的变化检测模型，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math>为损失函数。在跨模态洪水淹没范围变化检测中，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></math>为灾前光学影像，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>2</mn></msub></mrow></math>为灾后SAR影像，二者成像机理与数据分布存在本质差异，像素值不可直接比较。模型需分别对两种模态提取特征，映射至共享特征空间后进行比较判别：
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub><mi>;</mi><mi>&#x00398;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003C6;</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><msub><mi>&#x003C6;</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>
-其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C6;</mi><mn>1</mn></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C6;</mi><mn>2</mn></msub></mrow></math>分别为光学和SAR影像的特征提取器，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math>为差异判别函数，输出变化概率图。洪水变化检测即在此框架下，将像素分类为洪水区域与非洪水区域。
-模型性能采用准确率（Accuracy）、精确率（Precision）、召回率（Recall）、F1 Score和交并比（IoU）五项指标进行量化评价，各指标的公式定义与详细分析见第3.2.3节。
-## 2.2  BIT模型原理
-BIT（Bitemporal Image Transformer）是一种面向高分辨率遥感图像变化检测的深度学习模型，其核心思想是将感兴趣的变化高级概念通过少数几个紧凑的视觉词，即语义标记（semantic tokens）来表示。该模型充分利用了Transformer架构在全局上下文建模方面的能力，通过将CNN提取的局部语义特征压缩到标记空间中进行时空关系推理，有效提升了变化检测的精度与完整性。
-BIT模型的整体架构由四个核心组件构成：基于孪生全卷积网络（Siamese FCN）的语义特征提取器、Tokenizer模块、Transformer编码器-解码器模块以及变化预测头，其结构如图2.1所示。各组件的职责与数据流如下所述。
-![BIT模型结构图](../pictures/12.png)
-（1）孪生全卷积特征提取器
-输入层接收配对的灾前光学影像与灾后SAR影像，两张图像分别通过一个共享权重的孪生全卷积网络提取高级语义特征。FCN主干网络通常采用ResNet或类似的卷积骨干，通过多层卷积与下采样操作输出特征图。设输入影像尺寸为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x000D7;</mo><mi>W</mi></mrow></math>，则输出特征图的空间分辨率降低为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x000D7;</mo><mi>w</mi></mrow></math>（通常为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0002F;</mo><mn>16</mn><mo>&#x000D7;</mo><mi>W</mi><mo>&#x0002F;</mo><mn>16</mn></mrow></math>），通道维度升高至<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math>，从而在保持丰富语义信息的同时降低后续Transformer模块的计算开销。
-（2）Tokenizer模块
-Tokenizer模块是BIT的核心创新之一，负责将CNN输出的密集像素级特征图转换为紧凑的语义标记向量序列。该模块采用可学习的空间注意力池化机制：首先，通过一组<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x000D7;</mo><mn>1</mn></mrow></math>卷积层为特征图的每个空间位置计算注意力权重图；然后，利用这些注意力权重对空间维度进行加权求和，将每个通道的空间信息压缩为固定数量<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>（通常远小于<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x000D7;</mo><mi>w</mi></mrow></math>）的标记向量。每个标记向量可视为图像中某一关键语义概念的紧凑表示，如水体、建筑、植被等。
-从计算效率角度分析，标准Transformer的自注意力机制计算复杂度为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>N</mi><mn>2</mn></msup><mo>&#x000B7;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 为输入序列长度，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> 为特征维度。若直接将CNN特征图的每个空间位置视为一个标记，则 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>h</mi><mo>&#x000D7;</mo><mi>w</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x0002F;</mo><mn>16</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo>&#x0002F;</mo><mn>16</mn><mo stretchy="false">&#x00029;</mo></mrow></math>，对于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>256</mn><mo>&#x000D7;</mo><mn>256</mn></mrow></math> 的输入影像，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>16</mn><mo>&#x000D7;</mo><mn>16</mn><mo>&#x0003D;</mo><mn>256</mn></mrow></math>，对应的自注意力计算量约为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mn>256</mn><mn>2</mn></msup><mo>&#x000B7;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>65536</mn><mo>&#x000B7;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。Tokenizer模块通过将序列长度从256压缩至 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>（通常取4），使自注意力计算量降低为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>K</mi><mn>2</mn></msup><mo>&#x000B7;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>16</mn><mo>&#x000B7;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，计算复杂度缩减至原来的约 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>4096</mn></mrow></math>。这种语义标记压缩机制使BIT在保持全局建模能力的同时，具备了处理高分辨率遥感影像的计算可行性。
-语义标记压缩率可量化为：
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>h</mi><mo>&#x000D7;</mo><mi>w</mi></mrow><mrow><mi>K</mi></mrow></mfrac></mrow></math>
-其中<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math>为空间位置数与标记数之比。以典型配置为例，当<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003D;</mo><mi>w</mi><mo>&#x0003D;</mo><mn>32</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math>时，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mn>1024</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>256</mn></mrow></math>，即每1个语义标记平均承载原始特征图中256个空间位置的信息。这种高压缩率确保了Transformer模块可在极低的计算开销下完成全局时空上下文建模。
-（3）Transformer编码器-解码器模块
-Transformer编码器接收来自两个时间相位的语义标记序列，在紧凑的标记空间中建模它们之间的时空上下文关系。编码器由多层自注意力机制（Self-Attention）和前馈神经网络（Feed-Forward Network，FFN）组成。
-自注意力机制的计算过程可形式化描述为：对于输入序列<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><mi>N</mi><mo>&#x000D7;</mo><mi>D</mi></mrow></msup></mrow></math>，首先通过线性变换得到查询矩阵<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math>、键矩阵<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>和值矩阵<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>：
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>Z</mi><msub><mi>W</mi><mi>Q</mi></msub><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0003D;</mo><mi>Z</mi><msub><mi>W</mi><mi>K</mi></msub><mo>&#x0002C;</mo><mi>V</mi><mo>&#x0003D;</mo><mi>Z</mi><msub><mi>W</mi><mi>V</mi></msub></mrow></math>
-然后计算缩放点积注意力：
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Attention</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><mrow><msqrt><mrow><msub><mi>D</mi><mi>k</mi></msub></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math>
-其中<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>k</mi></msub></mrow></math>为键向量的维度，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msub><mi>D</mi><mi>k</mi></msub></mrow></msqrt></mrow></math>为缩放因子，用于防止点积值过大导致softmax梯度消失。自注意力的计算复杂度为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>N</mi><mn>2</mn></msup><mo>&#x000B7;</mo><msub><mi>D</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>，其中<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>为序列长度。该二次复杂度是Transformer架构的主要计算瓶颈，也是BIT设计Tokenizer模块进行序列压缩的根本动机。
-通过自注意力机制，每个标记都可以关注到同一时相及另一时相的所有其他标记，从而捕获全局的时空依赖关系。这种全局建模能力使BIT能够区分真正的语义变化与由光照、季节、传感器差异等因素引起的伪变化，在跨模态场景下尤为关键。
-Transformer解码器将编码器输出的富含上下文信息的标记重新投影回像素空间。解码器通过交叉注意力机制（Cross-Attention），以原始CNN特征作为查询（Query），以编码器输出的上下文标记作为键（Key）和值（Value），将标记中蕴含的全局上下文信息注入到像素级特征中，生成细化的特征图。经过解码器增强后的特征图在变化相关区域具有更强的判别能力，有效抑制了背景区域的干扰响应。
-（4）变化预测头
-变化预测头首先计算两时相细化特征图之间的特征差异图像（Feature Difference Image， FDI），即逐像素地计算双时相特征的差的绝对值。FDI经过一个浅层的卷积神经网络进行特征映射与通道压缩，输出单通道的变化概率图。概率图中每个像素的值表示该位置发生变化的置信度，取值范围为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math>，通过设定阈值（通常为0.5）可得到二值化的变化检测结果。
-## 2.3  其他变化检测网络
-除BIT外，本系统还集成了FC-EF、DSIFN和HAFF三种具有代表性的变化检测网络作为对比模型。三者分别基于不同的技术路线设计，在特征融合方式、监督策略和注意力机制等方面各具特色，以下分别阐述其核心原理、技术差异及适用性分析。
-（1）FC-EF
-FC-EF（Fully Convolutional Early Fusion）是一种基于U-Net架构的全卷积神经网络，专为变化检测任务设计。该模型采用早期融合策略，将双时相影像在通道维度拼接后输入单分支编码器-解码器网络。编码器包含四个下采样块，通过卷积层、批归一化与ReLU激活提取多尺度特征；解码器通过转置卷积恢复空间分辨率，并引入跳跃连接融合编码器对应层的特征。FC-EF的核心特点在于结构简洁、参数量较小，适合作为轻量级基线模型，但其早期融合策略未能充分利用双时相特征的对比差异，且缺乏全局上下文建模能力。在适用性上，FC-EF适用于计算资源受限或对推理速度要求较高的场景，在洪水检测任务中可作为基线模型用于评估其他复杂方法的性能增益，但对于大面积、不规则边界的洪水区域，其检测完整性可能受限。
-（2）DSIFN
-DSIFN（Deeply Supervised Image Fusion Network）采用全卷积双流架构与深度监督机制，并以VGG16作为特征提取主干网络。该模型首先通过两个独立的编码器分支分别提取双时相影像的深度特征，然后将提取的多级特征送入深度监督的差异判别网络（DDN）进行变化检测。DSIFN利用通道注意力模块和空间注意力模块融合原始图像的多级深度特征与图像差异特征，并通过在网络中间层直接引入变化图损失进行深度监督，以端到端方式训练。其核心优势在于深度监督机制在中间层引入辅助监督信号，促进了梯度传播并增强了边界定位能力；双流架构分别处理双时相影像，保留了更多的时相特异性信息。在适用性上，DSIFN适用于对边界定位精度要求较高的变化检测场景，对于边界清晰的洪水区域（如河流溢洪）具有较好的检测效果，但其依赖多层级特征融合的复杂结构在跨模态数据上面临特征空间对齐的挑战。
-（3）HAFF
-HAFF（Hierarchical Attention Feature Fusion）引入了注意力机制，是一种面向同质与异质遥感图像变化检测的方法，其核心组件为多尺度卷积融合滤波器（MCFFs）。MCFFs集成了位置注意力模块（Position Attention Module， PAM）和多视角特征滤波器块（Multi-view Feature Filter Block， MFFB）：PAM通过并行的卷积层和矩阵乘法运算计算空间位置注意力图，增强感兴趣目标的特征表达；MFFB通过不同池化方法和卷积核大小从多视角提取特征，并通过深度卷积（depthwise convolution）进行融合，提高变化区域的可区分性。在适用性上，HAFF的多尺度注意力融合机制对异构数据具有较好的适应性，其多视角特征提取策略能够捕获不同尺度的变化模式，在处理光学-SAR异质数据时展现出一定的特征融合优势，但注意力计算的复杂度相对较高，推理速度可能受到一定影响。
-## 2.4  系统开发相关技术
-### 2.4.1  后端
+其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C6;</mi><mn>1</mn></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C6;</mi><mn>2</mn></msub></mrow></math>分别为两时相观测数据的特征提取器，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math>为差异判别函数，输出每个位置的变化判别结果（即变化掩码）。
+## 2.2 变化检测模型介绍
+跨模态变化检测的核心困难在于光学与SAR影像的成像机理不同，像素值无法直接比较。深度学习方法通过端到端的特征提取，在特征空间而非像素空间进行差异判别，是跨模态变化检测中广泛采用的技术路线。本文选取了四种变化检测模型进行对比训练与评估，它们在设计初衷与跨模态适应性上有所区别：FC-EF 与 DSIFN 原为同模态变化检测模型，此处分别作为轻量级基线与深度监督双流架构的代表，被迁移至跨模态任务以表征参照性能；HAFF 具备面向异质数据的注意力机制，BIT 则以全局上下文建模能力对光学-SAR 影像具有较好的适应性。以下分别介绍各网模型。
+
+（1）Fully Convolutional Early Fusion
+FC-EF（Fully Convolutional Early Fusion）是一种基于U-Net架构的全卷积神经网络。该模型采用早期融合策略，将双时相影像在通道维度拼接后输入单分支编码器-解码器网络。编码器通过卷积层与下采样提取多尺度特征；解码器通过转置卷积恢复空间分辨率，并引入跳跃连接（skip connections），将编码器浅层的细节特征与解码器深层的语义特征相融合，以恢复在下采样过程中丢失的精细空间信息，锐化变化目标的边界。FC-EF的核心特点在于结构简洁、参数量较小，适合作为轻量级基线模型。
+
+（2）Deeply Supervised Image Fusion Network
+DSIFN（Deeply Supervised Image Fusion Network）是一种面向高分辨率遥感影像的变化检测网络。它采用全卷积双流架构与深度监督机制，以VGG16的卷积层部分作为特征提取主干网络。模型通过两个结构相同、权重共享的独立编码器分支，分别提取双时相影像的深度特征，旨在克服早期融合方法无法有效保留单时相原始图像特征的问题，为后续变化图重建提供信息丰富的单时相特征。随后将提取的多级深度特征送入差异判别网络（DDN）进行变化检测。值得注意的是，该模型在设计时已考虑到原始图像特征与图像差异特征在特征空间中属于不同域，直接融合会带来异构性问题。为此，DSIFN在差异判别网络中引入了通道注意力与空间注意力模块，自适应地强调与变化检测相关的特征通道和空间位置，同时抑制无关信息，从而有效解决异构特征融合问题。此外，深度监督机制在差异判别网络的中间层引入辅助监督信号，直接将变化图损失传递至浅层，有效缓解了长程网络中的梯度消失问题，增强了变化边界的定位精度与变化对象的内部紧凑性。
+
+（3）Hierarchical Attention Feature Fusion
+
+HAFF（Hierarchical Attention Feature Fusion）是一种基于U-Net扩展的层级注意力特征融合网络，面向同质与异质遥感图像的变化检测。其核心组件为多尺度卷积融合滤波器（MCFF），集成了位置注意力模块（PAM）和多视角特征滤波器块（MFFB）：位置注意力模块通过计算特征图任意两个空间位置之间的依赖关系，捕获全局上下文信息以增强感兴趣目标的特征表达；多视角特征滤波器块则通过不同池化方式（最大池化与平均池化）和不同卷积核大小，从多视角提取特征，提高变化区域的可区分性。在解码器端，HAFF采用层级监督策略，从不同解码层输出多级变化预测图。HAFF的多尺度注意力融合机制与层级监督策略对异构数据具有较好的适应性。
+
+（4）Bitemporal Image Transformer
+
+BIT（Bitemporal Image Transformer）采用CNN与Transformer的混合架构，是本文系统的主要推理引擎。其核心思想是将变化相关的高级语义通过少数几个紧凑的语义标记（semantic tokens）来表示，在全局上下文中进行时空关系推理。BIT由四个核心组件构成。
+
+特征提取器采用共享权重的孪生全卷积网络（基于修改后的ResNet18），分别提取灾前光学影像与灾后SAR影像的高级语义特征。通过将最后两个残差阶段的步长设为1，并使用逐点卷积降维后经双线性插值上采样，最终输出的特征图空间分辨率降低为原始输入的1/4，在保持语义信息的同时降低后续模块的计算开销。
+
+Tokenizer模块是BIT的核心创新，负责将密集像素级特征图转换为紧凑的语义标记向量序列。该模块通过可学习的空间注意力池化机制，将每个通道的空间信息压缩为固定数量的标记向量（标记数量通常远小于特征图的空间位置数）。这种压缩机制使自注意力的计算复杂度从与像素数平方成正比降低至与标记数平方成正比，使BIT能够在较低计算开销下处理遥感影像的全局变化检测。
+
+Transformer编码器-解码器模块在紧凑的标记空间中建模双时相之间的时空上下文关系。编码器通过多头自注意力机制使每个标记关注到所有其他标记，捕获全局依赖关系，并引入可学习的位置编码以保留双时相标记集中空间和时间的相对位置信息；解码器通过多头交叉注意力机制，以细化后的上下文丰富标记为键和值，原始像素级特征为查询，将全局上下文信息注入像素级特征，增强变化相关区域的判别能力。这种全局建模能力使BIT能够区分真正的语义变化与由光照、季节、传感器差异等因素引起的伪变化，在跨模态场景下尤为关键。
+
+变化预测头计算两时相细化特征图之间逐元素的绝对差值，得到特征差异图，经过两层3×3卷积与批归一化后，通过Softmax函数输出单通道的变化概率图，表示每个像素位置发生变化的置信度。
+## 2.3  系统开发相关技术
+### 2.3.1  后端开发相关技术
 （1）Spring Boot WebFlux
 Spring Boot WebFlux是Spring生态中的响应式Web框架，基于Reactor库（基于Reactive Streams规范的JVM异步编程库）实现异步非阻塞I/O模型。与传统的Servlet阻塞式模型不同，WebFlux利用少量线程即可支撑大量并发连接，适用于存在长耗时I/O操作或外部服务调用的场景。通过Mono/Flux响应式类型可在不阻塞线程的前提下编排异步任务流，适合需要频繁与外部服务（如数据库、推理服务）交互的业务层场景。
 （2）Spring Data JPA
 Spring Data JPA是Spring生态中的数据持久化方案，通过Repository接口抽象数据库操作，降低了数据访问层的开发复杂度。底层基于JDBC完成MySQL数据库的连接管理，支持声明式查询方法、分页与排序等通用功能。
-（3）JWT
+（3）JSON Web Token
 JWT（JSON Web Token）是一种无状态的Token认证协议。服务端签发包含用户标识与权限声明的签名Token，客户端在后续请求中携带该Token完成身份验证，无需在服务端维护会话状态。JWT Token采用对称密钥签名（HMAC-SHA256）保证数据完整性，载荷中可携带用户标识、角色等声明信息。登录与注册场景下，用户密码通过安全哈希算法（SHA-256）摘要后传输至服务端，服务端仅存储哈希值用于后续核验，防止敏感信息以明文形式泄露。
 （4）Flask
 Flask是Python生态中的轻量级Web框架，核心依赖少、启动迅速，适合作为深度学习模型的推理服务包装层。配合WebClient（Spring WebFlux的异步HTTP客户端），可在不阻塞业务线程的前提下完成对推理服务的远程调用。
@@ -81,12 +74,12 @@ Flask是Python生态中的轻量级Web框架，核心依赖少、启动迅速，
 WebSocket是一种全双工通信协议，支持服务端主动向客户端推送消息，适用于任务进度通知、实时数据更新等场景。与轮询方式相比，WebSocket避免了频繁的HTTP请求开销，降低了网络负载与服务端压力。
 （6）SpringDoc OpenAPI
 SpringDoc OpenAPI是基于Swagger注解的API文档自动生成工具，遵循OpenAPI 3.0规范。它在编译期根据控制器上的注解生成接口文档，避免了手动维护文档与代码不一致的问题。
-### 2.4.2  前端
+### 2.3.2  前端开发相关技术
 （1）Vue 3 / TypeScript / Vite
 Vue 3是一套用于构建用户界面的渐进式JavaScript框架，其Composition API以组合式函数（Composables）组织组件逻辑，便于将状态管理与副作用封装为可复用单元。TypeScript是JavaScript的超集，提供静态类型检查，在编译阶段捕获类型错误。Vite是基于浏览器原生ES模块的构建工具，开发阶段冷启动与热更新速度快于传统Webpack方案，适合现代前端应用的快速迭代开发。
 （2）Element Plus / Pinia / Axios / Vue I18n / ECharts
 Element Plus是基于Vue 3的UI组件库，提供表格、表单、对话框、导航等企业级后台管理场景的通用组件，可减少自定义UI开发量。Pinia是Vue 3的状态管理库，以简洁的API实现跨组件的全局状态共享。Axios是基于Promise的HTTP客户端，支持请求/响应拦截器，可用于统一附加认证Token与处理错误响应。Vue I18n是Vue生态的国际化解决方案，通过JSON资源文件管理多语言文本，支持运行时的语言动态切换。ECharts是开源数据可视化图表库，提供折线图、柱状图、饼图等常见图表类型，用于管理端仪表盘页面展示统计数据。
-### 2.4.3  模型训练与部署
+### 2.3.3  模型训练与部署相关技术
 （1）模型训练
 以 PyTorch 作为主要深度学习框架，其动态计算图特性便于调试与实验迭代。训练采用配置文件驱动实验管理，将模型类型、数据集路径、优化器、学习率调度器、批大小、训练轮数等参数统一管理。优化器可选择 AdamW、Adam、SGD、RAdam 等，学习率调度器支持 CosineAnnealing、CosineAnnealingWarmRestarts、StepLR、ReduceLROnPlateau、Poly 等策略。早停机制在验证集性能不再提升时自动终止训练，防止过拟合；TensorBoard 用于可视化训练损失与验证指标的变化趋势。针对变化检测中常见的类别不平衡问题，采用 BCE-Dice Loss 将BCE（Binary Cross Entropy）损失与 Dice（Dice Similarity Coefficient）损失结合，在优化像素级分类精度的同时提升预测区域与真实标签的空间重叠度。
 （2）模型部署
@@ -137,7 +130,7 @@ CAU-FLOOD 数据集区域分布表
 ### 3.2.2  损失函数
 交叉熵（Cross Entropy Loss）是分类任务中常用的损失函数，能够有效引导模型学习，通过最小化预测误差来优化模型性能。其计算公式如下：
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mi>r</mi><mi>o</mi><mi>s</mi><mi>s</mi><mi>E</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>o</mi><mi>p</mi><mi>y</mi><mi>L</mi><mi>o</mi><mi>s</mi><mi>s</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><munderover><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>M</mi></mrow></munderover><msub><mi>y</mi><mrow><mi>o</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><mi>log</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>o</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math>
-其中，M 是类别的数量，y_{o，c} 是真实标签的独热编码形式，如果样本属于类别 c 则为 1，否则为 0；p_{o，c} 是模型预测样本属于类别 c 的概率。当模型的预测接近真实标签时，损失会减小，从而不断提升预测的准确性。
+其中，M 是类别的数量，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mrow><mi>o</mi><mo>,</mo><mi>c</mi></mrow></msub></mrow></math> 是真实标签的独热编码形式，如果样本属于类别 c 则为 1，否则为 0；<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>o</mi><mo>,</mo><mi>c</mi></mrow></msub></mrow></math> 是模型预测样本属于类别 c 的概率。当模型的预测接近真实标签时，损失会减小，从而不断提升预测的准确性。
 Dice 系数是一种集合相似度度量函数，取值范围为 [0, 1]，值越大表示集合重叠度越高，其定义如下：
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mi>i</mi><mi>c</mi><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mo>&#x02223;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo>&#x02223;</mo></mrow><mrow><mo>&#x02223;</mo><mi>A</mi><mo>&#x02223;</mo><mo>&#x0002B;</mo><mo>&#x02223;</mo><mi>B</mi><mo>&#x02223;</mo></mrow></mfrac></mrow></math>
 其中，|A∩B| 表示集合 A 和 B 之间交集的元素个数，|A| 和 |B| 分别表示集合 A 和 B 的元素个数。分子中的系数 2 是为了在分母中避免重复计算 A 和 B 之间的共同元素。在图像分割中，Dice 损失用于衡量预测分割结果与真实标签之间的差异。设 A 为预测分割结果，B 为真实分割标签，基于 Dice 系数定义对应的 Dice 损失：
@@ -193,7 +186,7 @@ CosineAnnealingWarmRestarts 在每个周期内按余弦函数降低学习率，�
 四个模型在 CAU-FLOOD 数据集上完成了完整训练，各模型的训练损失、验证损失与验证 F1 Score 随轮次的变化曲线如图 3.2 所示。训练过程整体呈现前期快速收敛、中后期逐步分化的趋势，BIT、FC-EF 和 HAFF 均收敛良好。
 BIT 的训练损失与验证损失之间的差距在四者中最小，验证 F1 Score 呈震荡上升并达到最高水平，收敛效果最优。FC-EF 的收敛过程最为稳定，训练与验证损失全程同步平稳下降、未出现回升，但 F1 Score 上限略低于 BIT。HAFF 的收敛趋势与 FC-EF 相似，损失同步下降，但验证 F1 Score 在训练后半段仅保持平稳而非持续提升，最终未能超越 BIT 和 FC-EF 的水平。
 DSIFN 的过拟合最为突出：训练损失持续下降至最低点，但验证损失在训练中后期出现明显回升，与训练损失走势分离；验证 F1 Score 在初期上升后趋于平缓，最终在四者中最低。
-![四个模型训练曲线](../pictures/15.png)
+![四个模型训练曲线](../output\diagrams\training_curves.svg)
 ### 3.3.2  性能指标与预测效果对比
 四个模型在测试集（roi4 和 roi17）上的最终推理性能如表 3.5 所示。
 模型性能对比表
@@ -440,7 +433,7 @@ API Key 表结构
 | created_at | DATETIME | 创建时间 |
 | last_used_at | DATETIME | 最后使用时间 |
 ### 5.3.8  表关系说明
-数据库围绕“任务”为核心实体进行设计。用户表、任务表与任务明细表构成业务主链，用户发起检测任务，任务包含若干条待处理的影像对明细。标记记录表作为标记子表独立于任务明细表存在，将审查状态与检测结果分离，避免在主表中引入标记字段；管理员通过管理员表独立认证，与普通用户表物理隔离。模型配置表与 API Key 表作为配置类表独立存在，分别管理模型服务地址和用户密钥。整体设计满足第三范式要求，实体关系如图5.4所示。
+系统采用关系型数据库 MySQL，基于 InnoDB 存储引擎保障事务一致性和行级锁并发能力。数据库共设计七张核心数据表，按功能可分为三组：认证相关表（user、admin_user、api_key）、业务核心表（task、task_detail）和辅助管理表。
 ![数据库 ER 图](../output/diagrams/er_diagram.svg)
 ## 5.4  核心业务流程
 ### 5.4.1  跨模态洪水淹没范围变化检测
@@ -554,7 +547,7 @@ Nginx 作为统一入口网关，对外暴露 80 与 443 端口，HTTP 请求自
 功能需求方面，用户端 7 项需求（FR-U01 至 FR-U07）的 17 条测试用例（TC-01 至 TC-17）和管理端 8 项需求（FR-A01 至 FR-A08）的 5 条测试用例（TC-18 至 TC-22）全部通过，覆盖了从注册登录、影像上传、模型推理、结果下载到管理员审查标记与模型管理的完整业务链路，功能正确性与交互完整性得到验证。
 非功能需求方面，单次洪水检测延迟约 1.2 秒，批量洪水检测（20 对影像）约 2.5 秒，WebSocket 推送端到端耗时与推理时间一致，达到预期的性能指标；JWT 双体系认证、API Key 隔离鉴权、前端文件格式校验及密码前端 SHA-256 哈希传输均通过测试，满足安全要求；两款主流浏览器正常适配，中英文切换即时响应，异常场景均提供明确反馈。
 综上，基于BIT的跨模态洪水淹没范围变化检测系统在功能完整性、推理性能、安全性及兼容性方面均通过测试验证。
-# 7  跨模态洪水淹没范围变化检测系统总结与展望
+# 7  总结与展望
 ## 7.1  总结
 本文针对跨模态洪水淹没范围变化检测系统的设计与实现问题，完成了模型实验与结果分析、系统架构设计与平台实现三方面工作，主要工作如下：
 （1）模型实验与结果分析

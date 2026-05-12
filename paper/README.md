@@ -21,9 +21,10 @@ paper/
 │       └── 刘青峰_..._基于BIT的跨模态洪水淹没范围变化检测系统的设计与实现.docx/pdf
 ├── utils/
 │   └── convert_md_to_word.py     # 核心转换脚本（~1400 行）
-├── tmp/                          # 图表生成脚本 + 调试测试
+├── scripts/                       # 图表生成脚本 + 调试测试
 │   ├── gen_*.py                  # 各图表生成（10 个文件）
 │   └── debug_formula.py          # 公式调试
+├── tmp/                           # 临时文件
 ├── rsvg/rsvg-convert.exe         # SVG→PNG 转换
 └── pictures/                     # 论文插图原图（28 张）
 ```
