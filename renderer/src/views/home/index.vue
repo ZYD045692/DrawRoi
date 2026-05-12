@@ -3,13 +3,11 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-content">
-        <h1 class="hero-title">发现每一寸<br />地表变化</h1>
-        <p class="hero-desc">基于深度学习的双时相遥感影像变化检测</p>
-        <router-link to="/edit" class="hero-cta">开始使用</router-link>
+        <h1 class="hero-title">{{ t('homePage.heroTitle') }}</h1>
+        <p class="hero-desc">{{ t('homePage.heroDesc') }}</p>
+        <router-link to="/edit" class="hero-cta">{{ t('homePage.startBtn') }}</router-link>
       </div>
-      <div class="hero-scroll">
-        <span>向下滚动</span>
-      </div>
+
     </section>
 
     <!-- Stats -->
@@ -25,7 +23,7 @@
       <div
         class="showcase-item"
         v-for="(item, idx) in showcases"
-        :key="item.title"
+        :key="item.tag"
         :class="{ reverse: idx % 2 === 1 }"
       >
         <div class="showcase-image">
@@ -42,65 +40,72 @@
     <!-- Workflow -->
     <section class="workflow">
       <div class="workflow-header">
-        <h2>三步完成检测</h2>
+        <h2>{{ t('homePage.workflowTitle') }}</h2>
       </div>
       <div class="workflow-steps">
         <div class="step" v-for="(step, idx) in steps" :key="idx">
-          <span class="step-num">0{{ idx + 1 }}</span>
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.desc }}</p>
+          <div class="step-content">
+            <span class="step-num">0{{ idx + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.desc }}</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
     <section class="cta">
-      <h2>准备好开始了吗？</h2>
-      <router-link to="/edit" class="btn-primary">开始使用</router-link>
+      <h2>{{ t('homePage.ctaTitle') }}</h2>
+      <router-link to="/edit" class="btn-primary">{{ t('homePage.startBtn') }}</router-link>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
       <span class="footer-brand">drawRoi</span>
-      <span class="footer-desc">跨模态遥感影像变化检测平台</span>
+      <span class="footer-desc">{{ t('homePage.footerDesc') }}</span>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
-const stats = [
-  { value: '5+', label: '检测模型' },
-  { value: '<30s', label: '单图检测耗时' },
-  { value: '256²', label: '标准处理分辨率' },
-  { value: 'REST', label: '标准 API 接口' },
-]
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-const showcases = [
+const { t } = useI18n()
+
+const stats = computed(() => [
+  { value: '4+', label: t('homePage.stats.models') },
+  { value: '<3s', label: t('homePage.stats.latency') },
+  { value: '256²', label: t('homePage.stats.resolution') },
+  { value: 'REST', label: t('homePage.stats.api') },
+])
+
+const showcases = computed(() => [
   {
-    tag: '光学影像',
-    title: '灾前地表记录',
-    desc: '上传灾前获取的光学遥感影像，清晰记录地表原始状态。支持多波段、多分辨率影像输入。',
+    tag: t('homePage.showcase.optical.tag'),
+    title: t('homePage.showcase.optical.title'),
+    desc: t('homePage.showcase.optical.desc'),
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop',
   },
   {
-    tag: 'SAR 雷达',
-    title: '全天候灾后监测',
-    desc: '合成孔径雷达不受云雨天气影响，穿透云雾，灾后第一时间获取高分辨率地表影像。',
+    tag: t('homePage.showcase.sar.tag'),
+    title: t('homePage.showcase.sar.title'),
+    desc: t('homePage.showcase.sar.desc'),
     image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1600&auto=format&fit=crop',
   },
   {
-    tag: 'AI 分析',
-    title: '智能变化检测',
-    desc: '基于深度学习的双时相比对分析，自动生成二值变化掩码图与概率热力图，精准定位变化区域。',
+    tag: t('homePage.showcase.ai.tag'),
+    title: t('homePage.showcase.ai.title'),
+    desc: t('homePage.showcase.ai.desc'),
     image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1600&auto=format&fit=crop',
   },
-]
+])
 
-const steps = [
-  { title: '上传影像', desc: '上传同一区域的双时相光学和 SAR 影像' },
-  { title: 'AI 推理', desc: '选择检测模型，系统自动完成变化检测' },
-  { title: '查看结果', desc: '获取掩膜图与热力图，下载用于后续分析' },
-]
+const steps = computed(() => [
+  { title: t('homePage.steps.upload.title'), desc: t('homePage.steps.upload.desc') },
+  { title: t('homePage.steps.detect.title'), desc: t('homePage.steps.detect.desc') },
+  { title: t('homePage.steps.result.title'), desc: t('homePage.steps.result.desc') },
+])
 </script>
 
 <style scoped>
@@ -124,12 +129,11 @@ const steps = [
    ==================== */
 .hero {
   position: relative;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--navbar-height, 90px) + 40px) 24px 80px;
   background-image:
     linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)),
     url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2832&auto=format&fit=crop');
@@ -138,17 +142,23 @@ const steps = [
 }
 
 .hero-content {
+  margin-top: 100px;
   text-align: center;
-  max-width: 720px;
+  width: 100vw;
+  gap: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero-title {
+  font-family: 'Mona Sans', sans-serif;
   font-size: 72px;
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: #fff;
-  margin: 0 0 20px;
+  margin: 0;
 }
 
 .hero-desc {
@@ -156,7 +166,7 @@ const steps = [
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.8);
-  margin: 0 0 36px;
+  margin: 0 0;
 }
 
 .hero-cta {
@@ -166,24 +176,16 @@ const steps = [
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  color: #111;
-  background: #fff;
-  transition: all 0.25s ease;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: var(--animation-3s);
 }
 
 .hero-cta:hover {
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
-  letter-spacing: 1px;
+  color: #000000;
+  background: var(--muted-white);
+  transform: scale(1.1);
 }
 
 /* ====================
@@ -274,7 +276,7 @@ const steps = [
 
 .showcase-tag {
   display: inline-block;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -304,11 +306,14 @@ const steps = [
 .workflow {
   padding: 140px 48px;
   background: #f6f6f6;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap:40px;
 }
 
 .workflow-header {
   text-align: center;
-  margin-bottom: 80px;
 }
 
 .workflow-header h2 {
@@ -322,7 +327,7 @@ const steps = [
 .workflow-steps {
   display: flex;
   gap: 80px;
-  max-width: 1000px;
+  width: 80vw;
   margin: 0 auto;
 }
 
@@ -330,12 +335,17 @@ const steps = [
   flex: 1;
 }
 
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .step-num {
   display: block;
   font-size: 13px;
   font-weight: 500;
   color: #aaa;
-  margin-bottom: 20px;
   letter-spacing: 2px;
 }
 
@@ -408,8 +418,8 @@ const steps = [
 }
 
 .footer-desc {
-  font-size: 14px;
-  color: #999;
+  font-size: 18px;
+  color: #000000;
 }
 
 /* ====================

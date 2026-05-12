@@ -1,5 +1,41 @@
 {
     "homepage": "Home",
+    "homePage": {
+        "heroTitle": "Detect Every Flood Change",
+        "heroDesc": "Cross-modal flood inundation change detection powered by deep learning",
+        "startBtn": "Get Started",
+        "stats": {
+            "models": "Detection Models",
+            "latency": "Single Image Latency",
+            "resolution": "Standard Resolution",
+            "api": "Standard API"
+        },
+        "showcase": {
+            "optical": {
+                "tag": "Optical Imagery",
+                "title": "Pre-disaster Surface Record",
+                "desc": "Upload pre-disaster optical remote sensing images that clearly document the original surface state. Supports multi-band and multi-resolution inputs."
+            },
+            "sar": {
+                "tag": "SAR Radar",
+                "title": "All-weather Post-disaster Monitoring",
+                "desc": "Synthetic Aperture Radar penetrates clouds and operates regardless of weather, capturing high-resolution surface imagery immediately after a disaster."
+            },
+            "ai": {
+                "tag": "AI Analysis",
+                "title": "Intelligent Change Detection",
+                "desc": "Deep learning-based bi-temporal comparison automatically generates change masks and probability heatmaps to precisely locate changed areas."
+            }
+        },
+        "workflowTitle": "Detect in Three Steps",
+        "steps": {
+            "upload": { "title": "Upload Images", "desc": "Upload bi-temporal optical and SAR images of the same area" },
+            "detect": { "title": "AI Inference", "desc": "Select a detection model and the system performs change detection automatically" },
+            "result": { "title": "View Results", "desc": "Get change masks and probability heatmaps, download for further analysis" }
+        },
+        "ctaTitle": "Ready to Get Started?",
+        "footerDesc": "Cross-modal Flood Inundation Change Detection Platform"
+    },
     "edit": "Edit",
     "batch-edit": "Batch Edit",
     "console": "Console",
