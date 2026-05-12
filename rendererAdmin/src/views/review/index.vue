@@ -1,5 +1,5 @@
 <template>
-  <div class="review-page">
+  <div class="review-page" v-loading="loading">
     <div class="review-header">
       <div class="review-title-row">
         <el-button :icon="ArrowLeft" @click="goBack">返回</el-button>
@@ -96,11 +96,18 @@ function goBack() {
 }
 
 const items = ref<ReviewItem[]>([])
+const loading = ref(false)
 const currentIndex = ref(0)
 const currentItem = computed(() => items.value[currentIndex.value] || {} as ReviewItem)
 const markedCount = computed(() => items.value.filter(i => i.isMarked).length)
 
 async function fetchItems() {
+  if (!taskId || isNaN(taskId)) {
+    ElMessage.error('缺少任务ID')
+    router.back()
+    return
+  }
+  loading.value = true
   try {
     const details = await getAdminTaskDetails(taskId)
     items.value = details.map(d => ({
@@ -113,7 +120,11 @@ async function fetchItems() {
       resultHeatmapUrl: d.resultHeatmapUrl,
       isMarked: d.isMarked ?? false,
     }))
-  } catch { /* */ }
+  } catch {
+    ElMessage.error('加载审查数据失败')
+  } finally {
+    loading.value = false
+  }
 }
 
 function prev() {
@@ -126,8 +137,9 @@ function next() {
 
 async function toggleMark() {
   const item = currentItem.value
+  const wasMarked = item.isMarked
   try {
-    if (item.isMarked) {
+    if (wasMarked) {
       await unmarkDetail(taskId, item.detailId)
       item.isMarked = false
       ElMessage.success('已取消标记')
@@ -136,7 +148,10 @@ async function toggleMark() {
       item.isMarked = true
       ElMessage.success('已标记为错误')
     }
-  } catch { /* */ }
+  } catch {
+    item.isMarked = wasMarked
+    ElMessage.error(wasMarked ? '取消标记失败' : '标记失败')
+  }
 }
 
 async function downloadMarked() {

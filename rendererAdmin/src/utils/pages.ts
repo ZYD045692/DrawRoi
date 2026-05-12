@@ -22,7 +22,7 @@ export const menuItems: MenuItem[] = [
 const titleMap: Record<string, string> = {
   '/login': '登录',
   '/task': '任务详情',
-  '/review': '审核',
+  '/review': '对比审查',
 }
 for (const item of menuItems) {
   titleMap[item.path] = item.title

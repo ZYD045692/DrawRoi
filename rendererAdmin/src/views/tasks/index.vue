@@ -89,7 +89,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, Download, View, Delete } from '@element-plus/icons-vue'
 import { getAllTaskList, deleteAdminTask, downloadAdminTaskResult, downloadAdminBatchResult, batchMarkTasks } from '@/api/service'
 import type { AdminTaskInfo } from '@/api/model/adminModel'
@@ -149,9 +149,15 @@ async function batchMarkSelected() {
   const ids = selectedTasks.value.map(t => t.id)
   if (ids.length === 0) return
   try {
+    await ElMessageBox.confirm(`确定标记选中的 ${ids.length} 个任务？`, '批量标记', { confirmButtonText: '确定', cancelButtonText: '取消', type: 'warning' })
+  } catch { return }
+  try {
     const count = await batchMarkTasks(ids)
     ElMessage.success(`成功标记 ${count} 条记录`)
-  } catch { /* */ }
+    fetchTasks()
+  } catch {
+    ElMessage.error('批量标记失败')
+  }
 }
 
 function handleSortChange({ prop, order }: { prop: string; order: 'ascending' | 'descending' | null }) {
