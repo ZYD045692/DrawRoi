@@ -13,6 +13,8 @@ Chen H, Qi Z, Shi Z. Remote sensing image change detection with transformers[J].
 # CAU
 He X, Zhang S, Xue B, et al. Cross-modal change detection flood extraction based on convolutional neural network[J]. International Journal of Applied Earth Observation and Geoinformation, 2023, 117: 103197.
 
+# 1.2 UNet++
+Peng D, Zhang Y, Guan H. End-to-end change detection for high resolution satellite images using improved UNet++[J]. Remote Sensing, 2019, 11(11): 1382.
 
 # 2.2
 深度学习方法通过端到端的特征提取，在特征空间而非像素空间进行差异判别，是跨模态变化检测中广泛采用的技术路线。
