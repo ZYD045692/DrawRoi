@@ -1,7 +1,8 @@
 <template>
   <div class="task-history-card">
     <!-- 顶部状态边框 (与 TaskCard 一致) -->
-    <div class="task-history-border-top" :class="[statusClass, { active: task.status === 0 || task.status === 1 }]"></div>
+    <div class="task-history-border-top" :class="[statusClass, { active: task.status === 0 || task.status === 1 }]">
+    </div>
 
     <div class="task-history-header">
       <span class="task-time">{{ task.date }}</span>
@@ -15,7 +16,8 @@
         <el-icon v-else class="is-loading">
           <Loading />
         </el-icon>
-        {{ task.status === 2 ? t('editPage.completed') : task.status === 3 ? t('editPage.failed') : t('editPage.processing') }}
+        {{ task.status === 2 ? t('editPage.completed') : task.status === 3 ? t('editPage.failed') :
+          t('editPage.processing') }}
       </span>
     </div>
 
@@ -31,7 +33,8 @@
         <el-icon class="arrow-icon">
           <Right />
         </el-icon>
-        <div class="task-image-box" :class="{ 'is-empty': !task.result || task.status === 0 || task.status === 1 || task.status === 3 }">
+        <div class="task-image-box"
+          :class="{ 'is-empty': !task.result || task.status === 0 || task.status === 1 || task.status === 3 }">
           <img v-if="task.result && task.status === 2" :src="task.result" class="task-image" alt="Task Result" />
           <div v-else class="status-placeholder">
             <el-icon class="is-loading">
@@ -66,18 +69,19 @@
         </span>
       </div>
       <div class="footer-actions" v-if="task.status !== 0 && task.status !== 1">
-        <el-button size="small" class="tech-action-btn" @click="emit('view-details', task)">
-          <el-icon>
-            <ZoomIn />
-          </el-icon>
-          {{ t('taskHistoryPage.actions.details') }}
-        </el-button>
         <el-button v-if="task.status === 2" size="small" class="tech-action-btn" @click="handleDownloadClick">
           <el-icon>
             <Download />
           </el-icon>
           {{ t('editPage.download') }}
         </el-button>
+        <el-button size="small" class="tech-action-btn" @click="emit('view-details', task)">
+          <el-icon>
+            <ZoomIn />
+          </el-icon>
+          {{ t('taskHistoryPage.actions.details') }}
+        </el-button>
+
         <el-button size="small" class="tech-action-btn delete-btn" @click="emit('delete', task.id)">
           <el-icon>
             <Delete />

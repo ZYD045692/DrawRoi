@@ -5,7 +5,7 @@ import zh from './zh-cn.json'
 // 默认英文语言
 const i18n = createI18n({
   legacy: false,
-  locale: 'zh',
+  locale: 'en',
   warnHtmlMessage: false,
   messages: { zh, en },
 })
