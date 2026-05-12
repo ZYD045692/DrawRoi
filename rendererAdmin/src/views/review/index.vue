@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onActivated, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, ArrowRight, CircleCheck, CircleClose, Download } from '@element-plus/icons-vue'
@@ -89,7 +89,7 @@ interface ReviewItem {
 
 const route = useRoute()
 const router = useRouter()
-const taskId = Number(route.query.taskId)
+const taskId = computed(() => Number(route.query.taskId))
 
 function goBack() {
   router.back()
@@ -102,14 +102,10 @@ const currentItem = computed(() => items.value[currentIndex.value] || {} as Revi
 const markedCount = computed(() => items.value.filter(i => i.isMarked).length)
 
 async function fetchItems() {
-  if (!taskId || isNaN(taskId)) {
-    ElMessage.error('缺少任务ID')
-    router.back()
-    return
-  }
+  if (!taskId.value || isNaN(taskId.value)) return
   loading.value = true
   try {
-    const details = await getAdminTaskDetails(taskId)
+    const details = await getAdminTaskDetails(taskId.value)
     items.value = details.map(d => ({
       detailId: d.id,
       taskId: d.taskId,
@@ -140,11 +136,11 @@ async function toggleMark() {
   const wasMarked = item.isMarked
   try {
     if (wasMarked) {
-      await unmarkDetail(taskId, item.detailId)
+      await unmarkDetail(taskId.value, item.detailId)
       item.isMarked = false
       ElMessage.success('已取消标记')
     } else {
-      await markDetail(taskId, item.detailId)
+      await markDetail(taskId.value, item.detailId)
       item.isMarked = true
       ElMessage.success('已标记为错误')
     }
@@ -160,12 +156,17 @@ async function downloadMarked() {
     const blob = await downloadMarkedResults(ids)
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
-    a.href = url; a.download = `marked_task_${taskId}.zip`; document.body.appendChild(a); a.click(); document.body.removeChild(a)
+    a.href = url; a.download = `marked_task_${taskId.value}.zip`; document.body.appendChild(a); a.click(); document.body.removeChild(a)
     URL.revokeObjectURL(url); ElMessage.success('下载成功')
   } catch { ElMessage.error('下载失败') }
 }
 
-onMounted(fetchItems)
+onActivated(fetchItems)
+watch(() => route.query.taskId, () => {
+  items.value = []
+  currentIndex.value = 0
+  fetchItems()
+})
 </script>
 
 <style scoped>
