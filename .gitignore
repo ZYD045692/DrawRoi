@@ -33,6 +33,9 @@ data/             # 训练数据集（CAU-FLOOD 等）
 model/data/           # 模型训练/验证数据
 backend/drawroi/data/
 
+# --- model weights (too large for git, exceeds GitHub 100 MB limit) ---
+model/weights/
+
 # --- temp ---
 tmp/
 backend/drawroi/tmp/
