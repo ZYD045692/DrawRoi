@@ -73,7 +73,7 @@
 
   <line x1="480" y1="290" x2="480" y2="365" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
   <rect x="485" y="318" width="48" height="20" rx="4" fill="none" />
-  <text x="509" y="332" text-anchor="middle" fill="#059669" font-size="12">JDBC</text>
+  <text x="509" y="332" text-anchor="middle" fill="#059669" font-size="12">JPA</text>
 
   <line x1="630" y1="290" x2="630" y2="523" stroke="#d97706" stroke-width="1.8" marker-end="url(#a-orange)" />
   <rect x="635" y="390" width="40" height="20" rx="4" fill="none" />
@@ -91,7 +91,7 @@
     <text x="50" y="64" fill="#6b7280" font-size="12">WebSocket 推送</text>
 
     <line x1="12" y1="76" x2="42" y2="76" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
-    <text x="50" y="80" fill="#6b7280" font-size="12">JDBC 数据访问</text>
+    <text x="50" y="80" fill="#6b7280" font-size="12">JPA 数据访问</text>
 
     <line x1="12" y1="92" x2="42" y2="92" stroke="#d97706" stroke-width="1.8" marker-end="url(#a-orange)" />
     <text x="50" y="96" fill="#6b7280" font-size="12">HTTP 模型调用</text>
