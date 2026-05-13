@@ -6,6 +6,9 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 import javax.imageio.ImageIO;
+import javax.imageio.ImageWriteParam;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.file.*;
@@ -125,9 +128,15 @@ public class FileUtil {
             throw new IOException("无法读取图片: " + source);
         }
         Files.createDirectories(target.getParent());
-        boolean written = ImageIO.write(image, "png", target.toFile());
-        if (!written) {
-            throw new IOException("无法写入图片格式: " + target);
+        ImageWriter writer = ImageIO.getImageWritersByMIMEType("image/webp").next();
+        ImageWriteParam param = writer.getDefaultWriteParam();
+        param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
+        param.setCompressionType("Lossless");
+        try (ImageOutputStream ios = ImageIO.createImageOutputStream(Files.newOutputStream(target))) {
+            writer.setOutput(ios);
+            writer.write(null, new javax.imageio.IIOImage(image, null, null), param);
+        } finally {
+            writer.dispose();
         }
     }
 
