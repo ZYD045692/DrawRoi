@@ -1,7 +1,7 @@
 <template>
   <div class="home">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" :style="{ backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url(${bgImage})` }">
       <div class="hero-content">
         <h1 class="hero-title">{{ t('homePage.heroTitle') }}</h1>
         <p class="hero-desc">{{ t('homePage.heroDesc') }}</p>
@@ -72,6 +72,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import bgImage from '@/assets/background.avif'
+import showcase1 from '@/assets/showcase-image1.avif'
+import showcase2 from '@/assets/showcase-image2.avif'
+import showcase3 from '@/assets/showcase-image3.avif'
 
 const { t } = useI18n()
 
@@ -87,19 +91,19 @@ const showcases = computed(() => [
     tag: t('homePage.showcase.optical.tag'),
     title: t('homePage.showcase.optical.title'),
     desc: t('homePage.showcase.optical.desc'),
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop',
+    image: showcase1,
   },
   {
     tag: t('homePage.showcase.sar.tag'),
     title: t('homePage.showcase.sar.title'),
     desc: t('homePage.showcase.sar.desc'),
-    image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1600&auto=format&fit=crop',
+    image: showcase2,
   },
   {
     tag: t('homePage.showcase.ai.tag'),
     title: t('homePage.showcase.ai.title'),
     desc: t('homePage.showcase.ai.desc'),
-    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1600&auto=format&fit=crop',
+    image: showcase3,
   },
 ])
 
@@ -137,8 +141,7 @@ const steps = computed(() => [
   align-items: center;
   justify-content: center;
   background-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)),
-    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2832&auto=format&fit=crop');
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6));
   background-size: cover;
   background-position: center;
 }
@@ -274,6 +277,7 @@ const steps = computed(() => [
 .showcase-text {
   display: flex;
   justify-content: center;
+  align-items: center; 
 }
 
 .showcase-text-inner {
