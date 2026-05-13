@@ -244,6 +244,12 @@
             "title": "代码示例",
             "description": "使用以下代码示例快速接入 API。单图推理返回 PNG，批量推理返回 ZIP。"
         },
+        "sampleData": {
+            "title": "示例数据",
+            "description": "下载示例影像数据，快速体验变化检测功能。",
+            "meta": "ZIP 压缩包 · 含 OPT + SAR 配对影像",
+            "download": "下载示例数据"
+        },
         "messages": {
             "copySuccess": "内容已复制到剪贴板",
             "copyError": "复制失败"

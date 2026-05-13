@@ -29,6 +29,8 @@ Thumbs.db
 
 # --- large data files (zip) ---
 *.zip
+!renderer/public/data.zip
+!dist/**/data.zip
 data/             # 训练数据集（CAU-FLOOD 等）
 model/data/           # 模型训练/验证数据
 backend/drawroi/data/

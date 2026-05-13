@@ -245,6 +245,12 @@
             "title": "Code Samples",
             "description": "Use these code examples to quickly integrate the API. Single inference returns PNG, batch inference returns ZIP."
         },
+        "sampleData": {
+            "title": "Sample Data",
+            "description": "Download sample imagery to quickly try out the change detection feature.",
+            "meta": "ZIP archive · Paired OPT + SAR images",
+            "download": "Download Sample"
+        },
         "messages": {
             "copySuccess": "Copied to clipboard",
             "copyError": "Copy failed"

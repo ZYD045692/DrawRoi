@@ -49,6 +49,24 @@
               </div>
             </section>
 
+            <!-- Sample Data -->
+            <section class="doc-section">
+              <h2 class="section-title">{{ t('consolePage.sampleData.title') }}</h2>
+              <p class="section-desc">{{ t('consolePage.sampleData.description') }}</p>
+              <div class="download-card">
+                <div class="download-info">
+                  <el-icon :size="32" color="#409eff"><Document /></el-icon>
+                  <div>
+                    <div class="download-name">data.zip</div>
+                    <div class="download-meta">{{ t('consolePage.sampleData.meta') }}</div>
+                  </div>
+                </div>
+                <el-button type="primary" :icon="Download" @click="downloadSampleData">
+                  {{ t('consolePage.sampleData.download') }}
+                </el-button>
+              </div>
+            </section>
+
             <!-- Endpoints -->
             <section class="doc-section">
               <h2 class="section-title">{{ t('consolePage.endpoints.title') }}</h2>
@@ -164,6 +182,7 @@
                 </div>
               </div>
             </section>
+
 
             <!-- Code Samples -->
             <section class="doc-section">
@@ -324,7 +343,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, onActivated } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Document, Key, Cpu, Plus, Delete, CopyDocument } from '@element-plus/icons-vue'
+import { Document, Key, Cpu, Plus, Delete, CopyDocument, Download } from '@element-plus/icons-vue'
 import { useMessage } from '@/utils/message'
 import { consoleLogger } from '@/utils/console'
 import { useAuthStore } from '@/stores/auth'
@@ -426,6 +445,15 @@ const copyText = async (text: string) => {
   } catch {
     msg.error(t('consolePage.messages.copyError'))
   }
+}
+
+function downloadSampleData() {
+  const a = document.createElement('a')
+  a.href = 'data.zip'
+  a.download = 'data.zip'
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
 }
 
 </script>
@@ -715,6 +743,35 @@ const copyText = async (text: string) => {
 
 .result-key-field {
   margin-bottom: 8px;
+}
+
+/* Sample Data Download */
+.download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #000;
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.download-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.download-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.download-meta {
+  font-size: 13px;
+  color: #888;
+  margin-top: 2px;
 }
 
 /* Response */
