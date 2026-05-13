@@ -370,10 +370,10 @@ const statusClass = computed(() => ({
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  height: 36px;
-  padding: 0 16px;
+  height: 28px;
+  padding: 0 10px;
   border-radius: 4px;
   font-family: 'Orbitron', sans-serif;
   transition: all 0.3s;
@@ -384,7 +384,7 @@ const statusClass = computed(() => ({
 }
 
 .tech-action-btn :deep(.el-icon) {
-  margin-right: 6px;
+  margin-right: 4px;
   /* Reset any potential vertical offset */
   display: inline-flex;
   align-items: center;
