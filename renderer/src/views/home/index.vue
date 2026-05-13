@@ -30,9 +30,11 @@
           <img :src="item.image" :alt="item.title" loading="lazy" />
         </div>
         <div class="showcase-text">
-          <span class="showcase-tag">{{ item.tag }}</span>
-          <h2 class="showcase-title">{{ item.title }}</h2>
-          <p class="showcase-desc">{{ item.desc }}</p>
+          <div class="showcase-text-inner">
+            <span class="showcase-tag">{{ item.tag }}</span>
+            <h2 class="showcase-title">{{ item.title }}</h2>
+            <p class="showcase-desc">{{ item.desc }}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -270,8 +272,13 @@ const steps = computed(() => [
 }
 
 .showcase-text {
-  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.showcase-text-inner {
   max-width: 440px;
+  text-align: left;
 }
 
 .showcase-tag {
