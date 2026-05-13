@@ -134,7 +134,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed, onActivated, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, Document, Picture, Download, CircleClose, Check } from '@element-plus/icons-vue'
 import { getAdminTaskDetail, getAdminTaskDetails, downloadAdminTaskResult, downloadAdminBatchResult, markDetail, unmarkDetail, downloadMarkedResults } from '@/api/service'
@@ -142,7 +142,7 @@ import { toImageUrl } from '@/utils/image'
 import type { AdminTaskInfo, AdminTaskDetail } from '@/api/model/adminModel'
 
 const props = defineProps<{ id: string }>()
-const taskId = Number(props.id)
+const taskId = computed(() => Number(props.id))
 const loading = ref(false)
 const detailLoading = ref(false)
 const taskInfo = ref<AdminTaskInfo | null>(null)
@@ -162,12 +162,12 @@ function formatDate(dateStr?: string) {
 
 async function fetchTaskInfo() {
   loading.value = true
-  try { taskInfo.value = await getAdminTaskDetail(taskId) } catch { /* */ } finally { loading.value = false }
+  try { taskInfo.value = await getAdminTaskDetail(taskId.value) } catch { /* */ } finally { loading.value = false }
 }
 async function fetchDetails() {
   detailLoading.value = true
   try {
-    const data = await getAdminTaskDetails(taskId)
+    const data = await getAdminTaskDetails(taskId.value)
     details.value = data.map(d => ({ ...d, isMarked: d.isMarked ?? false }))
   } catch { /* */ } finally { detailLoading.value = false }
 }
@@ -175,10 +175,10 @@ async function fetchDetails() {
 async function toggleMark(row: AdminTaskDetail & { isMarked?: boolean }, val: boolean) {
   try {
     if (val) {
-      await markDetail(taskId, row.id)
+      await markDetail(taskId.value, row.id)
       ElMessage.success('已标记为错误结果')
     } else {
-      await unmarkDetail(taskId, row.id)
+      await unmarkDetail(taskId.value, row.id)
       ElMessage.success('已取消标记')
     }
     row.isMarked = val
@@ -190,7 +190,7 @@ async function toggleMark(row: AdminTaskDetail & { isMarked?: boolean }, val: bo
 async function downloadResult() {
   if (!taskInfo.value) return
   try {
-    const blob = taskInfo.value.taskType === 'single' ? await downloadAdminTaskResult(taskId, 'all') : await downloadAdminBatchResult(taskId)
+    const blob = taskInfo.value.taskType === 'single' ? await downloadAdminTaskResult(taskId.value, 'all') : await downloadAdminBatchResult(taskId.value)
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url; a.download = `${taskInfo.value.name}_result.zip`; document.body.appendChild(a); a.click(); document.body.removeChild(a)
@@ -209,12 +209,13 @@ async function downloadMarked() {
     const blob = await downloadMarkedResults(markedIds)
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
-    a.href = url; a.download = `marked_errors_task_${taskId}.zip`; document.body.appendChild(a); a.click(); document.body.removeChild(a)
+    a.href = url; a.download = `marked_errors_task_${taskId.value}.zip`; document.body.appendChild(a); a.click(); document.body.removeChild(a)
     URL.revokeObjectURL(url); ElMessage.success('下载成功')
   } catch { ElMessage.error('下载失败') }
 }
 
-onMounted(() => { fetchTaskInfo(); fetchDetails() })
+onActivated(() => { fetchTaskInfo(); fetchDetails() })
+watch(() => props.id, () => { fetchTaskInfo(); fetchDetails() })
 </script>
 
 <style scoped>
