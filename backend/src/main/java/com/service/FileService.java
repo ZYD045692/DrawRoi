@@ -284,6 +284,22 @@ public class FileService {
         }
     }
 
+    // ===== 单任务结果打包 ZIP =====
+    public Mono<Resource> createSingleResultZip(Long taskId, TaskDetail detail) {
+        return Mono.fromCallable(() -> {
+            Path tempDir = Files.createTempDirectory("single_result_" + taskId + "_");
+            if (detail.getResultUrl() != null && !detail.getResultUrl().isEmpty()) {
+                copyIfExists(detail.getResultUrl(), tempDir.resolve("result.webp"));
+            }
+            if (detail.getResultHeatmapUrl() != null && !detail.getResultHeatmapUrl().isEmpty()) {
+                copyIfExists(detail.getResultHeatmapUrl(), tempDir.resolve("heatmap.webp"));
+            }
+            Path zipFile = tempDir.resolve(taskId + "_result.zip");
+            FileUtil.createZip(tempDir, zipFile).block();
+            return (Resource) new DeleteOnCloseResource(zipFile, tempDir);
+        }).subscribeOn(Schedulers.boundedElastic());
+    }
+
     // ===== 删除任务文件（逐文件删除） =====
     public Mono<Void> deleteTaskFiles(Long taskId) {
         return Mono.fromRunnable(() -> {

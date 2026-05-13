@@ -303,6 +303,10 @@ public class TaskService {
                     TaskDetail detail = details.isEmpty() ? null : details.get(0);
                     if (detail == null) return Mono.error(new BusinessException(404, "任务明细不存在"));
 
+                    if ("all".equals(type)) {
+                        return fileService.createSingleResultZip(taskId, detail);
+                    }
+
                     String path = switch (type) {
                         case "result" -> detail.getResultUrl();
                         case "heatmap" -> detail.getResultHeatmapUrl();
