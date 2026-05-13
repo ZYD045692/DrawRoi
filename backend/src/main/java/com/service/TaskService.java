@@ -106,7 +106,7 @@ public class TaskService {
                                         .resolve(String.valueOf(savedTask.getId()));
                                 return FileUtil.ensureDirectory(extractDir)
                                         .then(FileUtil.unzip(zipFile, extractDir))
-                                        .flatMap(dir -> fileService.convertBatchImagesToWebp(savedTask.getId(), dir))
+                                        .flatMap(dir -> fileService.convertBatchImagesToWebp(savedTask.getId(), dir, userId))
                                         .flatMap(infos -> {
                                             List<TaskDetail> details = new ArrayList<>();
                                             for (FileService.BatchImageInfo info : infos) {

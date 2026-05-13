@@ -80,7 +80,7 @@ docker compose restart backend
 | 服务 | 端口 | 说明 |
 |------|------|------|
 | `mysql` | 3306 | 数据库，数据持久化在 `mysql_data` 卷 |
-| `model` | 5000 | 推理服务 |
+| `model` | 5000 | 推理服务，Docker 内部地址 `http://drawroi-python-1:5000` |
 | `backend` | 8080 | Spring Boot API |
 | `nginx` | 80/443 | 反向代理 + 静态文件 |
 
@@ -127,3 +127,15 @@ docker compose up -d
 ```
 
 ⚠ `-v` 会清空数据库，仅适用于开发/测试环境或确认数据可丢弃时。生产环境应导出数据后恢复，或改用 JDBC URL 参数 `allowPublicKeyRetrieval=true`。
+
+### Docker 镜像拉取失败
+
+国内网络环境下 Docker Hub 镜像可能拉取超时或被墙。使用 DaoCloud 镜像前缀替代：
+
+```bash
+docker pull m.daocloud.io/docker.io/library/python:3.12-slim
+docker pull m.daocloud.io/docker.io/library/maven:3.9-amazoncorretto-21
+docker pull m.daocloud.io/docker.io/library/eclipse-temurin:21-jre-noble
+```
+
+格式为 `m.daocloud.io/docker.io/library/<镜像名>:<tag>`。拉取成功后正常执行 `docker compose up -d --build` 即可。

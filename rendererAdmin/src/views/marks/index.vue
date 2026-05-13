@@ -192,7 +192,7 @@ onMounted(fetchMarks)
 .header-right { display: flex; align-items: center; gap: 12px; }
 .header-title { font-size: 16px; font-weight: 600; color: #262626; }
 .header-count { font-size: 13px; color: #8c8c8c; }
-.header-filters { display: flex; gap: 8px; }
+.header-filters { display: flex; gap: 10px; }
 .image-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
 .image-thumbs .thumb-wrap { width: 64px; height: 64px; border-radius: 4px; overflow: hidden; background: #f5f5f5; display: flex; align-items: center; justify-content: center; }
 .image-thumbs .thumb { width: 100%; height: 100%; cursor: pointer; }

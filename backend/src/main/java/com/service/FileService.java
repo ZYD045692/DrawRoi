@@ -68,7 +68,7 @@ public class FileService {
     }
 
     // ===== 批量：将解压后的 A/B 图片转为 webp（平铺存储） =====
-    public Mono<List<BatchImageInfo>> convertBatchImagesToWebp(Long taskId, Path extractDir) {
+    public Mono<List<BatchImageInfo>> convertBatchImagesToWebp(Long taskId, Path extractDir, Long userId) {
         return Mono.fromCallable(() -> {
             Path[] dirs = findABDirs(extractDir);
             Path aDir = dirs[0];
@@ -88,7 +88,7 @@ public class FileService {
                         Path bFile = bDir.resolve(originalName);
 
                         if (Files.exists(bFile)) {
-                            String randomWebpName = randomWebpName();
+                            String randomWebpName = randomWebpName(userId, taskId);
                             Path targetA = targetADir.resolve(randomWebpName);
                             Path targetB = targetBDir.resolve(randomWebpName);
                             FileUtil.convertToWebp(aFile, targetA);

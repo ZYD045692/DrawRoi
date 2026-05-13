@@ -131,7 +131,8 @@ public class FileUtil {
         ImageWriter writer = ImageIO.getImageWritersByMIMEType("image/webp").next();
         ImageWriteParam param = writer.getDefaultWriteParam();
         param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-        param.setCompressionType("Lossless");
+        param.setCompressionType("Lossy");
+        param.setCompressionQuality(0.95f);
         try (ImageOutputStream ios = ImageIO.createImageOutputStream(Files.newOutputStream(target))) {
             writer.setOutput(ios);
             writer.write(null, new javax.imageio.IIOImage(image, null, null), param);
