@@ -7,6 +7,7 @@ node_modules/
 #          rendererAdmin npm run build → dist/rendererAdmin/
 #          后端 mvnw package → dist/backend/drawroi.jar
 target/
+dist/backend/
 
 # --- IDE & editors ---
 .vscode/
