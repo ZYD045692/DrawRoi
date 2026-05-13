@@ -50,11 +50,7 @@
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" size="small" @click="goReview(row.taskId)">审查</el-button>
-            <el-popconfirm title="确定取消标记？" @confirm="unmark(row)">
-              <template #reference>
-                <el-button link type="danger" size="small">取消标记</el-button>
-              </template>
-            </el-popconfirm>
+            <el-button link type="danger" size="small" @click="unmark(row)">取消标记</el-button>
           </template>
         </el-table-column>
       </el-table>
