@@ -123,7 +123,7 @@ export const handleSingleDownload = async (task: EditTask) => {
 export const handleBatchDownload = async (task: BatchEditTask) => {
   try {
     const blob = await downloadBatchResult(task.id)
-    const filename = task.name ? `${task.name}.zip` : `batch_${task.id}.zip`
+    const filename = task.name ? `${task.name}_result.zip` : `batch_${task.id}_result.zip`
     downloadBlob(blob, filename)
   } catch {
     // 后端下载失败时回退到前端打包下载
@@ -140,7 +140,7 @@ export const handleBatchDownload = async (task: BatchEditTask) => {
         url: item.resultHeatmap,
       },
     ])
-    downloadZip(files, task.name || `batch_${task.id}`)
+    downloadZip(files, task.name ? `${task.name}_result` : `batch_${task.id}_result`)
   }
 }
 
