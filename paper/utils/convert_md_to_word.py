@@ -1014,7 +1014,7 @@ def insert_abstract_page_en(doc, md_path: str) -> None:
     """英文摘要页：Title → Abstract 正文 → Keywords。"""
     title = ""
     abstract_lines = []
-    keywords = ""
+    keywords = []
     in_abstract = False
     in_keywords = False
 
@@ -1028,16 +1028,15 @@ def insert_abstract_page_en(doc, md_path: str) -> None:
             if re.match(r'^#{1,2}\s+Abstract', stripped):
                 in_abstract = True
                 in_keywords = False
-            elif stripped.startswith("Keywords"):
+            elif re.match(r'^#\s+Keywords\s*$', stripped):
                 in_abstract = False
                 in_keywords = True
-                keywords = stripped
+            elif in_keywords and stripped.startswith("# "):
+                keywords.append(stripped[2:].strip())
             elif stripped.startswith("# ") and not stripped.startswith("## "):
                 title = stripped[2:]
                 in_abstract = False
                 in_keywords = False
-            elif in_keywords:
-                keywords += stripped
             elif in_abstract and stripped:
                 abstract_lines.append(stripped)
 
@@ -1079,9 +1078,11 @@ def insert_abstract_page_en(doc, md_path: str) -> None:
     p_kw.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_kw.paragraph_format.line_spacing = LINE_SPACING_1_5
     p_kw.paragraph_format.first_line_indent = None
-    kw_content = keywords[9:] if keywords.startswith("Keywords ") else keywords
     _set_run_font(p_kw.add_run("Keywords  "), FONT_TIMES, Pt(SIZE_XIAOSI), bold=True)
-    _set_run_font(p_kw.add_run(kw_content), FONT_TIMES, Pt(SIZE_XIAOSI))
+    for i, kw in enumerate(keywords):
+        _set_run_font(p_kw.add_run(kw), FONT_TIMES, Pt(SIZE_XIAOSI))
+        if i < len(keywords) - 1:
+            _add_space_run(p_kw, 2)
 
 
 
