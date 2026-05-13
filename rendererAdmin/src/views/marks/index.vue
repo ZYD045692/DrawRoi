@@ -6,16 +6,15 @@
           <div class="header-left">
             <span class="header-title">标记管理</span>
             <span class="header-count">共 {{ total }} 条标记</span>
+            <el-button link type="primary" size="small" :icon="Refresh" @click="fetchMarks" :loading="loading">刷新</el-button>
           </div>
-          <div class="header-right">
-            <div class="header-filters">
-              <el-input v-model="searchTaskName" placeholder="搜索任务名" style="width: 180px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
-              <el-input v-model="searchModelName" placeholder="搜索模型名" style="width: 160px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
-            </div>
-            <el-button v-if="selectedMarks.length > 0" type="danger" :icon="Delete" @click="batchUnmarkSelected">
+          <div class="header-filters">
+            <el-input v-model="searchTaskName" placeholder="搜索任务名" style="width: 180px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
+            <el-input v-model="searchModelName" placeholder="搜索模型名" style="width: 160px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
+            <el-button v-if="selectedMarks.length > 0" type="danger" @click="batchUnmarkSelected">
               取消标记 ({{ selectedMarks.length }})
             </el-button>
-            <el-button v-if="selectedMarks.length > 0" type="primary" :icon="Download" @click="downloadSelected">
+            <el-button v-if="selectedMarks.length > 0" type="primary" @click="downloadSelected">
               下载选中 ({{ selectedMarks.length }})
             </el-button>
           </div>
@@ -69,7 +68,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Search, Download, Delete } from '@element-plus/icons-vue'
+import { Search, Download, Delete, Refresh } from '@element-plus/icons-vue'
 import { getAllMarks, unmarkDetail, downloadMarkedResults } from '@/api/service'
 import { toImageUrl } from '@/utils/image'
 
