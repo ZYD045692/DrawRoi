@@ -6,12 +6,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 import javax.imageio.ImageIO;
-import javax.imageio.ImageWriteParam;
-import javax.imageio.ImageWriter;
-import javax.imageio.stream.ImageOutputStream;
 import java.awt.image.BufferedImage;
-import java.awt.image.ColorModel;
-import java.awt.image.WritableRaster;
 import java.io.*;
 import java.nio.file.*;
 import java.util.UUID;
@@ -130,30 +125,10 @@ public class FileUtil {
             throw new IOException("无法读取图片: " + source);
         }
         Files.createDirectories(target.getParent());
-        // 转为 RGB 兼容格式，避免 alpha 通道导致 WebP 编码异常
-        BufferedImage rgb = toRgbImage(image);
-        ImageWriter writer = ImageIO.getImageWritersByMIMEType("image/webp").next();
-        ImageWriteParam param = writer.getDefaultWriteParam();
-        param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-        param.setCompressionType("Lossy");
-        param.setCompressionQuality(0.9f);
-        try (ImageOutputStream ios = ImageIO.createImageOutputStream(Files.newOutputStream(target))) {
-            writer.setOutput(ios);
-            writer.write(null, new javax.imageio.IIOImage(rgb, null, null), param);
-        } finally {
-            writer.dispose();
+        boolean written = ImageIO.write(image, "png", target.toFile());
+        if (!written) {
+            throw new IOException("无法写入图片格式: " + target);
         }
-    }
-
-    private static BufferedImage toRgbImage(BufferedImage src) {
-        if (src.getType() == BufferedImage.TYPE_3BYTE_BGR) return src;
-        ColorModel cm = src.getColorModel();
-        if (!cm.hasAlpha()) {
-            return new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_3BYTE_BGR);
-        }
-        BufferedImage dest = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_RGB);
-        dest.getGraphics().drawImage(src, 0, 0, null);
-        return dest;
     }
 
     public static byte[] webpToPngBytes(Path webpFile) throws IOException {
