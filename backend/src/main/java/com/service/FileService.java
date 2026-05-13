@@ -191,19 +191,24 @@ public class FileService {
     public Mono<Resource> createBatchResultZip(Long taskId, String taskName, List<TaskDetail> details) {
         return Mono.fromCallable(() -> {
             Path tempDir = Files.createTempDirectory("batch_result_" + taskId + "_");
+            Path optDir = tempDir.resolve("opt");
+            Path sarDir = tempDir.resolve("sar");
             Path resultDir = tempDir.resolve("result");
             Path heatmapDir = tempDir.resolve("resultHeatmap");
+            Files.createDirectories(optDir);
+            Files.createDirectories(sarDir);
             Files.createDirectories(resultDir);
             Files.createDirectories(heatmapDir);
 
             for (TaskDetail detail : details) {
                 String pngName = toPngName(detail.getName());
+                copyIfExists(detail.getOptImageUrl(), optDir.resolve(pngName));
+                copyIfExists(detail.getSarImageUrl(), sarDir.resolve(pngName));
 
                 if (detail.getResultUrl() != null) {
                     Path src = resolvePath(detail.getResultUrl());
                     if (Files.exists(src)) {
-                        Path dst = resultDir.resolve(pngName);
-                        Files.write(dst, FileUtil.webpToPngBytes(src));
+                        Files.write(resultDir.resolve(pngName), FileUtil.webpToPngBytes(src));
                     }
                 }
                 if (detail.getResultHeatmapUrl() != null) {
@@ -216,8 +221,7 @@ public class FileService {
                         } else {
                             hmName = hmName + "_heatmap";
                         }
-                        Path dst = heatmapDir.resolve(hmName);
-                        Files.write(dst, FileUtil.webpToPngBytes(src));
+                        Files.write(heatmapDir.resolve(hmName), FileUtil.webpToPngBytes(src));
                     }
                 }
             }
