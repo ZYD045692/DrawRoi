@@ -87,7 +87,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, Download, View, Delete } from '@element-plus/icons-vue'
@@ -201,6 +201,11 @@ async function deleteTask(t: AdminTaskInfo) {
 }
 
 onMounted(() => { fetchTasks() })
+watch(() => route.query.userId, (val) => {
+  searchUserId.value = (val as string) || ''
+  page.value = 1
+  fetchTasks()
+})
 </script>
 
 <style scoped>
