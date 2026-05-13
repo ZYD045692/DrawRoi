@@ -13,6 +13,8 @@ import com.entity.TaskDetail;
 import com.entity.TaskDetailMark;
 import com.entity.User;
 import com.entity.vo.PageResult;
+import java.util.Map;
+import java.util.stream.Collectors;
 import com.exception.BusinessException;
 import com.utils.JwtUtil;
 import com.utils.PasswordUtil;
@@ -289,8 +291,12 @@ public class AdminService {
             if (details.isEmpty()) {
                 throw new BusinessException(400, "没有要下载的记录");
             }
-            return details;
-        }).flatMap(fileService::createMarkedResultsZip).subscribeOn(Schedulers.boundedElastic());
+            Map<Long, String> taskNames = details.stream()
+                    .map(TaskDetail::getTaskId)
+                    .distinct()
+                    .collect(Collectors.toMap(id -> id, id -> taskRepository.findById(id).map(Task::getName).orElse(String.valueOf(id))));
+            return Map.entry(details, taskNames);
+        }).flatMap(entry -> fileService.createMarkedResultsZip(entry.getKey(), entry.getValue())).subscribeOn(Schedulers.boundedElastic());
     }
 
     public Mono<PageResult<AdminController.MarkedItemVo>> getAllMarks(

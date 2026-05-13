@@ -4,6 +4,7 @@ import com.config.AppConfig;
 import com.dao.TaskDetailRepository;
 import com.entity.TaskDetail;
 import com.utils.FileUtil;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -233,7 +234,7 @@ public class FileService {
     }
 
     // ===== 标记结果 ZIP（写入系统临时目录，返回自动清理的 Resource） =====
-    public Mono<Resource> createMarkedResultsZip(List<TaskDetail> details) {
+    public Mono<Resource> createMarkedResultsZip(List<TaskDetail> details, Map<Long, String> taskNames) {
         return Mono.fromCallable(() -> {
             Path tempDir = Files.createTempDirectory("marked_");
             Path optDir = tempDir.resolve("opt");
@@ -246,7 +247,9 @@ public class FileService {
             Files.createDirectories(heatmapDir);
 
             for (TaskDetail detail : details) {
-                String name = toPngName(detail.getName());
+                String taskName = taskNames.getOrDefault(detail.getTaskId(), String.valueOf(detail.getTaskId()));
+                String baseName = taskName + "_" + detail.getTaskId() + "_" + detail.getName();
+                String name = toPngName(baseName);
                 copyIfExists(detail.getOptImageUrl(), optDir.resolve(name));
                 copyIfExists(detail.getSarImageUrl(), sarDir.resolve(name));
 
