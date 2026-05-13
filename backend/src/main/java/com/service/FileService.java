@@ -236,15 +236,41 @@ public class FileService {
     public Mono<Resource> createMarkedResultsZip(List<TaskDetail> details) {
         return Mono.fromCallable(() -> {
             Path tempDir = Files.createTempDirectory("marked_");
-            int index = 1;
+            Path optDir = tempDir.resolve("opt");
+            Path sarDir = tempDir.resolve("sar");
+            Path resultDir = tempDir.resolve("result");
+            Path heatmapDir = tempDir.resolve("resultHeatmap");
+            Files.createDirectories(optDir);
+            Files.createDirectories(sarDir);
+            Files.createDirectories(resultDir);
+            Files.createDirectories(heatmapDir);
+
             for (TaskDetail detail : details) {
-                String prefix = String.format("%03d_%s", index, detail.getName());
-                copyIfExists(detail.getOptImageUrl(), tempDir.resolve(prefix + "_opt.webp"));
-                copyIfExists(detail.getSarImageUrl(), tempDir.resolve(prefix + "_sar.webp"));
-                copyIfExists(detail.getResultUrl(), tempDir.resolve(prefix + "_result.webp"));
-                copyIfExists(detail.getResultHeatmapUrl(), tempDir.resolve(prefix + "_heatmap.webp"));
-                index++;
+                String name = toPngName(detail.getName());
+                copyIfExists(detail.getOptImageUrl(), optDir.resolve(name));
+                copyIfExists(detail.getSarImageUrl(), sarDir.resolve(name));
+
+                if (detail.getResultUrl() != null) {
+                    Path src = resolvePath(detail.getResultUrl());
+                    if (Files.exists(src)) {
+                        Files.write(resultDir.resolve(name), FileUtil.webpToPngBytes(src));
+                    }
+                }
+                if (detail.getResultHeatmapUrl() != null) {
+                    Path src = resolvePath(detail.getResultHeatmapUrl());
+                    if (Files.exists(src)) {
+                        String hmName = name;
+                        int dot = hmName.lastIndexOf('.');
+                        if (dot > 0) {
+                            hmName = hmName.substring(0, dot) + "_heatmap" + hmName.substring(dot);
+                        } else {
+                            hmName = hmName + "_heatmap";
+                        }
+                        Files.write(heatmapDir.resolve(hmName), FileUtil.webpToPngBytes(src));
+                    }
+                }
             }
+
             Path zipFile = tempDir.getParent().resolve("marked_results_" + System.currentTimeMillis() + ".zip");
             FileUtil.createZip(tempDir, zipFile).block();
             return (Resource) new DeleteOnCloseResource(zipFile, tempDir);
