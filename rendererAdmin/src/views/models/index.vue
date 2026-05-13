@@ -135,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, reactive } from 'vue'
+import { ref, onMounted, onActivated, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Search, Plus, Edit, Delete } from '@element-plus/icons-vue'
 import { getModelList, createModel, updateModel, deleteModel } from '@/api/service'
@@ -201,7 +201,7 @@ async function fetchModels() {
     total.value = res.pagination.total
     applyModelSort()
   } catch {
-    /* */
+    ElMessage.error('加载模型列表失败')
   } finally {
     loading.value = false
   }
@@ -293,7 +293,7 @@ async function handleSubmit() {
       dialogVisible.value = false
       fetchModels()
     } catch {
-      /* */
+      ElMessage.error(isEdit.value ? '更新失败' : '创建失败')
     } finally {
       submitLoading.value = false
     }
@@ -301,10 +301,11 @@ async function handleSubmit() {
 }
 
 async function handleDelete(row: AdminModelInfo) {
-  try { await deleteModel(row.id); ElMessage.success('删除成功'); fetchModels() } catch { /* */ }
+  try { await deleteModel(row.id); ElMessage.success('删除成功'); fetchModels() } catch { ElMessage.error('删除失败') }
 }
 
 onMounted(fetchModels)
+onActivated(fetchModels)
 </script>
 
 <style scoped>

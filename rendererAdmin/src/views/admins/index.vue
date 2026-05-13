@@ -102,7 +102,7 @@
           </div>
 
           <div class="create-bottom">
-            <el-button class="custom-button confirm-button" @click="handleCreate">
+            <el-button class="custom-button confirm-button" :loading="submitLoading" @click="handleCreate">
               确定
             </el-button>
           </div>
@@ -113,7 +113,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onActivated } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 // ElMessage 由 unplugin-auto-import 自动注入
 import type { FormInstance, FormRules } from 'element-plus'
@@ -213,10 +213,13 @@ function applySort() {
   adminList.value = sorted
 }
 
+const submitLoading = ref(false)
+
 async function handleCreate() {
   if (!formRef.value) return
   await formRef.value.validate(async (valid) => {
     if (!valid) return
+    submitLoading.value = true
     try {
       const hashedPassword = await sha256(createForm.value.password)
       await createAdmin({
@@ -230,6 +233,8 @@ async function handleCreate() {
       fetchAdmins()
     } catch (err: unknown) {
       ElMessage.error(err instanceof Error ? err.message : '创建失败')
+    } finally {
+      submitLoading.value = false
     }
   })
 }
@@ -245,6 +250,7 @@ async function handleDelete(row: AdminManagerInfo) {
 }
 
 onMounted(fetchAdmins)
+onActivated(fetchAdmins)
 </script>
 
 <style scoped>
