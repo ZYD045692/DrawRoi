@@ -192,21 +192,21 @@ public class AdminService {
     }
 
     public Mono<Void> deleteTask(Long taskId) {
-        return Mono.fromCallable(() -> {
-            transactionTemplate.execute(status -> {
-                List<Long> detailIds = taskDetailRepository.findByTaskId(taskId)
-                        .stream().map(TaskDetail::getId).toList();
-                if (!detailIds.isEmpty()) {
-                    List<TaskDetailMark> marks = taskDetailMarkRepository.findByTaskDetailIdIn(detailIds);
-                    if (!marks.isEmpty()) taskDetailMarkRepository.deleteAll(marks);
-                }
-                taskDetailRepository.deleteByTaskId(taskId);
-                taskRepository.deleteById(taskId);
-                return null;
-            });
-            return null;
-        }).subscribeOn(Schedulers.boundedElastic())
-                .then(fileService.deleteTaskFiles(taskId)).then();
+        return fileService.deleteTaskFiles(taskId)
+                .then(Mono.fromCallable(() -> {
+                    transactionTemplate.execute(status -> {
+                        List<Long> detailIds = taskDetailRepository.findByTaskId(taskId)
+                                .stream().map(TaskDetail::getId).toList();
+                        if (!detailIds.isEmpty()) {
+                            List<TaskDetailMark> marks = taskDetailMarkRepository.findByTaskDetailIdIn(detailIds);
+                            if (!marks.isEmpty()) taskDetailMarkRepository.deleteAll(marks);
+                        }
+                        taskDetailRepository.deleteByTaskId(taskId);
+                        taskRepository.deleteById(taskId);
+                        return null;
+                    });
+                    return null;
+                }).subscribeOn(Schedulers.boundedElastic())).then();
     }
 
     public Mono<Resource> downloadTaskResult(Long taskId, String type) {
