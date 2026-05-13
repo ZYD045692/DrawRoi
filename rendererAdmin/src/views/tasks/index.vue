@@ -19,6 +19,7 @@
             <el-input v-model="searchKeyword" placeholder="搜索任务名" style="width: 180px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
             <el-input v-model="searchModelName" placeholder="搜索模型名" style="width: 160px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
           </div>
+          <el-button :icon="Refresh" size="small" @click="fetchTasks" :loading="loading">刷新</el-button>
           <el-button v-if="selectedTasks.length > 0" type="primary" size="small" @click="batchMarkSelected">
             标记选中 ({{ selectedTasks.length }})
           </el-button>
@@ -90,7 +91,7 @@
 import { ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Search, Download, View, Delete } from '@element-plus/icons-vue'
+import { Search, Download, View, Delete, Refresh } from '@element-plus/icons-vue'
 import { getAllTaskList, deleteAdminTask, downloadAdminTaskResult, downloadAdminBatchResult, batchMarkTasks } from '@/api/service'
 import type { AdminTaskInfo } from '@/api/model/adminModel'
 import { TaskStatus } from '@/api/model/commonModel'
