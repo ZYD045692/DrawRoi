@@ -226,7 +226,7 @@ public class FileService {
                 }
             }
 
-            Path zipFile = tempDir.resolve(taskName + ".zip");
+            Path zipFile = tempDir.getParent().resolve(taskName + ".zip");
             FileUtil.createZip(tempDir, zipFile).block();
             return (Resource) new DeleteOnCloseResource(zipFile, tempDir);
         }).subscribeOn(Schedulers.boundedElastic());
@@ -245,7 +245,7 @@ public class FileService {
                 copyIfExists(detail.getResultHeatmapUrl(), tempDir.resolve(prefix + "_heatmap.webp"));
                 index++;
             }
-            Path zipFile = tempDir.resolve("marked_results_" + System.currentTimeMillis() + ".zip");
+            Path zipFile = tempDir.getParent().resolve("marked_results_" + System.currentTimeMillis() + ".zip");
             FileUtil.createZip(tempDir, zipFile).block();
             return (Resource) new DeleteOnCloseResource(zipFile, tempDir);
         }).subscribeOn(Schedulers.boundedElastic());
@@ -296,7 +296,7 @@ public class FileService {
             copyIfExists(detail.getSarImageUrl(), tempDir.resolve("sar.webp"));
             copyIfExists(detail.getResultUrl(), tempDir.resolve("result.webp"));
             copyIfExists(detail.getResultHeatmapUrl(), tempDir.resolve("heatmap.webp"));
-            Path zipFile = tempDir.resolve(taskId + "_result.zip");
+            Path zipFile = tempDir.getParent().resolve(taskId + "_result.zip");
             FileUtil.createZip(tempDir, zipFile).block();
             return (Resource) new DeleteOnCloseResource(zipFile, tempDir);
         }).subscribeOn(Schedulers.boundedElastic());
