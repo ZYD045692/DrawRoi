@@ -128,16 +128,9 @@ public class FileUtil {
             throw new IOException("无法读取图片: " + source);
         }
         Files.createDirectories(target.getParent());
-        ImageWriter writer = ImageIO.getImageWritersByMIMEType("image/webp").next();
-        ImageWriteParam param = writer.getDefaultWriteParam();
-        param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-        param.setCompressionType("Lossy");
-        param.setCompressionQuality(0.95f);
-        try (ImageOutputStream ios = ImageIO.createImageOutputStream(Files.newOutputStream(target))) {
-            writer.setOutput(ios);
-            writer.write(null, new javax.imageio.IIOImage(image, null, null), param);
-        } finally {
-            writer.dispose();
+        boolean written = ImageIO.write(image, "png", target.toFile());
+        if (!written) {
+            throw new IOException("无法写入图片格式: " + target);
         }
     }
 
