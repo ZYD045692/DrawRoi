@@ -288,12 +288,10 @@ public class FileService {
     public Mono<Resource> createSingleResultZip(Long taskId, TaskDetail detail) {
         return Mono.fromCallable(() -> {
             Path tempDir = Files.createTempDirectory("single_result_" + taskId + "_");
-            if (detail.getResultUrl() != null && !detail.getResultUrl().isEmpty()) {
-                copyIfExists(detail.getResultUrl(), tempDir.resolve("result.webp"));
-            }
-            if (detail.getResultHeatmapUrl() != null && !detail.getResultHeatmapUrl().isEmpty()) {
-                copyIfExists(detail.getResultHeatmapUrl(), tempDir.resolve("heatmap.webp"));
-            }
+            copyIfExists(detail.getOptImageUrl(), tempDir.resolve("opt.webp"));
+            copyIfExists(detail.getSarImageUrl(), tempDir.resolve("sar.webp"));
+            copyIfExists(detail.getResultUrl(), tempDir.resolve("result.webp"));
+            copyIfExists(detail.getResultHeatmapUrl(), tempDir.resolve("heatmap.webp"));
             Path zipFile = tempDir.resolve(taskId + "_result.zip");
             FileUtil.createZip(tempDir, zipFile).block();
             return (Resource) new DeleteOnCloseResource(zipFile, tempDir);
