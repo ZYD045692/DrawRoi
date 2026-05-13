@@ -94,7 +94,6 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, Download, View, Delete, Refresh } from '@element-plus/icons-vue'
 import { getAllTaskList, deleteAdminTask, downloadAdminTaskResult, downloadAdminBatchResult, batchMarkTasks } from '@/api/service'
 import type { AdminTaskInfo } from '@/api/model/adminModel'
-import { TaskStatus } from '@/api/model/commonModel'
 
 const route = useRoute()
 const router = useRouter()
@@ -213,7 +212,7 @@ watch(() => route.query.userId, (val) => {
 .tasks-page { max-width: 1400px; margin: 0 auto; }
 .page-card { border-radius: 12px; border: 1px solid #f0f0f0; }
 .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.header-left { display: flex; align-items: center; gap: 12px; }
+.header-left { display: flex; align-items: baseline; gap: 12px; }
 .header-title { font-size: 16px; font-weight: 600; color: #262626; }
 .header-count { font-size: 13px; color: #8c8c8c; }
 .header-filters { display: flex; gap: 10px; }
