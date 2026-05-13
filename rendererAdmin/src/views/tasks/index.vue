@@ -6,6 +6,7 @@
           <div class="header-left">
             <span class="header-title">任务管理</span>
             <span class="header-count">共 {{ total }} 个任务</span>
+            <el-button link type="primary" size="small" :icon="Refresh" @click="fetchTasks" :loading="loading">刷新</el-button>
           </div>
           <div class="header-filters">
             <el-select v-model="filterStatus" placeholder="任务状态" clearable style="width: 130px" @change="handleSearch">
@@ -19,7 +20,6 @@
             <el-input v-model="searchKeyword" placeholder="搜索任务名" style="width: 180px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
             <el-input v-model="searchModelName" placeholder="搜索模型名" style="width: 160px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
           </div>
-          <el-button :icon="Refresh" size="small" @click="fetchTasks" :loading="loading">刷新</el-button>
           <el-button v-if="selectedTasks.length > 0" type="primary" size="small" @click="batchMarkSelected">
             标记选中 ({{ selectedTasks.length }})
           </el-button>
