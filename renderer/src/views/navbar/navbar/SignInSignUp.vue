@@ -200,7 +200,7 @@ function swappage() {
 
 .sign-container {
   position: absolute;
-  background-color: rgb(247, 96, 96);
+  background-color: transparent;
   border-radius: 20px;
   width: 1000px;
   height: 600px;
@@ -216,7 +216,7 @@ function swappage() {
   border-radius: 20px 0 0 20px;
   margin: 0;
   padding: 0;
-  background-color: rgb(70, 71, 101, 0.8);
+  background-color: #0d1117;
   transition: var(--move-animation), opacity 0.3s ease;
   display: flex;
   align-items: center;
@@ -230,7 +230,7 @@ function swappage() {
   border-radius: 0 20px 20px 0;
   margin: 0;
   padding: 0;
-  background-color: rgb(60, 113, 114, 0.8);
+  background: linear-gradient(135deg, #16213e, #0f3460);
   transition: var(--move-animation), opacity 0.3s ease;
   display: flex;
   align-items: center;
