@@ -197,7 +197,7 @@ async function downloadResult(t: AdminTaskInfo) {
   } catch { ElMessage.error('下载失败') }
 }
 async function deleteTask(t: AdminTaskInfo) {
-  try { await deleteAdminTask(t.id); ElMessage.success('删除成功'); fetchTasks() } catch { /* */ }
+  try { await deleteAdminTask(t.id); ElMessage.success('删除成功'); fetchTasks() } catch { ElMessage.error('删除失败') }
 }
 
 onMounted(() => { fetchTasks() })
