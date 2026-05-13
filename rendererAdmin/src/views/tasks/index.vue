@@ -20,7 +20,7 @@
             <el-input v-model="searchKeyword" placeholder="搜索任务名" style="width: 180px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
             <el-input v-model="searchModelName" placeholder="搜索模型名" style="width: 160px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
           </div>
-          <el-button v-if="selectedTasks.length > 0" type="primary" size="small" @click="batchMarkSelected">
+          <el-button v-if="selectedTasks.length > 0" type="primary" @click="batchMarkSelected">
             标记选中 ({{ selectedTasks.length }})
           </el-button>
         </div>
@@ -213,7 +213,7 @@ watch(() => route.query.userId, (val) => {
 .tasks-page { max-width: 1400px; margin: 0 auto; }
 .page-card { border-radius: 12px; border: 1px solid #f0f0f0; }
 .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.header-left { display: flex; align-items: center; gap: 12px; height: 32px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
 .header-title { font-size: 16px; font-weight: 600; color: #262626; }
 .header-count { font-size: 13px; color: #8c8c8c; }
 .header-filters { display: flex; gap: 10px; }
