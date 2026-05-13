@@ -84,9 +84,7 @@ public class TaskSimulator {
                     InferenceService.SingleResult result = inferenceService.predictSingle(
                             imageA, imageB, model.getEndpointUrl(), model.getName()).block();
 
-                    String rawName = detail.getName();
-                    int dot = rawName.lastIndexOf('.');
-                    String resultName = (dot > 0) ? rawName.substring(0, dot) + ".webp" : rawName + ".webp";
+                    String resultName = task.getUserId() + "_" + taskId + "_" + java.util.UUID.randomUUID().toString().replace("-", "") + ".webp";
 
                     Files.write(resultDir.resolve(resultName), result.maskBytes());
                     Files.write(heatmapDir.resolve(resultName), result.heatmapBytes());
@@ -177,6 +175,7 @@ public class TaskSimulator {
                         String rawName = detail.getName();
                         int dot = rawName.lastIndexOf('.');
                         String resultName = (dot > 0) ? rawName.substring(0, dot) + ".webp" : rawName + ".webp";
+                        // 批量任务需保留原始文件名以匹配推理结果
 
                         InferenceService.BatchEntry entry = entries != null ? entries.stream()
                                 .filter(e -> e.name().equals(resultName))

@@ -230,6 +230,32 @@ sequenceDiagram
 | `model` | id, name, display_name, enabled, base_url | AI 模型配置 |
 | `api_key` | id, user_id, key, description, enabled | API Key |
 
+## 文件存储命名规范
+
+所有上传和生成的影像文件统一存储在 `pictures/` 目录下，按类型分目录：
+
+```
+pictures/
+├── opt/          # 灾前光学影像
+├── sar/          # 灾后 SAR 影像
+├── result/       # 变化检测结果
+└── heatmap/      # 概率热力图
+```
+
+**文件命名格式：`{userId}_{taskId}_{UUID}.webp`**
+
+| 字段 | 说明 |
+|------|------|
+| `userId` | 上传用户 ID |
+| `taskId` | 所属任务 ID |
+| `UUID` | 32 位随机字符串，防重名 |
+
+示例：`42_139_a3b8f1c2d4e5f6a7b8c9d0e1f2a3b4c5.webp`
+
+**例外：批量任务的 result/heatmap**
+
+批量任务的推理结果需按原始文件名匹配（推理服务返回结果以文件名关联），因此 result 和 heatmap 文件仍使用原始文件名（如 `1.webp`），不做随机化。
+
 ## 配置体系
 
 三个 YAML 文件通过 Spring Profile 分层覆盖：

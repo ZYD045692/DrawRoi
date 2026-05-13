@@ -49,9 +49,9 @@ public class FileService {
     }
 
     // ===== 单图：保存上传图片为 webp（平铺存储） =====
-    public Mono<String> saveTaskImageAsWebp(FilePart filePart, Long taskId, String type) {
+    public Mono<String> saveTaskImageAsWebp(FilePart filePart, Long taskId, String type, Long userId) {
         Path dir = getPicturesBasePath().resolve(type);
-        String randomWebpName = randomWebpName();
+        String randomWebpName = randomWebpName(userId, taskId);
         Path target = dir.resolve(randomWebpName);
         return FileUtil.ensureDirectory(dir)
                 .then(Mono.fromCallable(() -> Files.createTempFile("drawroi_", "_" + filePart.filename()))
@@ -371,8 +371,8 @@ public class FileService {
         return getUploadBasePath().resolve(cleanPath).normalize();
     }
 
-    private String randomWebpName() {
-        return java.util.UUID.randomUUID().toString().replace("-", "") + ".webp";
+    private String randomWebpName(Long userId, Long taskId) {
+        return userId + "_" + taskId + "_" + java.util.UUID.randomUUID().toString().replace("-", "") + ".webp";
     }
 
     private String toPngName(String originalFilename) {

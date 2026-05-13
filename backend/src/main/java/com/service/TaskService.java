@@ -64,8 +64,8 @@ public class TaskService {
                     return Mono.fromCallable(() -> taskRepository.save(task))
                             .subscribeOn(Schedulers.boundedElastic())
                             .flatMap(savedTask -> {
-                                Mono<String> optUrl = fileService.saveTaskImageAsWebp(optImage, savedTask.getId(), "opt");
-                                Mono<String> sarUrl = fileService.saveTaskImageAsWebp(sarImage, savedTask.getId(), "sar");
+                                Mono<String> optUrl = fileService.saveTaskImageAsWebp(optImage, savedTask.getId(), "opt", userId);
+                                Mono<String> sarUrl = fileService.saveTaskImageAsWebp(sarImage, savedTask.getId(), "sar", userId);
                                 return Mono.zip(optUrl, sarUrl)
                                         .flatMap(tuple -> {
                                             TaskDetail detail = new TaskDetail();
