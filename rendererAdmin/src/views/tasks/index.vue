@@ -19,10 +19,10 @@
             <el-input v-model="searchUserId" placeholder="用户ID" style="width: 120px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
             <el-input v-model="searchKeyword" placeholder="搜索任务名" style="width: 180px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
             <el-input v-model="searchModelName" placeholder="搜索模型名" style="width: 160px" clearable :prefix-icon="Search" @clear="handleSearch" @keyup.enter="handleSearch" />
+            <el-button v-if="selectedTasks.length > 0" type="primary" @click="batchMarkSelected">
+              标记选中 ({{ selectedTasks.length }})
+            </el-button>
           </div>
-          <el-button v-if="selectedTasks.length > 0" type="primary" @click="batchMarkSelected">
-            标记选中 ({{ selectedTasks.length }})
-          </el-button>
         </div>
       </template>
 
