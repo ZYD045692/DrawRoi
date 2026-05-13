@@ -299,6 +299,7 @@ public class FileService {
                             super.close();
                         } finally {
                             FileUtil.deleteDirectory(tempDir);
+                            try { Files.deleteIfExists(getFile().toPath()); } catch (IOException ignored) { }
                         }
                     }
                 }
