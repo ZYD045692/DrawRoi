@@ -52,6 +52,7 @@ SPACE_BEFORE_AFTER_H3_PT = 9      # 三级标题：小四号12pt x 1.5 x 0.5 = 9
 
 # 对齐方式（python-docx 枚举值）
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING, WD_BREAK
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.section import WD_SECTION_START
 from docx.shared import Pt, Cm, Inches
 from docx.oxml.ns import qn, nsdecls
@@ -292,7 +293,8 @@ def mathml_to_omml(mathml_str: str, half_pt: int = None) -> 'OxmlElement':
     inner = _mml_to_omml_str(root)
     hp = half_pt or int(SIZE_XIAOSI * 2)
     omml_xml = (f'<m:oMath xmlns:m="{OMML_NS}">'
-                f'<m:defRPr><m:sz m:val="{hp}"/><m:szCs m:val="{hp}"/></m:defRPr>'
+                f'<m:defRPr><m:sz m:val="{hp}"/><m:szCs m:val="{hp}"/>'
+                f'<m:italc m:val="0"/></m:defRPr>'
                 f'{inner}</m:oMath>')
     return parse_xml(omml_xml)
 
@@ -302,6 +304,8 @@ def _add_omml_to_paragraph(paragraph, omml_element, font_size=None) -> None:
     fs = font_size or Pt(SIZE_XIAOSI)
     r = OxmlElement('w:r')
     rPr = OxmlElement('w:rPr')
+    iEl = OxmlElement('w:i')
+    rPr.append(iEl)
     rFonts = OxmlElement('w:rFonts')
     rFonts.set(qn('w:ascii'), FONT_CAMBRIA_MATH)
     rFonts.set(qn('w:hAnsi'), FONT_CAMBRIA_MATH)
@@ -680,7 +684,7 @@ def _add_citation_hyperlink(paragraph, text: str, target: str) -> None:
 def _add_body_run(paragraph, text: str, is_formula: bool = False) -> None:
     """在段落中添加正文或公式 run，[n] 引用转上标超链接。"""
     if is_formula:
-        _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=True)
+        _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=False)
         return
     parts = re.split(r'(\[\d+(?:[-,]\d+)*\])', text)
     for part in parts:
@@ -745,9 +749,9 @@ def format_display_math(paragraph, text: str = "", mathml: str = "", eq_number: 
         try:
             _add_omml_to_paragraph(paragraph, mathml_to_omml(mathml))
         except Exception:
-            _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=True)
+            _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=False)
     else:
-        _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=True)
+        _set_run_font(paragraph.add_run(text), FONT_CAMBRIA_MATH, Pt(SIZE_XIAOSI), italic=False)
 
     if eq_number:
         paragraph.add_run('\t')
@@ -796,8 +800,8 @@ def add_three_line_table(doc, table_data: dict) -> None:
 
     tblBorders = parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        '  <w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>'
-        '  <w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>'
+        '  <w:top w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+        '  <w:bottom w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
         '  <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
         '  <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
         '  <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
@@ -807,10 +811,11 @@ def add_three_line_table(doc, table_data: dict) -> None:
     tblPr.append(tblBorders)
 
     def _set_cell_text(cell, text: str, bold: bool = False):
-        """设置单元格文本，支持行内 <math> 公式。"""
+        """设置单元格文本，支持行内 <math> 公式，水平+垂直居中。"""
         cell.text = ''
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         p.paragraph_format.line_spacing = LINE_SPACING_1_5
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
@@ -823,7 +828,7 @@ def add_three_line_table(doc, table_data: dict) -> None:
                 except Exception:
                     formula_text = re.sub(r'<[^>]+>', '', part).strip()
                     _set_run_font(p.add_run(formula_text), FONT_CAMBRIA_MATH,
-                                  Pt(SIZE_WUHAO), bold=bold, italic=True)
+                                  Pt(SIZE_WUHAO), bold=bold, italic=False)
             else:
                 _set_run_font(p.add_run(part), FONT_TIMES, Pt(SIZE_WUHAO),
                               east_asia=FONT_SONGTI, bold=bold)
@@ -834,12 +839,12 @@ def add_three_line_table(doc, table_data: dict) -> None:
         if i >= num_cols:
             break
         cell = header_row.cells[i]
-        _set_cell_text(cell, header, bold=True)
+        _set_cell_text(cell, header, bold=False)
         # 给表头单元格加底部边框（三线表的第二条线）
         tcPr = cell._tc.get_or_add_tcPr()
         tcBorders = parse_xml(
             f'<w:tcBorders {nsdecls("w")}>'
-            '  <w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            '  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
             '</w:tcBorders>'
         )
         tcPr.append(tcBorders)
@@ -919,6 +924,9 @@ def _add_svg(doc, svg_path: str, width_inches: float = 5.5) -> None:
 
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.line_spacing = 1.0
     run_elem = OxmlElement('w:r')
     run_elem.append(parse_xml(drawing_xml))
     p._element.append(run_elem)
