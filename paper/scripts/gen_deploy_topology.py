@@ -49,7 +49,7 @@ ARROW = {
 ARROW_SW = 2.0
 
 # ── Canvas dimensions ────────────────────────────────────────────────────────
-W, H = 960, 720
+W, H = 960, 513
 
 
 def _svg_start():
@@ -103,18 +103,38 @@ def _node(x, y, w, h, label, sublabel="", stroke=GRAY, fill=BG):
 
 
 def _cylinder(x, y, w, h, label, stroke=GREEN, fill=BG):
-    """Database cylinder shape."""
+    """Database cylinder — system_architecture style with stacked ellipses."""
+    offset = 28
+    rx = w / 2 - offset
     ry = 10
-    cx, cy = x + w / 2, y + h / 2
-    lines = [
-        f'  <path d="M {x} {y + ry} A {w / 2} {ry} 0 0 0 {x + w} {y + ry} '
-        f'L {x + w} {y + h - ry} A {w / 2} {ry} 0 0 1 {x} {y + h - ry} Z" '
-        f'fill="{fill}" stroke="{stroke}" stroke-width="{SW}"/>',
-        f'  <ellipse cx="{cx}" cy="{y + ry}" rx="{w / 2}" ry="{ry}" '
-        f'fill="{fill}" stroke="{stroke}" stroke-width="{SW}"/>',
-        f'  <text x="{cx}" y="{cy + 5}" text-anchor="middle" '
-        f'font-size="{LABEL_SIZE}px" font-weight="600" fill="{TEXT_PRI}">{label}</text>',
-    ]
+    cx = w / 2
+    body_top = ry
+    body_h = h - ry
+    lines = [f'  <g transform="translate({x}, {y})">']
+    # Body rect
+    lines.append(f'    <rect x="0" y="{body_top}" width="{w}" height="{body_h}" '
+                 f'fill="{fill}" stroke="{stroke}" stroke-width="{SW}"/>')
+    # Top arc
+    lines.append(f'    <path d="M{offset} {body_top} A{rx} {ry} 0 0 1 {w - offset} {body_top}" '
+                 f'fill="none" stroke="{stroke}" stroke-width="{SW}"/>')
+    # Decorative internal ellipses
+    mid1 = body_top + body_h * 0.35
+    mid2 = body_top + body_h * 0.65
+    lines.append(f'    <ellipse cx="{cx}" cy="{mid1}" rx="{rx}" ry="{ry}" '
+                 f'fill="none" stroke="{stroke}" stroke-width="{SW}" opacity="0.4"/>')
+    lines.append(f'    <ellipse cx="{cx}" cy="{mid2}" rx="{rx}" ry="{ry}" '
+                 f'fill="none" stroke="{stroke}" stroke-width="{SW}" opacity="0.4"/>')
+    # Label
+    text_y = body_top + body_h / 2 + 5
+    lines.append(f'    <text x="{cx}" y="{text_y}" text-anchor="middle" '
+                 f'font-size="{LABEL_SIZE}px" font-weight="600" fill="{TEXT_PRI}">{label}</text>')
+    # Bottom ellipse (filled then outline)
+    bottom_y = body_top + body_h
+    lines.append(f'    <ellipse cx="{cx}" cy="{bottom_y}" rx="{rx}" ry="{ry}" '
+                 f'fill="{fill}" stroke="none"/>')
+    lines.append(f'    <ellipse cx="{cx}" cy="{bottom_y}" rx="{rx}" ry="{ry}" '
+                 f'fill="none" stroke="{stroke}" stroke-width="{SW}"/>')
+    lines.append('  </g>')
     return lines
 
 
@@ -193,7 +213,7 @@ def _legend(x, y, items):
         color = ARROW[ck]
         mid = f"arrow-{ck}"
         lines.append(
-            f'  <line x1="{x + 12}" y1="{ly}" x2="{x + 36}" y2="{ly}" '
+            f'  <line x1="{x + 12}" y1="{ly}" x2="{x + 42}" y2="{ly}" '
             f'stroke="{color}" stroke-width="2" marker-end="url(#{mid})"/>'
         )
         lines.append(
@@ -242,7 +262,7 @@ def gen_deploy_topology():
     lines += _container_box(gpu_x, gpu_y, gpu_w, gpu_h, "GPU 服务器（趋动云）", stroke=ORANGE)
 
     # 模型服务层
-    mdl_x, mdl_y, mdl_w, mdl_h = 650, 248, 260, 55
+    mdl_x, mdl_y, mdl_w, mdl_h = 670, 248, 220, 50
     lines += _node(mdl_x, mdl_y, mdl_w, mdl_h, "模型服务层",
                    "Flask + PyTorch :5000", stroke=ORANGE)
 
@@ -280,26 +300,25 @@ def gen_deploy_topology():
     db_top_mid = (db_x + db_w / 2, db_y)               # (477.5, 390)
     lines += _polyline_arrow(
         [biz_bot_mid, db_top_mid],
-        color_key="green", label="JDBC",
+        color_key="green", label="JPA",
     )
 
-    # 业务层 -> 模型服务层 (L-shape: right through gap, then into GPU box)
+    # 业务层 -> 模型服务层 (straight line, same Y center)
     biz_right_mid = (biz_x + biz_w, biz_y + biz_h / 2)  # (560, 273)
-    mdl_left_mid = (mdl_x, mdl_y + mdl_h / 2)            # (650, 275.5)
-    gap_x = 605  # midpoint in the gap between containers
+    mdl_left_mid = (mdl_x, mdl_y + mdl_h / 2)            # (670, 273)
     lines += _polyline_arrow(
-        [biz_right_mid, (gap_x, biz_right_mid[1]), (gap_x, mdl_left_mid[1]), mdl_left_mid],
+        [biz_right_mid, mdl_left_mid],
         color_key="orange", label="HTTP",
     )
 
     # ── Legend (bottom-right) ──
     legend_x = 700
-    legend_y = 540
+    legend_y = 340
     lines += _legend(legend_x, legend_y, [
         ("blue", "前端静态资源"),
         ("gray", "管理端静态资源"),
         ("purple", "REST API 请求"),
-        ("green", "JDBC 数据访问"),
+        ("green", "JPA 数据访问"),
         ("orange", "HTTP 模型调用"),
     ])
 

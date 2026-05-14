@@ -19,7 +19,15 @@
       "Bash(curl *)",
       "Bash(paper/rsvg/rsvg-convert.exe paper/output/diagrams/system_architecture.svg -o paper/output/diagrams/system_architecture.png)",
       "PowerShell(npm run preview)",
-      "PowerShell(Get-WmiObject Win32_Process -Filter \"Name='java.exe' AND CommandLine LIKE '%drawroi%'\")"
+      "PowerShell(Get-WmiObject Win32_Process -Filter \"Name='java.exe' AND CommandLine LIKE '%drawroi%'\")",
+      "Bash(python paper/scripts/gen_deploy_topology.py)",
+      "Bash(paper/rsvg/rsvg-convert.exe -o paper/output/diagrams/deploy_topology.png paper/output/diagrams/deploy_topology.svg)",
+      "Bash(python -c \"from PIL import Image; import numpy as np; a=Image.open\\('d:/Desktop/drawRoi/data/A/1.png'\\); b=Image.open\\('d:/Desktop/drawRoi/data/B/1.png'\\); print\\('A:', a.size, a.mode\\); print\\('B:', b.size, b.mode\\)\")",
+      "Bash(python paper/scripts/gen_backend_components.py)",
+      "Bash(python paper/scripts/plot_training_curves.py)",
+      "Bash(Get-ChildItem \"d:\\\\Desktop\\\\drawRoi\\\\model\\\\weights\" -Recurse -Filter \"*.csv\")",
+      "Bash(paper/rsvg/rsvg-convert.exe paper/scripts/backend_components.svg -o paper/output/diagrams/backend_components.png)",
+      "Bash(python scripts/gen_data_preprocessing.py)"
     ]
   }
 }

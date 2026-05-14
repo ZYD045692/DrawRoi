@@ -879,7 +879,7 @@ def _add_svg(doc, svg_path: str, width_inches: float = 5.5) -> None:
     svg_text = svg_bytes.decode('utf-8')
     vb_match = re.search(r'viewBox=["\']([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)[\'"]', svg_text)
     if vb_match:
-        svg_w, svg_h = int(vb_match.group(3)), int(vb_match.group(4))
+        svg_w, svg_h = float(vb_match.group(3)), float(vb_match.group(4))
         ratio = svg_h / svg_w
     else:
         ratio = 0.6  # fallback
@@ -944,6 +944,12 @@ def add_image_to_doc(doc, img_path: str, alt_text: str, base_dir: str, fig_numbe
         run = p.add_run(f"[图片缺失: {alt_text}]")
         run.font.color.rgb = RGBColor(0xFF, 0x00, 0x00)
         return
+
+    # Collect image info for report
+    if os.path.exists(img_path):
+        fname = os.path.basename(img_path)
+        fsize = round(os.path.getsize(img_path) / 1024, 1)
+        _image_report.append((fname, fsize, img_path))
 
     if img_path.lower().endswith('.svg'):
         _add_svg(doc, img_path, width_inches=5.5)
@@ -1468,6 +1474,36 @@ def fill_markdown_to_docx(docx_path: str, md_content: list, base_dir: str,
     print(f"[成功] Markdown 内容已填充并保存至: {os.path.abspath(docx_path)}")
 
 
+# ── Image report collector ────────────────────────────────────────────────
+_image_report = []  # (filename, size_kb, path)
+
+
+def write_image_report(output_dir: str, md_file: str) -> None:
+    """Write image report txt next to the output docx."""
+    if not _image_report:
+        return
+    report_path = os.path.join(output_dir, "image_report.txt")
+    entries = sorted(set(_image_report), key=lambda x: x[0])
+    lines = [
+        f"论文图片清单",
+        f"来源: {md_file}",
+        f"生成时间: {__import__('datetime').datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        f"{'=' * 60}",
+        "",
+    ]
+    total_kb = 0
+    for name, size_kb, path in entries:
+        total_kb += size_kb
+        lines.append(f"  {name:<45s} {size_kb:>8.1f} KB")
+    lines.append("")
+    lines.append(f"{'─' * 60}")
+    lines.append(f"  总计: {len(entries)} 个文件, {total_kb:.1f} KB")
+    lines.append(f"{'=' * 60}")
+    with open(report_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"[信息] 图片清单已保存: {report_path}")
+
+
 # =============================================================================
 # 主流程
 # =============================================================================
@@ -1551,6 +1587,10 @@ def main():
                           abstract_zh=args.abstract_zh, abstract_en=args.abstract_en,
                           acknowledgments=args.acknowledgments, references=args.references)
     print(f"[耗时] {time.time() - step_start:.2f}s")
+
+    # 图片清单
+    out_dir = os.path.dirname(output_docx) if os.path.dirname(output_docx) else "."
+    write_image_report(out_dir, md_file)
 
     # 步骤 4：重命名输出
     if os.path.exists(output_docx):

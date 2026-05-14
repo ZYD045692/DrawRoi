@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成审查标记流程图 SVG — 图5.7
+"""生成审查标记流程图 SVG — 图5.7 (布局优化版)
 
 配色规范：
   - 管理端/管理员 = 灰色系 (#5a5a5a)
@@ -10,15 +10,9 @@
 
 import os
 
-# ---------------------------------------------------------------------------
-# 路径
-# ---------------------------------------------------------------------------
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "diagrams")
 OUT_FILE = os.path.join(OUT_DIR, "review_mark_flow.svg")
 
-# ---------------------------------------------------------------------------
-# 色彩 / 字体
-# ---------------------------------------------------------------------------
 WHITE = "#ffffff"
 GRAY = "#5a5a5a"
 BLUE = "#2563eb"
@@ -31,14 +25,10 @@ SUB_TEXT = "#4b5563"
 FONT = ('"Helvetica Neue", Helvetica, Arial, '
         '"PingFang SC", "Microsoft YaHei", sans-serif')
 
-# ---------------------------------------------------------------------------
-# SVG 画布
-# ---------------------------------------------------------------------------
-W, H = 960, 660
+W, H = 960, 670
 
 
 def _mk() -> list[str]:
-    """构建 SVG 内容行列表。"""
     p: list[str] = []
 
     # ── 头部 ──
@@ -47,8 +37,8 @@ def _mk() -> list[str]:
     p.append(f'  <style>text {{ font-family: {FONT}; }}</style>')
     p.append('  <defs>')
     for mid, color in [("a-gray", GRAY), ("a-blue", BLUE),
-                        ("a-purple", PURPLE), ("a-green", GREEN),
-                        ("a-orange", ORANGE)]:
+                       ("a-purple", PURPLE), ("a-green", GREEN),
+                       ("a-orange", ORANGE)]:
         p.append(f'    <marker id="{mid}" viewBox="0 0 10 7" '
                  f'refX="9" refY="3.5" markerWidth="10" markerHeight="7" '
                  f'orient="auto">')
@@ -56,25 +46,25 @@ def _mk() -> list[str]:
         p.append('    </marker>')
     p.append('  </defs>')
 
-    # ── 白色背景 ──
+    # ── 背景 ──
     p.append(f'  <rect width="{W}" height="{H}" fill="{WHITE}"/>')
 
     # ── 泳道背景 ──
     p.append('  <!-- 管理端泳道 -->')
-    p.append(f'  <rect x="40" y="40" width="880" height="310" rx="8" '
+    p.append(f'  <rect x="40" y="3" width="880" height="337" rx="8" '
              f'fill="#f9fafb" stroke="#d1d5db" stroke-width="1" '
              f'stroke-dasharray="6,3"/>')
-    p.append(f'  <text x="56" y="62" fill="{GRAY}" font-size="14" '
+    p.append(f'  <text x="56" y="25" fill="{GRAY}" font-size="14" '
              f'font-weight="600">管理端</text>')
 
     p.append('  <!-- 业务层泳道 -->')
-    p.append(f'  <rect x="40" y="375" width="880" height="255" rx="8" '
+    p.append(f'  <rect x="40" y="380" width="880" height="287" rx="8" '
              f'fill="#faf5ff" stroke="#d3adf7" stroke-width="1" '
              f'stroke-dasharray="6,3"/>')
-    p.append(f'  <text x="56" y="397" fill="{PURPLE}" font-size="14" '
+    p.append(f'  <text x="56" y="402" fill="{PURPLE}" font-size="14" '
              f'font-weight="600">业务层</text>')
 
-    # ── 连线（先画，节点覆盖） ──
+    # ── 连线 ──
     p.append('')
     p.append('  <!-- ================= 连线 ================= -->')
 
@@ -91,46 +81,44 @@ def _mk() -> list[str]:
                  f'stroke="{color}" stroke-width="1.5"{da} '
                  f'marker-end="url(#{marker})"/>')
 
-    def label(x, y, text, color=GRAY, size=12):
+    def text(x, y, content, color=GRAY, size=12):
         p.append(f'  <text x="{x}" y="{y}" fill="{color}" '
-                 f'font-size="{size}">{text}</text>')
+                 f'font-size="{size}">{content}</text>')
 
-    # 1. 管理员登录 → 进入任务详情页
-    line(190, 110, 225, 110)
-    # 2. 进入任务详情页 → 审核检测结果
-    line(370, 110, 405, 110)
-    # 3. 审核检测结果 → 逐条比对影像
-    line(595, 110, 630, 110)
-    # 4. 逐条比对影像 → 有误？
-    line(760, 110, 790, 110)
-    # 5. 有误？ → 点击标记开关 (有误，L 形)
-    poly([(840, 142.5), (840, 180), (690, 180), (690, 215)])
-    label(856, 168, "有误")
-    # 6. 有误？ → 下一条/完成 (无误)
-    poly([(890, 110), (935, 110), (935, 232), (920, 232)])
-    label(922, 100, "无误")
-    # 7. 点击标记开关 → POST /admin/mark (跨泳道)
-    poly([(690, 265), (690, 380), (640, 380), (640, 405)],
+    # ── Row 1 主线 ──
+    line(190, 110, 230, 110)                        # 管理员登录 → 进入任务详情页
+    line(370, 110, 410, 110)                        # 进入任务详情页 → 审核检测结果
+    line(570, 110, 610, 110)                        # 审核检测结果 → 逐条比对影像
+    line(740, 110, 780, 110)                        # 逐条比对影像 → 有误？
+
+    # 进入任务详情页 → 批量勾选任务
+    poly([(300, 135), (300, 180), (130, 180), (130, 220)])
+
+    # 有误？分支
+    poly([(830, 140), (830, 180), (675, 180), (675, 245)])   # → 点击标记开关
+    text(812, 162, "是")
+    poly([(880, 110), (905, 110), (905, 245), (890, 245)])     # → 上一条/下一条 (右→下→左)
+    text(885, 100, "否")
+
+    # ── 标记后提交（跨泳道）──
+    poly([(675, 270), (675, 360), (495, 360), (495, 410)],
          color=BLUE, marker="a-blue")
-    # 8. POST /admin/mark → 持久化标记记录
-    poly([(615, 455), (615, 468), (545, 468), (545, 480)],
-         color=PURPLE, marker="a-purple")
-    # 9. 持久化标记记录 → task_detail_mark
-    poly([(545, 540), (555, 540), (555, 565)],
-         color=GREEN, marker="a-green")
-    # 10. 持久化标记记录 → 标记管理页面
-    line(440, 505, 310, 505, color=PURPLE, marker="a-purple")
-    # 11. 持久化标记记录 → 可再次取消标记 (虚线循环)
-    poly([(500, 480), (370, 480), (370, 265), (480, 265)], dash=True)
-    label(355, 380, "取消标记", size=11)
-    # 12. 可再次取消标记 → 审核检测结果 (虚线)
-    poly([(480, 215), (500, 215), (500, 158)], dash=True)
-    # 13. 批量勾选任务 → 批量标记操作
-    line(140, 265, 140, 300)
-    # 14. 批量标记操作 → POST /admin/mark
-    poly([(210, 325), (210, 385), (570, 385), (570, 405)],
+
+    # ── 批量标记路线 ──
+    line(190, 245, 230, 245)                                      # 勾选 → 操作
+    poly([(295, 270), (295, 360), (495, 360), (495, 410)],
          color=BLUE, marker="a-blue")
-    label(390, 378, "批量标记", color=BLUE)
+    text(470, 352, "批量标记", BLUE, 12)
+
+    # ── 业务层内部 ──
+    line(495, 460, 495, 500, color=PURPLE, marker="a-purple")    # POST → 持久化
+    line(495, 550, 495, 590, color=GREEN, marker="a-green")      # 持久化 → DB
+    line(390, 525, 310, 525, color=PURPLE, marker="a-purple")    # 持久化 → 管理页面
+
+    # ── 取消标记循环（虚线）──
+    line(610, 245, 570, 245, dash=True)                           # 点击开关 → 可再次取消
+    line(490, 220, 490, 155, dash=True)                           # 可再次取消 → 审核检测
+    text(500, 190, "取消标记", size=11)
 
     # ── 节点 ──
     p.append('')
@@ -154,44 +142,37 @@ def _mk() -> list[str]:
 
     # 管理端 — Row 1
     rect_node(70, 85, 120, 50, GRAY, "管理员登录")
-    rect_node(225, 85, 145, 50, GRAY, "进入任务详情页")
-
-    # 审核检测结果（含子项）
-    rect_node(405, 62, 190, 96, BLUE, "审核检测结果", bold=True,
+    rect_node(230, 85, 140, 50, GRAY, "进入任务详情页")
+    rect_node(410, 65, 160, 90, BLUE, "审核检测结果", bold=True,
               sub=["灾前影像  灾后影像", "变化掩码  热力图"], text_y=90)
-
-    rect_node(630, 85, 130, 50, GRAY, "逐条比对影像")
+    rect_node(610, 85, 130, 50, GRAY, "逐条比对影像")
 
     # 菱形：有误？
-    p.append(f'  <polygon points="840,77.5 890,110 840,142.5 790,110" '
+    p.append(f'  <polygon points="830,80 880,110 830,140 780,110" '
              f'fill="{WHITE}" stroke="{ORANGE}" stroke-width="1.5"/>')
-    p.append(f'  <text x="840" y="114" text-anchor="middle" '
-             f'fill="{TEXT}" font-size="13">有误？</text>')
+    p.append(f'  <text x="830" y="114" text-anchor="middle" '
+             f'fill="{TEXT}" font-size="13">是否有误</text>')
 
     # 管理端 — Row 2
-    rect_node(620, 215, 140, 50, GRAY, "点击标记开关")
-    rect_node(400, 215, 160, 50, GRAY, "可再次取消标记", dash=True)
-    rect_node(810, 210, 110, 45, GRAY, "下一条/完成", dash=True,
-              text_y=237)
-    rect_node(70, 215, 140, 50, GRAY, "批量勾选任务")
-
-    # 管理端 — Row 3
-    rect_node(70, 300, 140, 50, GRAY, "批量标记操作")
+    rect_node(70, 220, 120, 50, GRAY, "批量勾选任务")
+    rect_node(230, 220, 130, 50, GRAY, "批量标记操作")
+    rect_node(410, 220, 160, 50, GRAY, "可再次取消标记", dash=True)
+    rect_node(610, 220, 130, 50, GRAY, "点击标记开关")
+    rect_node(780, 220, 110, 50, GRAY, "上一条/下一条", dash=True)
 
     # 业务层
-    rect_node(530, 405, 170, 50, BLUE, "POST /admin/mark")
-    rect_node(440, 480, 210, 60, PURPLE, "持久化标记记录", bold=True,
-              sub=["→ task_detail_mark 表"], text_y=506)
-    rect_node(100, 480, 210, 60, PURPLE, "标记管理页面", bold=True,
-              sub=["查看 / 搜索 / 导出"], text_y=506)
-    rect_node(460, 565, 190, 55, GREEN, "task_detail_mark", bold=True,
-              sub=["标记记录表"], text_y=588)
+    rect_node(410, 410, 170, 50, BLUE, "POST /admin/mark")
+    rect_node(390, 500, 210, 50, PURPLE, "持久化标记记录", bold=True)
+    rect_node(100, 500, 210, 60, PURPLE, "标记管理页面", bold=True,
+              sub=["查看 / 搜索 / 导出"], text_y=526)
+    rect_node(410, 590, 170, 55, GREEN, "task_detail_mark", bold=True,
+              sub=["标记记录表"], text_y=618)
 
-    # ── 图例（右下角） ──
+    # ── 图例 ──
     p.append('')
     p.append('  <!-- ================= 图例 ================= -->')
-    p.append('  <g transform="translate(740,510)">')
-    p.append(f'    <rect x="0" y="0" width="180" height="125" rx="6" '
+    p.append('  <g transform="translate(730,490)">')
+    p.append(f'    <rect x="0" y="0" width="180" height="147" rx="6" '
              f'fill="{WHITE}" stroke="#d1d5db" stroke-width="1"/>')
     p.append('    <text x="12" y="20" fill="#374151" font-size="13" '
              'font-weight="600">图例</text>')
@@ -200,13 +181,14 @@ def _mk() -> list[str]:
         (BLUE, "前端接口"),
         (PURPLE, "业务层处理"),
         (GREEN, "数据存储"),
+        (ORANGE, "判断分支"),
     ]
-    for i, (color, text) in enumerate(legend_items):
+    for i, (c, t) in enumerate(legend_items):
         yy = 32 + i * 22
         p.append(f'    <rect x="12" y="{yy}" width="24" height="14" rx="3" '
-                 f'fill="{WHITE}" stroke="{color}" stroke-width="1.2"/>')
+                 f'fill="{WHITE}" stroke="{c}" stroke-width="1.2"/>')
         p.append(f'    <text x="44" y="{yy + 12}" fill="#6b7280" '
-                 f'font-size="12">{text}</text>')
+                 f'font-size="12">{t}</text>')
     p.append('  </g>')
 
     p.append('</svg>')

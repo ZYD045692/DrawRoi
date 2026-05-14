@@ -1,0 +1,29 @@
+论文图片清单
+来源: doc/thesis.md
+生成时间: 2026-05-15 01:28:47
+============================================================
+
+  10.png                                           115.6 KB
+  13.png                                            27.9 KB
+  16.jpg                                            54.4 KB
+  17.jpg                                           100.0 KB
+  4.jpg                                             30.7 KB
+  BIT.png                                          353.8 KB
+  backend_components.png                            74.1 KB
+  batch_detection_flow.svg                           5.8 KB
+  data_preprocessing.svg                           812.4 KB
+  deploy_topology.svg                                7.6 KB
+  er_diagram.svg                                    12.6 KB
+  file_storage.svg                                   7.2 KB
+  img-1.jpg                                        505.2 KB
+  inference_pipeline.svg                             5.8 KB
+  model_comparison.svg                              44.0 KB
+  review_mark_flow.svg                               8.4 KB
+  single_detection_flow.svg                          4.9 KB
+  system_architecture.svg                            6.0 KB
+  training_curves.svg                              140.3 KB
+  use_case.svg                                       5.8 KB
+
+────────────────────────────────────────────────────────────
+  总计: 20 个文件, 2322.5 KB
+============================================================

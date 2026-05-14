@@ -90,77 +90,77 @@ def build_svg() -> str:
     # -----------------------------------------------------------------------
     # 1. Start
     ellipse(CX, 55, "开始")
-    arrow(CX, 80, CX, 103)          # 105 - 2
+    arrow(CX, 80, CX, 108)          # 110 - 2
 
     # 2. Upload ZIP (parallelogram, height=60)
-    parallelogram(X, 105, "上传ZIP包")
-    arrow(CX, 165, CX, 188)         # 190 - 2
+    parallelogram(X, 110, "上传ZIP包")
+    arrow(CX, 170, CX, 198)         # 200 - 2
 
     # 3. Decompress & validate directory
-    rect(X, 190, "解压校验目录")
-    arrow(CX, 240, CX, 268)         # 270 - 2
+    rect(X, 200, "解压校验目录")
+    arrow(CX, 250, CX, 278)         # 280 - 2
 
     # 4. Structure valid?
-    diamond(CX, 270, "结构合法?")
+    diamond(CX, 280, "结构合法?")
     # Yes
-    arrow(CX, 340, CX, 368)         # 370 - 2
-    lbl(CX + 8, 358, "是")
+    arrow(CX, 350, CX, 378)         # 380 - 2
+    lbl(CX + 8, 368, "是")
     # No
     nx = X + W + 60                 # 550
-    arrow(CX + W/2, 305, nx - 2, 305)
-    lbl(519, 297, "否", "middle")
+    arrow(CX + W/2, 315, nx - 2, 315)
+    lbl(519, 307, "否", "middle")
 
     # No-branch
-    rect(nx, 280, "返回错误")
-    arrow(nx + W/2, 330, nx + W/2, 388)   # 390 - 2
+    rect(nx, 290, "返回错误")
+    arrow(nx + W/2, 340, nx + W/2, 388)   # 390 - 2
     ellipse(nx + W/2, 415, "结束")
 
     # 5. Pair images
-    rect(X, 370, "配对影像")
-    arrow(CX, 420, CX, 448)         # 450 - 2
+    rect(X, 380, "配对影像")
+    arrow(CX, 430, CX, 458)         # 460 - 2
 
     # 6. Create detail records
-    rect(X, 450, "创建明细")
-    arrow(CX, 500, CX, 528)         # 530 - 2
+    rect(X, 460, "创建明细")
+    arrow(CX, 510, CX, 538)         # 540 - 2
 
     # 7. Batch packaging
-    rect(X, 530, "分批打包")
-    arrow(CX, 580, CX, 608)         # 610 - 2
+    rect(X, 540, "分批打包")
+    arrow(CX, 590, CX, 618)         # 620 - 2
 
     # 8. Send to model service
-    rect(X, 610, "发送模型")
-    arrow(CX, 660, CX, 688)         # 690 - 2
+    rect(X, 620, "发送模型")
+    arrow(CX, 670, CX, 698)         # 700 - 2
 
     # 9. Batch inference
-    predefined(X, 690, "批量推理")
-    arrow(CX, 740, CX, 768)         # 770 - 2
+    predefined(X, 700, "批量推理")
+    arrow(CX, 750, CX, 778)         # 780 - 2
 
-    # 10. Decompress results (renamed from "return & decompress")
-    rect(X, 770, "解压结果")
-    arrow(CX, 820, CX, 848)         # 850 - 2
+    # 10. Decompress results
+    rect(X, 780, "解压结果")
+    arrow(CX, 830, CX, 858)         # 860 - 2
 
     # 11. Update detail status
-    rect(X, 850, "更新明细")
-    arrow(CX, 900, CX, 928)         # 930 - 2
+    rect(X, 860, "更新明细")
+    arrow(CX, 910, CX, 938)         # 940 - 2
 
     # 12. All completed?
-    diamond(CX, 930, "全部完成?")
+    diamond(CX, 940, "全部完成?")
     # Yes
-    arrow(CX, 1000, CX, 1028)       # 1030 - 2
-    lbl(CX + 8, 1018, "是")
+    arrow(CX, 1010, CX, 1038)       # 1040 - 2
+    lbl(CX + 8, 1028, "是")
     # No: shortened loop back to "decompress results"
-    loop_y = 770 + RH / 2           # centre of "解压结果" = 795
-    a(f'  <path d="M{CX-W/2},{965} L280,{965} L280,{loop_y} L{X-2},{loop_y}" '
+    loop_y = 780 + RH / 2           # centre of "解压结果" = 805
+    a(f'  <path d="M{CX-W/2},{975} L280,{975} L280,{loop_y} L{X-2},{loop_y}" '
       f'fill="none" stroke="{FLOW}" stroke-width="1.5" stroke-linejoin="round" '
       f'marker-end="url(#arrow)"/>')
-    lbl(285, 957, "否")
+    lbl(285, 967, "否")
 
     # 13. Update main task
-    rect(X, 1030, "更新主任务")
-    arrow(CX, 1080, CX, 1108)       # 1110 - 2 (wait: ellipse top = 1135-25=1110)
+    rect(X, 1040, "更新主任务")
+    arrow(CX, 1090, CX, 1118)       # 1120 - 2 (ellipse top = 1145-25=1120)
 
     # 14. End
-    ellipse(CX, 1135, "结束")
+    ellipse(CX, 1145, "结束")
 
     a('</svg>')
     return "\n".join(lines)

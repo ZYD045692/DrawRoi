@@ -54,16 +54,16 @@ class CDDataset(data.Dataset):
         
         # 根据是否为训练集选择数据增强策略
         if is_train:
-            # 训练集数据增强配置
+            # 训练集数据增强配置（与论文3.2.1节表3.2一致）
             self.augm = DataAugmentation(
                 img_size=self.img_size,
-                with_random_hflip=False,  # 禁用随机水平翻转
-                with_random_vflip=False,  # 禁用随机垂直翻转
-                with_random_rotate=False, # 禁用随机旋转
-                with_scale_random_crop=False,  # 禁用随机缩放裁剪
-                with_random_blur=False,   # 禁用随机模糊
-                random_color_tf=False,    # 禁用随机颜色变换
-                to_tensor=True            # 转换为PyTorch张量
+                with_random_hflip=True,        # 随机水平翻转 p=0.5
+                with_random_vflip=True,        # 随机垂直翻转 p=0.5
+                with_random_rotate=True,       # 随机旋转 90°/180°/270°
+                with_scale_random_crop=True,   # 随机缩放裁剪 [1.0,1.2]
+                with_random_blur=True,         # 随机高斯模糊
+                random_color_tf=True,          # 色彩抖动 ±0.3
+                to_tensor=True                 # 转换为PyTorch张量
             )
         else:
             # 验证/测试集数据增强配置（仅调整大小和转换为张量）

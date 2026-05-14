@@ -101,29 +101,29 @@ def _poly(points, key="neutral", sw="2.4", dash=None):
 
 def _legend(x, y, items):
     n = len(items)
-    lw, lh = 180, 28 + n * 24
+    lw, lh = 200, 28 + n * 22
     out = [
         f'  <rect x="{x}" y="{y}" width="{lw}" height="{lh}" rx="6" '
         f'fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>',
-        f'  <text x="{x + 12}" y="{y + 20}" font-size="13" '
+        f'  <text x="{x + 12}" y="{y + 22}" font-size="13" '
         f'font-weight="600" fill="#374151">图例</text>',
     ]
     for i, (ck, lbl) in enumerate(items):
-        ly = y + 36 + i * 24
+        ly = y + 42 + i * 22
         out.append(
-            f'  <line x1="{x + 12}" y1="{ly}" x2="{x + 42}" y2="{ly}" '
-            f'stroke="{ARROW_COLORS[ck]}" stroke-width="2.4" '
+            f'  <line x1="{x + 12}" y1="{ly}" x2="{x + 44}" y2="{ly}" '
+            f'stroke="{ARROW_COLORS[ck]}" stroke-width="1.8" '
             f'marker-end="url(#arrow-{ck})"/>')
         out.append(
-            f'  <text x="{x + 50}" y="{ly + 4}" font-size="12" '
-            f'font-weight="500" fill="{TEXT_SEC}">{lbl}</text>')
+            f'  <text x="{x + 52}" y="{ly + 4}" font-size="12px" '
+            f'fill="{TEXT_SEC}">{lbl}</text>')
     return "\n".join(out)
 
 
 # ── Main generation ──────────────────────────────────────────────────────────
 
 def generate():
-    W, H = 960, 720
+    W, H = 960, 672
     svg = []
 
     # Header
@@ -139,74 +139,49 @@ def generate():
     svg.append(f'  <rect width="{W}" height="{H}" fill="{BG}"/>')
     svg.append('')
 
-    # ── Row 1: Input → Preprocessing → Forward ────────────────────────────
-    svg.append(_node(80, 50, 170, 55, "输入影像对", "opt + sar", GREEN))
-    svg.append(_line(250, 77, 310, 77))
-    svg.append(_node(310, 50, 210, 55, "预处理", "缩放 256×256 / 归一化", ORANGE))
-    svg.append(_line(520, 77, 580, 77))
-    svg.append(_node(580, 50, 260, 55, "神经网络前向传播",
+    # ── Vertical layout: Step 1~3 ─────────────────────────────────────────
+    CX = 480  # center x for all 3 vertical steps
+
+    svg.append(_node(CX - 85, 3, 170, 55, "输入影像对", "opt + sar", GREEN))
+    svg.append(_line(CX, 58, CX, 88))
+    svg.append(_node(CX - 105, 88, 210, 55, "预处理", "缩放 256×256 / 归一化", ORANGE))
+    svg.append(_line(CX, 143, CX, 173))
+    svg.append(_node(CX - 130, 173, 260, 55, "神经网络前向传播",
                      "BIT / FC-EF / DSIFN / HAFF", ORANGE))
     svg.append('')
 
     # ── Row 2: Output logits ──────────────────────────────────────────────
-    svg.append(_node(400, 140, 200, 45, "输出 logits (2通道)", stroke=ORANGE))
-    # L-shape: forward bottom → logits top
-    svg.append(_poly([(710, 105), (710, 122), (500, 122), (500, 140)]))
+    svg.append(_node(CX - 100, 263, 200, 45, "输出 logits (2通道)", stroke=ORANGE))
+    svg.append(_line(CX, 228, CX, 263))
     svg.append('')
 
     # ── Row 3: Two branches ───────────────────────────────────────────────
-    svg.append(_node(240, 225, 200, 55, "argmax", "二值变化掩码", ORANGE))
-    # L-shape: logits left-bottom → argmax top
-    svg.append(_poly([(460, 185), (460, 205), (340, 205), (340, 225)]))
+    svg.append(_node(240, 348, 200, 55, "argmax", "二值变化掩码", ORANGE))
+    svg.append(_poly([(400, 308), (400, 323), (340, 323), (340, 348)]))
 
-    svg.append(_node(500, 225, 240, 55, "Softmax + Jet 映射", "概率热力图", ORANGE))
-    # L-shape: logits right-bottom → softmax top
-    svg.append(_poly([(540, 185), (540, 205), (620, 205), (620, 225)]))
+    svg.append(_node(500, 348, 240, 55, "Softmax + Jet 映射", "概率热力图", ORANGE))
+    svg.append(_poly([(560, 308), (560, 323), (620, 323), (620, 348)]))
     svg.append('')
 
     # ── Row 4: WebP encoding ──────────────────────────────────────────────
-    svg.append(_node(240, 320, 200, 45, "WebP 编码", stroke=GREEN))
-    svg.append(_line(340, 280, 340, 320))
+    svg.append(_node(240, 443, 200, 45, "WebP 编码", stroke=GREEN))
+    svg.append(_line(340, 403, 340, 443))
 
-    svg.append(_node(500, 320, 240, 45, "WebP 编码", stroke=GREEN))
-    svg.append(_line(620, 280, 620, 320))
+    svg.append(_node(500, 443, 240, 45, "WebP 编码", stroke=GREEN))
+    svg.append(_line(620, 403, 620, 443))
     svg.append('')
 
     # ── Row 5: Return + cleanup ───────────────────────────────────────────
-    svg.append(_node(300, 410, 280, 48, "JSON / ZIP 返回业务层", stroke=PURPLE))
-    # L-shape from WebP-left bottom to return top
-    svg.append(_poly([(340, 365), (340, 387), (440, 387), (440, 410)], "data"))
-    # L-shape from WebP-right bottom to return top
-    svg.append(_poly([(620, 365), (620, 387), (540, 387), (540, 410)], "data"))
+    svg.append(_node(CX - 140, 533, 280, 48, "JSON / ZIP 返回业务层", stroke=PURPLE))
+    svg.append(_poly([(340, 488), (340, 504), (440, 504), (440, 533)], "data"))
+    svg.append(_poly([(620, 488), (620, 504), (520, 504), (520, 533)], "data"))
 
-    svg.append(_node(700, 410, 180, 48, "推理结束", "卸载模型 + 释放显存", RED))
-    svg.append(_line(580, 434, 700, 434, "feedback", dash="5 3"))
-    svg.append('')
-
-    # ── Row 6: Batch mode (dashed container) ──────────────────────────────
-    svg.append('  <rect x="80" y="500" width="800" height="60" rx="6" '
-               'fill="none" stroke="#9ca3af" stroke-width="1.5" '
-               'stroke-dasharray="6 4"/>')
-    svg.append(f'  <text x="92" y="517" font-size="11" font-weight="500" '
-               f'fill="{TEXT_SEC}">批量模式</text>')
-
-    batch = [
-        (100, 520, 110, 28, "接收ZIP"),
-        (230, 520, 100, 28, "解压配对"),
-        (350, 520, 110, 28, "批次打包"),
-        (480, 520, 140, 28, "批量前向传播"),
-        (640, 520, 130, 28, "结果ZIP返回"),
-    ]
-    for i, (bx, by, bw, bh, lbl) in enumerate(batch):
-        svg.append(_node(bx, by, bw, bh, lbl, stroke=GRAY))
-        if i > 0:
-            px, py, pw, ph = batch[i - 1]
-            svg.append(_line(px + pw, py + ph / 2, bx, by + bh / 2,
-                             sw="1.2"))
+    svg.append(_node(CX - 90, 621, 180, 48, "推理结束", "卸载模型 + 释放显存", RED))
+    svg.append(_line(CX, 581, CX, 621, "feedback", dash="5 3"))
     svg.append('')
 
     # ── Legend (bottom-right) ──────────────────────────────────────────────
-    svg.append(_legend(740, 600, [
+    svg.append(_legend(700, 240, [
         ("neutral", "处理流程"),
         ("data", "数据流"),
         ("feedback", "清理/结束"),

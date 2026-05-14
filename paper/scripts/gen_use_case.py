@@ -36,8 +36,8 @@ COLOR_LINE = "#9ca3af"
 # ── 用例数据 ──────────────────────────────────────────────────────────
 USER_USECASES = [
     "注册登录",
-    "跨模态洪水变化检测",
-    "批量检测",
+    "洪水检测",
+    "批量洪水检测",
     "任务历史查询",
     "检测结果下载",
     "API Key管理",
@@ -103,9 +103,16 @@ def _rect(cx: int, cy: int, w: int, h: int, rx: int,
 
 
 def build_svg() -> str:
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">']
+    # 以管理员用例确定上下边界
+    admin_top = R_CASE_Y0 - CASE_H // 2            # 管理员登录上边
+    admin_bot = R_CASE_Y0 + (len(ADMIN_USECASES) - 1) * CASE_VGAP + CASE_H // 2  # 管理员管理下边
+    offset = admin_top - 2                            # 整体上移，留 2px 上边距
+    svg_h = admin_bot - admin_top + 4                 # 内容高度 + 上下 2px
+
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {svg_h}" width="{W}" height="{svg_h}">']
     parts.append(f'  <style>text {{ font-family: {FONT}; }}</style>')
-    parts.append(f'  <rect width="{W}" height="{H}" fill="#ffffff"/>')
+    parts.append(f'  <rect width="{W}" height="{svg_h}" fill="#ffffff"/>')
+    parts.append(f'  <g transform="translate(0, {-offset})">')
 
     # ── 根节点 ─────────────────────────────────────────────────────
     parts.append('  ' + _rect(ROOT_CX, ROOT_CY, ROOT_W, ROOT_H, RX,
@@ -149,12 +156,13 @@ def build_svg() -> str:
                                    COLOR_ADMIN_CASE_BG, COLOR_ADMIN_CASE_S,
                                    label, text_fill=COLOR_ADMIN_CASE_TEXT))
 
+    parts.append('  </g>')
     parts.append('</svg>')
-    return "\n".join(parts) + "\n"
+    return "\n".join(parts) + "\n", svg_h
 
 
 if __name__ == "__main__":
-    svg = build_svg()
+    svg, svg_h = build_svg()
     OUTPUT.write_text(svg, encoding="utf-8")
     print(f"Generated: {OUTPUT}")
-    print(f"  Canvas: {W}x{H}")
+    print(f"  Canvas: {W}x{svg_h}")
