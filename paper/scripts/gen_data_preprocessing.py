@@ -19,7 +19,7 @@ DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "output", "diagrams")
 RSVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rsvg", "rsvg-convert.exe")
 
-C_TEXT = "#2C3E50"
+C_TEXT = "#000000"
 
 
 def apply_aug(img, col_idx, is_label):
