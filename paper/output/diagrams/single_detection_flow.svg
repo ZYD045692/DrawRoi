@@ -1,54 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1050" width="800" height="1050">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="800" height="960">
   <style>text { font-family: "SimHei", "Microsoft YaHei", sans-serif; }</style>
   <defs>
     <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
       <path d="M0,0 L10,3.5 L0,7 Z" fill="#374151"/>
     </marker>
   </defs>
-  <rect width="800" height="1050" fill="#ffffff"/>
-  <ellipse cx="400" cy="55" rx="50" ry="25" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400" y="60" text-anchor="middle" font-size="14" fill="#1f2937">开始</text>
-  <line x1="400" y1="80" x2="400" y2="108" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M325,110 L490,110 L475,160 L310,160 Z" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="140.0" text-anchor="middle" font-size="14" fill="#1f2937">上传影像对</text>
-  <line x1="400" y1="160" x2="400" y2="188" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="310" y="190" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="220.0" text-anchor="middle" font-size="14" fill="#1f2937">校验格式与大小</text>
-  <line x1="400" y1="240" x2="400" y2="268" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <polygon points="400,270 490.0,305.0 400,340 310.0,305.0" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400" y="310.0" text-anchor="middle" font-size="14" fill="#1f2937">格式有效?</text>
-  <line x1="400" y1="340" x2="400" y2="368" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="408" y="358" text-anchor="start" font-size="13" fill="#1f2937">是</text>
-  <line x1="490.0" y1="305" x2="548" y2="305" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="519" y="297" text-anchor="middle" font-size="13" fill="#1f2937">否</text>
-  <rect x="550" y="280" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="640.0" y="310.0" text-anchor="middle" font-size="14" fill="#1f2937">返回错误</text>
-  <line x1="640.0" y1="330" x2="640.0" y2="388" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <ellipse cx="640.0" cy="415" rx="50" ry="25" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="640.0" y="420" text-anchor="middle" font-size="14" fill="#1f2937">结束</text>
-  <path d="M325,370 L490,370 L475,420 L310,420 Z" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="400.0" text-anchor="middle" font-size="14" fill="#1f2937">选择模型并提交</text>
-  <line x1="400" y1="420" x2="400" y2="448" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="310" y="450" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="480.0" text-anchor="middle" font-size="14" fill="#1f2937">创建任务记录</text>
-  <line x1="400" y1="500" x2="400" y2="528" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="310" y="530" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="560.0" text-anchor="middle" font-size="14" fill="#1f2937">异步推理调度</text>
-  <line x1="400" y1="580" x2="400" y2="608" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="310" y="610" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <line x1="318" y1="610" x2="318" y2="660" stroke="#374151" stroke-width="1.5"/>
-  <line x1="482" y1="610" x2="482" y2="660" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="640.0" text-anchor="middle" font-size="14" fill="#1f2937">模型推理</text>
-  <line x1="400" y1="660" x2="400" y2="688" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="310" y="690" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="720.0" text-anchor="middle" font-size="14" fill="#1f2937">保存结果更新库</text>
-  <line x1="400" y1="740" x2="400" y2="768" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="310" y="770" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="800.0" text-anchor="middle" font-size="14" fill="#1f2937">推送完成通知</text>
-  <line x1="400" y1="820" x2="400" y2="848" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M325,850 L490,850 L475,900 L310,900 Z" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400.0" y="880.0" text-anchor="middle" font-size="14" fill="#1f2937">展示检测结果</text>
-  <line x1="400" y1="900" x2="400" y2="928" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <ellipse cx="400" cy="955" rx="50" ry="25" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
-  <text x="400" y="960" text-anchor="middle" font-size="14" fill="#1f2937">结束</text>
+  <rect width="800" height="960" fill="#ffffff"/>
+  <ellipse cx="400" cy="30" rx="50" ry="25" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400" y="35" text-anchor="middle" font-size="14" fill="#1f2937">开始</text>
+  <line x1="400" y1="55" x2="400" y2="83" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M325,85 L490,85 L475,135 L310,135 Z" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="115.0" text-anchor="middle" font-size="14" fill="#1f2937">上传影像对</text>
+  <line x1="400" y1="135" x2="400" y2="163" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="165" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="195.0" text-anchor="middle" font-size="14" fill="#1f2937">校验格式与大小</text>
+  <line x1="400" y1="215" x2="400" y2="243" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polygon points="400,245 490.0,280.0 400,315 310.0,280.0" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400" y="285.0" text-anchor="middle" font-size="14" fill="#1f2937">格式有效?</text>
+  <line x1="400" y1="315" x2="400" y2="343" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="408" y="330" text-anchor="start" font-size="13" fill="#1f2937">是</text>
+  <line x1="490.0" y1="280" x2="548" y2="280" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="519" y="257" text-anchor="middle" font-size="13" fill="#1f2937">否</text>
+  <rect x="550" y="255" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="640.0" y="285.0" text-anchor="middle" font-size="14" fill="#1f2937">返回错误</text>
+  <line x1="640.0" y1="305" x2="640.0" y2="363" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <ellipse cx="640.0" cy="390" rx="50" ry="25" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="640.0" y="395" text-anchor="middle" font-size="14" fill="#1f2937">结束</text>
+  <path d="M325,345 L490,345 L475,395 L310,395 Z" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="375.0" text-anchor="middle" font-size="14" fill="#1f2937">选择模型并提交</text>
+  <line x1="400" y1="395" x2="400" y2="423" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="425" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="455.0" text-anchor="middle" font-size="14" fill="#1f2937">创建任务记录</text>
+  <line x1="400" y1="475" x2="400" y2="503" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="505" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="535.0" text-anchor="middle" font-size="14" fill="#1f2937">异步推理调度</text>
+  <line x1="400" y1="555" x2="400" y2="583" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="585" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <line x1="318" y1="585" x2="318" y2="635" stroke="#374151" stroke-width="1.5"/>
+  <line x1="482" y1="585" x2="482" y2="635" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="615.0" text-anchor="middle" font-size="14" fill="#1f2937">模型推理</text>
+  <line x1="400" y1="635" x2="400" y2="663" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="665" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="695.0" text-anchor="middle" font-size="14" fill="#1f2937">保存结果更新库</text>
+  <line x1="400" y1="715" x2="400" y2="743" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="745" width="180" height="50" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="775.0" text-anchor="middle" font-size="14" fill="#1f2937">推送完成通知</text>
+  <line x1="400" y1="795" x2="400" y2="823" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M325,825 L490,825 L475,875 L310,875 Z" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400.0" y="855.0" text-anchor="middle" font-size="14" fill="#1f2937">展示检测结果</text>
+  <line x1="400" y1="875" x2="400" y2="903" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <ellipse cx="400" cy="930" rx="50" ry="25" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="400" y="935" text-anchor="middle" font-size="14" fill="#1f2937">结束</text>
 </svg>

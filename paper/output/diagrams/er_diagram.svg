@@ -1,128 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" width="1000" height="900">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 772" width="1000" height="772">
   <style>
     text { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
   </style>
-  <rect width="1000" height="900" fill="#ffffff"/>
-  <rect x="52" y="81" width="180" height="220" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="50" y="79" width="180" height="220" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <rect x="50" y="79" width="180" height="30" rx="8" fill="#2563eb" opacity="0.1"/>
-  <rect x="50" y="87" width="180" height="22" fill="#2563eb" opacity="0.1"/>
-  <line x1="50" y1="109" x2="230" y2="109" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="140.0" y="100" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">user</text>
-  <text x="62" y="127" font-size="14px" font-weight="700" fill="#2563eb" text-decoration="underline">id</text>
-  <text x="62" y="147" font-size="14px" font-weight="400" fill="#1f2937">name</text>
-  <text x="62" y="167" font-size="14px" font-weight="400" fill="#1f2937">first_name</text>
-  <text x="62" y="187" font-size="14px" font-weight="400" fill="#1f2937">last_name</text>
-  <text x="62" y="207" font-size="14px" font-weight="400" fill="#1f2937">email</text>
-  <text x="62" y="227" font-size="14px" font-weight="400" fill="#1f2937">password_hash</text>
-  <text x="62" y="247" font-size="14px" font-weight="400" fill="#1f2937">avatar_url</text>
-  <text x="62" y="267" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <text x="62" y="287" font-size="14px" font-weight="400" fill="#1f2937">updated_at</text>
-  <rect x="52" y="351" width="180" height="200" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="50" y="349" width="180" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <rect x="50" y="349" width="180" height="30" rx="8" fill="#2563eb" opacity="0.1"/>
-  <rect x="50" y="357" width="180" height="22" fill="#2563eb" opacity="0.1"/>
-  <line x1="50" y1="379" x2="230" y2="379" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="140.0" y="370" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">api_key</text>
-  <text x="62" y="397" font-size="14px" font-weight="700" fill="#2563eb" text-decoration="underline">id</text>
-  <text x="62" y="417" font-size="14px" font-weight="400" fill="#6b7280">user_id  (FK)</text>
-  <text x="62" y="437" font-size="14px" font-weight="400" fill="#1f2937">key_value</text>
-  <text x="62" y="457" font-size="14px" font-weight="400" fill="#1f2937">name</text>
-  <text x="62" y="477" font-size="14px" font-weight="400" fill="#1f2937">status</text>
-  <text x="62" y="497" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <text x="62" y="517" font-size="14px" font-weight="400" fill="#1f2937">expires_at</text>
-  <text x="62" y="537" font-size="14px" font-weight="400" fill="#1f2937">last_used_at</text>
-  <rect x="52" y="601" width="180" height="200" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="50" y="599" width="180" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <rect x="50" y="599" width="180" height="30" rx="8" fill="#2563eb" opacity="0.1"/>
-  <rect x="50" y="607" width="180" height="22" fill="#2563eb" opacity="0.1"/>
-  <line x1="50" y1="629" x2="230" y2="629" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="140.0" y="620" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">admin_user</text>
-  <text x="62" y="647" font-size="14px" font-weight="700" fill="#2563eb" text-decoration="underline">id</text>
-  <text x="62" y="667" font-size="14px" font-weight="400" fill="#1f2937">name</text>
-  <text x="62" y="687" font-size="14px" font-weight="400" fill="#1f2937">email</text>
-  <text x="62" y="707" font-size="14px" font-weight="400" fill="#1f2937">password_hash</text>
-  <text x="62" y="727" font-size="14px" font-weight="400" fill="#1f2937">avatar_url</text>
-  <text x="62" y="747" font-size="14px" font-weight="400" fill="#1f2937">role</text>
-  <text x="62" y="767" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <text x="62" y="787" font-size="14px" font-weight="400" fill="#1f2937">updated_at</text>
-  <rect x="772" y="86" width="180" height="200" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="770" y="84" width="180" height="200" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <rect x="770" y="84" width="180" height="30" rx="8" fill="#ea580c" opacity="0.1"/>
-  <rect x="770" y="92" width="180" height="22" fill="#ea580c" opacity="0.1"/>
-  <line x1="770" y1="114" x2="950" y2="114" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="860.0" y="105" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">model</text>
-  <text x="782" y="132" font-size="14px" font-weight="700" fill="#ea580c" text-decoration="underline">id</text>
-  <text x="782" y="152" font-size="14px" font-weight="400" fill="#1f2937">name</text>
-  <text x="782" y="172" font-size="14px" font-weight="400" fill="#1f2937">description</text>
-  <text x="782" y="192" font-size="14px" font-weight="400" fill="#1f2937">endpoint_url</text>
-  <text x="782" y="212" font-size="14px" font-weight="400" fill="#1f2937">status</text>
-  <text x="782" y="232" font-size="14px" font-weight="400" fill="#1f2937">batch_size</text>
-  <text x="782" y="252" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <text x="782" y="272" font-size="14px" font-weight="400" fill="#1f2937">updated_at</text>
-  <rect x="402" y="72" width="200" height="240" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="400" y="70" width="200" height="240" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <rect x="400" y="70" width="200" height="30" rx="8" fill="#7c3aed" opacity="0.1"/>
-  <rect x="400" y="78" width="200" height="22" fill="#7c3aed" opacity="0.1"/>
-  <line x1="400" y1="100" x2="600" y2="100" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="500.0" y="91" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">task</text>
-  <text x="412" y="118" font-size="14px" font-weight="700" fill="#7c3aed" text-decoration="underline">id</text>
-  <text x="412" y="138" font-size="14px" font-weight="400" fill="#6b7280">user_id  (FK)</text>
-  <text x="412" y="158" font-size="14px" font-weight="400" fill="#6b7280">model_id  (FK)</text>
-  <text x="412" y="178" font-size="14px" font-weight="400" fill="#1f2937">name</text>
-  <text x="412" y="198" font-size="14px" font-weight="400" fill="#1f2937">task_type</text>
-  <text x="412" y="218" font-size="14px" font-weight="400" fill="#1f2937">total_count</text>
-  <text x="412" y="238" font-size="14px" font-weight="400" fill="#1f2937">processed_count</text>
-  <text x="412" y="258" font-size="14px" font-weight="400" fill="#1f2937">status</text>
-  <text x="412" y="278" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <text x="412" y="298" font-size="14px" font-weight="400" fill="#1f2937">completed_at</text>
-  <rect x="402" y="362" width="200" height="260" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="400" y="360" width="200" height="260" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <rect x="400" y="360" width="200" height="30" rx="8" fill="#7c3aed" opacity="0.1"/>
-  <rect x="400" y="368" width="200" height="22" fill="#7c3aed" opacity="0.1"/>
-  <line x1="400" y1="390" x2="600" y2="390" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="500.0" y="381" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">task_detail</text>
-  <text x="412" y="408" font-size="14px" font-weight="700" fill="#7c3aed" text-decoration="underline">id</text>
-  <text x="412" y="428" font-size="14px" font-weight="400" fill="#6b7280">task_id  (FK)</text>
-  <text x="412" y="448" font-size="14px" font-weight="400" fill="#1f2937">name</text>
-  <text x="412" y="468" font-size="14px" font-weight="400" fill="#1f2937">opt_image_url</text>
-  <text x="412" y="488" font-size="14px" font-weight="400" fill="#1f2937">sar_image_url</text>
-  <text x="412" y="508" font-size="14px" font-weight="400" fill="#1f2937">result_url</text>
-  <text x="412" y="528" font-size="14px" font-weight="400" fill="#1f2937">result_heatmap_url</text>
-  <text x="412" y="548" font-size="14px" font-weight="400" fill="#1f2937">status</text>
-  <text x="412" y="568" font-size="14px" font-weight="400" fill="#1f2937">error_message</text>
-  <text x="412" y="588" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <text x="412" y="608" font-size="14px" font-weight="400" fill="#1f2937">completed_at</text>
-  <rect x="402" y="672" width="200" height="160" rx="8" fill="#000000" opacity="0.04"/>
-  <rect x="400" y="670" width="200" height="160" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <rect x="400" y="670" width="200" height="30" rx="8" fill="#ea580c" opacity="0.1"/>
-  <rect x="400" y="678" width="200" height="22" fill="#ea580c" opacity="0.1"/>
-  <line x1="400" y1="700" x2="600" y2="700" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="500.0" y="691" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">task_detail_mark</text>
-  <text x="412" y="718" font-size="14px" font-weight="700" fill="#ea580c" text-decoration="underline">id</text>
-  <text x="412" y="738" font-size="14px" font-weight="400" fill="#6b7280">task_detail_id  (FK)</text>
-  <text x="412" y="758" font-size="14px" font-weight="400" fill="#6b7280">task_id  (FK)</text>
-  <text x="412" y="778" font-size="14px" font-weight="400" fill="#6b7280">marked_by  (FK)</text>
-  <text x="412" y="798" font-size="14px" font-weight="400" fill="#1f2937">remark</text>
-  <text x="412" y="818" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
-  <line x1="140.0" y1="299" x2="140.0" y2="349" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="150.0" y="314" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">1</text>
-  <text x="150.0" y="334" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">N</text>
-  <line x1="230" y1="189.5" x2="400" y2="189.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="245" y="189.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">1</text>
-  <text x="385" y="189.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">N</text>
-  <line x1="770" y1="187.0" x2="600" y2="187.0" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="755" y="187.0" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">1</text>
-  <text x="615" y="187.0" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">N</text>
-  <line x1="500.0" y1="310" x2="500.0" y2="360" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="510.0" y="325" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">1</text>
-  <text x="510.0" y="345" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">N</text>
-  <line x1="500.0" y1="620" x2="500.0" y2="670" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="510.0" y="635" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">1</text>
-  <text x="510.0" y="655" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">1</text>
-  <line x1="230" y1="724.5" x2="400" y2="724.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="245" y="724.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">1</text>
-  <text x="385" y="724.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">N</text>
+  <rect width="1000" height="772" fill="#ffffff"/>
+  <rect x="52" y="16" width="180" height="220" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="50" y="14" width="180" height="220" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="50" y="14" width="180" height="30" rx="8" fill="#2563eb" opacity="0.1"/>
+  <rect x="50" y="22" width="180" height="22" fill="#2563eb" opacity="0.1"/>
+  <line x1="50" y1="44" x2="230" y2="44" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="140.0" y="35" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">user</text>
+  <text x="62" y="62" font-size="14px" font-weight="700" fill="#2563eb" text-decoration="underline">id</text>
+  <text x="62" y="82" font-size="14px" font-weight="400" fill="#1f2937">name</text>
+  <text x="62" y="102" font-size="14px" font-weight="400" fill="#1f2937">first_name</text>
+  <text x="62" y="122" font-size="14px" font-weight="400" fill="#1f2937">last_name</text>
+  <text x="62" y="142" font-size="14px" font-weight="400" fill="#1f2937">email</text>
+  <text x="62" y="162" font-size="14px" font-weight="400" fill="#1f2937">password_hash</text>
+  <text x="62" y="182" font-size="14px" font-weight="400" fill="#1f2937">avatar_url</text>
+  <text x="62" y="202" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <text x="62" y="222" font-size="14px" font-weight="400" fill="#1f2937">updated_at</text>
+  <rect x="52" y="286" width="180" height="200" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="50" y="284" width="180" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="50" y="284" width="180" height="30" rx="8" fill="#2563eb" opacity="0.1"/>
+  <rect x="50" y="292" width="180" height="22" fill="#2563eb" opacity="0.1"/>
+  <line x1="50" y1="314" x2="230" y2="314" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="140.0" y="305" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">api_key</text>
+  <text x="62" y="332" font-size="14px" font-weight="700" fill="#2563eb" text-decoration="underline">id</text>
+  <text x="62" y="352" font-size="14px" font-weight="400" fill="#6b7280">user_id  (FK)</text>
+  <text x="62" y="372" font-size="14px" font-weight="400" fill="#1f2937">key_value</text>
+  <text x="62" y="392" font-size="14px" font-weight="400" fill="#1f2937">name</text>
+  <text x="62" y="412" font-size="14px" font-weight="400" fill="#1f2937">status</text>
+  <text x="62" y="432" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <text x="62" y="452" font-size="14px" font-weight="400" fill="#1f2937">expires_at</text>
+  <text x="62" y="472" font-size="14px" font-weight="400" fill="#1f2937">last_used_at</text>
+  <rect x="52" y="536" width="180" height="200" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="50" y="534" width="180" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="50" y="534" width="180" height="30" rx="8" fill="#2563eb" opacity="0.1"/>
+  <rect x="50" y="542" width="180" height="22" fill="#2563eb" opacity="0.1"/>
+  <line x1="50" y1="564" x2="230" y2="564" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="140.0" y="555" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">admin_user</text>
+  <text x="62" y="582" font-size="14px" font-weight="700" fill="#2563eb" text-decoration="underline">id</text>
+  <text x="62" y="602" font-size="14px" font-weight="400" fill="#1f2937">name</text>
+  <text x="62" y="622" font-size="14px" font-weight="400" fill="#1f2937">email</text>
+  <text x="62" y="642" font-size="14px" font-weight="400" fill="#1f2937">password_hash</text>
+  <text x="62" y="662" font-size="14px" font-weight="400" fill="#1f2937">avatar_url</text>
+  <text x="62" y="682" font-size="14px" font-weight="400" fill="#1f2937">role</text>
+  <text x="62" y="702" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <text x="62" y="722" font-size="14px" font-weight="400" fill="#1f2937">updated_at</text>
+  <rect x="772" y="21" width="180" height="200" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="770" y="19" width="180" height="200" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="770" y="19" width="180" height="30" rx="8" fill="#ea580c" opacity="0.1"/>
+  <rect x="770" y="27" width="180" height="22" fill="#ea580c" opacity="0.1"/>
+  <line x1="770" y1="49" x2="950" y2="49" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="860.0" y="40" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">model</text>
+  <text x="782" y="67" font-size="14px" font-weight="700" fill="#ea580c" text-decoration="underline">id</text>
+  <text x="782" y="87" font-size="14px" font-weight="400" fill="#1f2937">name</text>
+  <text x="782" y="107" font-size="14px" font-weight="400" fill="#1f2937">description</text>
+  <text x="782" y="127" font-size="14px" font-weight="400" fill="#1f2937">endpoint_url</text>
+  <text x="782" y="147" font-size="14px" font-weight="400" fill="#1f2937">status</text>
+  <text x="782" y="167" font-size="14px" font-weight="400" fill="#1f2937">batch_size</text>
+  <text x="782" y="187" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <text x="782" y="207" font-size="14px" font-weight="400" fill="#1f2937">updated_at</text>
+  <rect x="402" y="7" width="200" height="240" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="400" y="5" width="200" height="240" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="400" y="5" width="200" height="30" rx="8" fill="#7c3aed" opacity="0.1"/>
+  <rect x="400" y="13" width="200" height="22" fill="#7c3aed" opacity="0.1"/>
+  <line x1="400" y1="35" x2="600" y2="35" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="500.0" y="26" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">task</text>
+  <text x="412" y="53" font-size="14px" font-weight="700" fill="#7c3aed" text-decoration="underline">id</text>
+  <text x="412" y="73" font-size="14px" font-weight="400" fill="#6b7280">user_id  (FK)</text>
+  <text x="412" y="93" font-size="14px" font-weight="400" fill="#6b7280">model_id  (FK)</text>
+  <text x="412" y="113" font-size="14px" font-weight="400" fill="#1f2937">name</text>
+  <text x="412" y="133" font-size="14px" font-weight="400" fill="#1f2937">task_type</text>
+  <text x="412" y="153" font-size="14px" font-weight="400" fill="#1f2937">total_count</text>
+  <text x="412" y="173" font-size="14px" font-weight="400" fill="#1f2937">processed_count</text>
+  <text x="412" y="193" font-size="14px" font-weight="400" fill="#1f2937">status</text>
+  <text x="412" y="213" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <text x="412" y="233" font-size="14px" font-weight="400" fill="#1f2937">completed_at</text>
+  <rect x="402" y="297" width="200" height="260" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="400" y="295" width="200" height="260" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="400" y="295" width="200" height="30" rx="8" fill="#7c3aed" opacity="0.1"/>
+  <rect x="400" y="303" width="200" height="22" fill="#7c3aed" opacity="0.1"/>
+  <line x1="400" y1="325" x2="600" y2="325" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="500.0" y="316" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">task_detail</text>
+  <text x="412" y="343" font-size="14px" font-weight="700" fill="#7c3aed" text-decoration="underline">id</text>
+  <text x="412" y="363" font-size="14px" font-weight="400" fill="#6b7280">task_id  (FK)</text>
+  <text x="412" y="383" font-size="14px" font-weight="400" fill="#1f2937">name</text>
+  <text x="412" y="403" font-size="14px" font-weight="400" fill="#1f2937">opt_image_url</text>
+  <text x="412" y="423" font-size="14px" font-weight="400" fill="#1f2937">sar_image_url</text>
+  <text x="412" y="443" font-size="14px" font-weight="400" fill="#1f2937">result_url</text>
+  <text x="412" y="463" font-size="14px" font-weight="400" fill="#1f2937">result_heatmap_url</text>
+  <text x="412" y="483" font-size="14px" font-weight="400" fill="#1f2937">status</text>
+  <text x="412" y="503" font-size="14px" font-weight="400" fill="#1f2937">error_message</text>
+  <text x="412" y="523" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <text x="412" y="543" font-size="14px" font-weight="400" fill="#1f2937">completed_at</text>
+  <rect x="402" y="607" width="200" height="160" rx="8" fill="#000000" opacity="0.04"/>
+  <rect x="400" y="605" width="200" height="160" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="400" y="605" width="200" height="30" rx="8" fill="#ea580c" opacity="0.1"/>
+  <rect x="400" y="613" width="200" height="22" fill="#ea580c" opacity="0.1"/>
+  <line x1="400" y1="635" x2="600" y2="635" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="500.0" y="626" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">task_detail_mark</text>
+  <text x="412" y="653" font-size="14px" font-weight="700" fill="#ea580c" text-decoration="underline">id</text>
+  <text x="412" y="673" font-size="14px" font-weight="400" fill="#6b7280">task_detail_id  (FK)</text>
+  <text x="412" y="693" font-size="14px" font-weight="400" fill="#6b7280">task_id  (FK)</text>
+  <text x="412" y="713" font-size="14px" font-weight="400" fill="#6b7280">marked_by  (FK)</text>
+  <text x="412" y="733" font-size="14px" font-weight="400" fill="#1f2937">remark</text>
+  <text x="412" y="753" font-size="14px" font-weight="400" fill="#1f2937">created_at</text>
+  <line x1="140.0" y1="234" x2="140.0" y2="284" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="150.0" y="249" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">1</text>
+  <text x="150.0" y="269" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">N</text>
+  <line x1="230" y1="124.5" x2="400" y2="124.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="245" y="124.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">1</text>
+  <text x="385" y="124.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">N</text>
+  <line x1="770" y1="122.0" x2="600" y2="122.0" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="755" y="122.0" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">1</text>
+  <text x="615" y="122.0" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">N</text>
+  <line x1="500.0" y1="245" x2="500.0" y2="295" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="510.0" y="260" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">1</text>
+  <text x="510.0" y="280" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">N</text>
+  <line x1="500.0" y1="555" x2="500.0" y2="605" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="510.0" y="570" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">1</text>
+  <text x="510.0" y="590" text-anchor="middle" font-size="14px" font-weight="700" fill="#7c3aed">1</text>
+  <line x1="230" y1="659.5" x2="400" y2="659.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="245" y="659.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">1</text>
+  <text x="385" y="659.5" text-anchor="middle" font-size="14px" font-weight="700" fill="#2563eb">N</text>
   <g transform="translate(770, 530)">
     <rect x="0" y="0" width="180" height="150" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
     <text x="12" y="20" font-size="14px" font-weight="700" fill="#374151">图例</text>

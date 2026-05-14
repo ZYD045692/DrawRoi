@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 589" width="960" height="589">
   <style>text { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
   <defs>
     <marker id="a-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -17,56 +17,56 @@
       <polygon points="0 0,10 3.5,0 7" fill="#6b7280"/>
     </marker>
   </defs>
-  <rect width="960" height="640" fill="#ffffff"/>
-  <rect x="50" y="40" width="160" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="130" y="72" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">用户上传</text>
-  <rect x="50" y="125" width="160" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="130" y="157" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">批量上传</text>
-  <rect x="50" y="510" width="160" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="130" y="542" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">用户客户端</text>
-  <rect x="320" y="65" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="405" y="97" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskService</text>
-  <rect x="320" y="220" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="405" y="252" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">FileService</text>
-  <rect x="320" y="370" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="405" y="402" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskSimulator</text>
-  <rect x="600" y="50" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="690" y="79" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/opt/</text>
-  <rect x="600" y="125" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="690" y="154" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/sar/</text>
-  <rect x="600" y="200" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="690" y="229" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">uploads/temp/</text>
-  <rect x="600" y="340" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="690" y="369" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/result/</text>
-  <rect x="600" y="410" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="690" y="439" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/heatmap/</text>
-  <polyline points="210,67 265,67 265,92 320,92" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
-  <polyline points="210,152 265,152 265,92 320,92" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
-  <polyline points="490,82 535,82 535,224 600,224" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
-  <rect x="534" y="141" width="53" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="560" y="154" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">ZIP解压</text>
-  <polyline points="405,120 405,220" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
-  <rect x="392" y="179" width="56" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="420" y="192" text-anchor="middle" font-size="12px" font-weight="600" fill="#6b7280">调度存储</text>
-  <polyline points="490,70 583,70 583,330 405,330 405,370" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
-  <rect x="540" y="191" width="56" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="568" y="204" text-anchor="middle" font-size="12px" font-weight="600" fill="#6b7280">触发推理</text>
-  <polyline points="490,237 555,237 555,74 600,74" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
-  <rect x="555" y="153" width="36" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="573" y="166" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">WebP</text>
-  <polyline points="490,252 575,252 575,149 600,149" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
-  <rect x="572" y="181" width="36" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="590" y="194" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">WebP</text>
-  <polyline points="490,387 555,387 555,364 600,364" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
-  <rect x="557" y="366" width="32" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="573" y="379" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">掩码</text>
-  <polyline points="490,402 575,402 575,434 600,434" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
-  <rect x="568" y="409" width="44" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="590" y="422" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">热力图</text>
-  <polyline points="210,537 265,537 265,480 690,480 690,458" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-green)"/>
-  <rect x="406" y="476" width="149" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
-  <text x="480" y="489" text-anchor="middle" font-size="12px" font-weight="600" fill="#22c55e">/pictures/** 资源访问</text>
-  <g transform="translate(740,510)">
+  <rect width="960" height="589" fill="#ffffff"/>
+  <rect x="50" y="5" width="160" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="37" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">用户上传</text>
+  <rect x="50" y="267" width="160" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="299" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">批量上传</text>
+  <rect x="50" y="529" width="160" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="561" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">用户客户端</text>
+  <rect x="385" y="123" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="470" y="155" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskService</text>
+  <rect x="385" y="268" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="470" y="300" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">FileService</text>
+  <rect x="385" y="413" width="170" height="55" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="470" y="445" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">TaskSimulator</text>
+  <rect x="730" y="189" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="820" y="218" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/opt/</text>
+  <rect x="730" y="271" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="820" y="300" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/sar/</text>
+  <rect x="730" y="107" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="820" y="136" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">uploads/temp/</text>
+  <rect x="730" y="353" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="820" y="382" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/result/</text>
+  <rect x="730" y="435" width="180" height="48" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="820" y="464" text-anchor="middle" font-size="14px" font-weight="600" fill="#111827">/pictures/heatmap/</text>
+  <polyline points="210,32 297,32 297,150 385,150" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
+  <polyline points="210,294 297,294 297,150 385,150" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
+  <polyline points="555,131 730,131" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
+  <rect x="616" y="108" width="53" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="642" y="121" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">ZIP解压</text>
+  <polyline points="470,178 470,268" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
+  <rect x="392" y="237" width="56" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="420" y="250" text-anchor="middle" font-size="12px" font-weight="600" fill="#6b7280">调度存储</text>
+  <polyline points="555,170 610,170 610,368 470,368 470,413" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a-gray)"/>
+  <rect x="607" y="249" width="56" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="635" y="262" text-anchor="middle" font-size="12px" font-weight="600" fill="#6b7280">触发推理</text>
+  <polyline points="555,276 625,276 625,213 730,213" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
+  <rect x="627" y="190" width="36" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="645" y="203" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">WebP</text>
+  <polyline points="555,315 640,315 640,295 730,295" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
+  <rect x="637" y="272" width="36" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="655" y="285" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">WebP</text>
+  <polyline points="555,421 625,421 625,377 730,377" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
+  <rect x="629" y="354" width="32" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="645" y="367" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">掩码</text>
+  <polyline points="555,460 640,460 640,459 730,459" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
+  <rect x="633" y="436" width="44" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="655" y="449" text-anchor="middle" font-size="12px" font-weight="600" fill="#f59e0b">热力图</text>
+  <polyline points="210,556 297,556 297,493 910,493" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-green)"/>
+  <rect x="529" y="470" width="149" height="18" rx="2" fill="#ffffff" opacity="0.94"/>
+  <text x="603" y="483" text-anchor="middle" font-size="12px" font-weight="600" fill="#22c55e">/pictures/** 资源访问</text>
+  <g transform="translate(705,489)">
     <rect x="0" y="0" width="205" height="95" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
     <text x="12" y="22" fill="#374151" font-size="13px" font-weight="600">图例</text>
     <line x1="12" y1="42" x2="44" y2="42" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#a-orange)"/>
