@@ -9,22 +9,20 @@
 
     <div class="inspection-content-split" v-if="task">
       <div class="inspection-preview-section">
-        <div class="preview-triplet">
-          <!-- 左侧：输入预览 -->
+        <div class="preview-triplet" v-if="previewIndex < 0">
           <div class="tactical-pair">
-            <div class="tactical-box">
+            <div class="tactical-box" @click="openPreview(0)">
               <div class="task-image-box">
-                <img :src="task.image1" class="task-image" alt="OPT" />
+                <el-image :src="task.image1" class="task-image" fit="cover" />
               </div>
             </div>
-            <div class="tactical-box">
+            <div class="tactical-box" @click="openPreview(1)">
               <div class="task-image-box">
-                <img :src="task.image2" class="task-image" alt="SAR" />
+                <el-image :src="task.image2" class="task-image" fit="cover" />
               </div>
             </div>
           </div>
 
-          <!-- 中间：指标线 -->
           <div class="action-divider">
             <div class="line"></div>
             <el-icon class="pulse-icon">
@@ -33,24 +31,46 @@
             <div class="line"></div>
           </div>
 
-          <!-- 右侧：结果预览 -->
           <div class="tactical-pair">
-            <div class="tactical-box result">
+            <div class="tactical-box result" @click="openPreview(2)">
               <div class="task-image-box">
-                <img :src="task.result" class="task-image" alt="Result" />
+                <el-image :src="task.result" class="task-image" fit="cover" />
               </div>
             </div>
-            <div class="tactical-box result">
+            <div class="tactical-box result" v-if="task.resultHeatmap" @click="openPreview(3)">
               <div class="task-image-box">
-                <img :src="task.resultHeatmap" class="task-image" alt="Heatmap" />
+                <el-image :src="task.resultHeatmap" class="task-image" fit="cover" />
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="preview-overlay" v-if="previewIndex >= 0" @click.self="closePreview">
+          <el-icon class="preview-close" @click="closePreview">
+            <Close />
+          </el-icon>
+
+          <el-icon class="nav-btn nav-prev" @click="prevImage" v-if="imageList.length > 1">
+            <ArrowLeft />
+          </el-icon>
+
+          <div class="preview-image-box" :style="{ transform: `rotate(${rotateAngle}deg)` }">
+            <el-image :src="imageList[previewIndex]" fit="contain" />
+          </div>
+
+          <el-icon class="nav-btn nav-next" @click="nextImage" v-if="imageList.length > 1">
+            <ArrowRight />
+          </el-icon>
+
+          <div class="preview-toolbar">
+            <span class="preview-counter">{{ previewIndex + 1 }} / {{ imageList.length }}</span>
+            <el-icon class="tool-btn" @click="rotateCCW" title="逆时针"><RefreshLeft /></el-icon>
+            <el-icon class="tool-btn" @click="rotateCW" title="顺时针"><RefreshRight /></el-icon>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 底部操作区 -->
     <div class="dialog-footer-in-box">
       <div class="footer-actions">
         <el-button class="tech-btn ghost" @click="visible = false">{{ t('taskHistoryPage.inspection.exit')
@@ -67,9 +87,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Right, Download as DownloadIcon, Picture } from '@element-plus/icons-vue'
+import { Right, Download as DownloadIcon, Picture, Close, ArrowLeft, ArrowRight, RefreshRight, RefreshLeft } from '@element-plus/icons-vue'
 import type { EditTask } from '@/api/model/editTaskModel'
 import DetailDialog from '@/components/DetailDialog.vue'
 
@@ -87,8 +107,58 @@ const emit = defineEmits<{
 
 const visible = computed({
   get: () => props.modelValue,
-  set: (val) => emit('update:modelValue', val)
+  set: (val) => {
+    if (!val) resetPreview()
+    emit('update:modelValue', val)
+  }
 })
+
+const previewIndex = ref(-1)
+const rotateAngle = ref(0)
+
+const imageList = computed(() => {
+  if (!props.task) return []
+  return [
+    props.task.image1,
+    props.task.image2,
+    props.task.result,
+    props.task.resultHeatmap,
+  ].filter(Boolean) as string[]
+})
+
+const resetPreview = () => {
+  previewIndex.value = -1
+  rotateAngle.value = 0
+}
+
+const openPreview = (idx: number) => {
+  previewIndex.value = idx
+  rotateAngle.value = 0
+}
+
+const closePreview = () => {
+  resetPreview()
+}
+
+const prevImage = () => {
+  if (imageList.value.length === 0) return
+  rotateAngle.value = 0
+  previewIndex.value = (previewIndex.value - 1 + imageList.value.length) % imageList.value.length
+}
+
+const nextImage = () => {
+  if (imageList.value.length === 0) return
+  rotateAngle.value = 0
+  previewIndex.value = (previewIndex.value + 1) % imageList.value.length
+}
+
+const rotateCW = () => {
+  rotateAngle.value += 90
+}
+
+const rotateCCW = () => {
+  rotateAngle.value -= 90
+}
 </script>
 
 <style scoped>
@@ -96,10 +166,12 @@ const visible = computed({
   display: flex;
   flex: 1;
   padding: 20px 0;
+  position: relative;
 }
 
 .inspection-preview-section {
   flex: 1;
+  position: relative;
 }
 
 .preview-triplet {
@@ -107,6 +179,106 @@ const visible = computed({
   align-items: center;
   justify-content: space-between;
   gap: 32px;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  z-index: 11;
+  transition: all 0.3s;
+}
+
+.preview-close:hover {
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.preview-image-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  transition: transform 0.3s;
+}
+
+.preview-image-box :deep(.el-image) {
+  width: 100%;
+  height: 100%;
+}
+
+.preview-image-box :deep(.el-image__inner) {
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  z-index: 11;
+  padding: 12px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-prev { left: 12px; }
+.nav-next { right: 12px; }
+
+.preview-toolbar {
+  position: absolute;
+  bottom: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 16px;
+  border-radius: 20px;
+  z-index: 11;
+}
+
+.preview-counter {
+  color: #999;
+  font-size: 18px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tool-btn {
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tool-btn:hover {
+  color: #fff;
 }
 
 .tactical-pair {
@@ -117,13 +289,14 @@ const visible = computed({
 
 .tactical-box {
   flex: 1;
-  aspect-ratio: 1;
+  min-height: 200px;
   background: rgba(0, 0, 0, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   position: relative;
   overflow: hidden;
   transition: all 0.3s;
+  cursor: pointer;
 }
 
 .tactical-box.result {
@@ -132,6 +305,7 @@ const visible = computed({
 
 .tactical-box:hover {
   transform: scale(1.02);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .task-image-box {
@@ -148,7 +322,6 @@ const visible = computed({
   opacity: 0.9;
 }
 
-/* 准星标记 (Action Divider) */
 .action-divider {
   display: flex;
   flex-direction: column;
@@ -170,13 +343,10 @@ const visible = computed({
 }
 
 @keyframes neon-pulse {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.4;
     transform: scale(0.9);
   }
-
   50% {
     opacity: 1;
     transform: scale(1.1);

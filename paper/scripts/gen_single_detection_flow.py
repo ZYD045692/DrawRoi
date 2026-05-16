@@ -23,7 +23,7 @@ CX = 400
 FS = 14
 LS = 13
 
-W_CANVAS, H_CANVAS = 800, 1050
+W_CANVAS, H_CANVAS = 800, 956
 
 
 def build_svg() -> str:
@@ -87,62 +87,62 @@ def build_svg() -> str:
     # Main flow
     # -----------------------------------------------------------------------
     # 1. Start
-    ellipse(CX, 55, "开始")
-    arrow(CX, 80, CX, 108)          # 110 - 2
+    ellipse(CX, 28, "开始")
+    arrow(CX, 53, CX, 81)          # 110 - 2
 
     # 2. Upload image pair
-    parallelogram(X, 110, "上传影像对")
-    arrow(CX, 160, CX, 188)         # 190 - 2
+    parallelogram(X, 83, "上传影像对")
+    arrow(CX, 133, CX, 161)         # 190 - 2
 
     # 3. Validate format & size
-    rect(X, 190, "校验格式与大小")
-    arrow(CX, 240, CX, 268)         # 270 - 2
+    rect(X, 163, "校验格式与大小")
+    arrow(CX, 213, CX, 241)         # 270 - 2
 
     # 4. Format valid?
-    diamond(CX, 270, "格式有效?")
+    diamond(CX, 243, "格式有效?")
     # Yes
-    arrow(CX, 340, CX, 368)         # 370 - 2
-    lbl(CX + 8, 358, "是")
+    arrow(CX, 313, CX, 341)         # 370 - 2
+    lbl(CX + 8, 331, "是")
     # No
     nx = X + W + 60                 # 310 + 180 + 60 = 550
-    arrow(CX + W/2, 305, nx - 2, 305)
-    lbl(519, 297, "否", "middle")
+    arrow(CX + W/2, 278, nx - 2, 278)
+    lbl(519, 270, "否", "middle")
 
     # No-branch
-    rect(nx, 280, "返回错误")
-    arrow(nx + W/2, 330, nx + W/2, 388)   # 390 - 2
-    ellipse(nx + W/2, 415, "结束")
+    rect(nx, 253, "返回错误")
+    arrow(nx + W/2, 303, nx + W/2, 361)   # 390 - 2
+    ellipse(nx + W/2, 388, "结束")
 
     # 5. Select model & submit
-    parallelogram(X, 370, "选择模型并提交")
-    arrow(CX, 420, CX, 448)         # 450 - 2
+    parallelogram(X, 343, "选择模型并提交")
+    arrow(CX, 393, CX, 421)         # 450 - 2
 
     # 6. Create task record
-    rect(X, 450, "创建任务记录")
-    arrow(CX, 500, CX, 528)         # 530 - 2
+    rect(X, 423, "创建任务记录")
+    arrow(CX, 473, CX, 501)         # 530 - 2
 
     # 7. Async inference dispatch
-    rect(X, 530, "异步推理调度")
-    arrow(CX, 580, CX, 608)         # 610 - 2
+    rect(X, 503, "异步推理调度")
+    arrow(CX, 553, CX, 581)         # 610 - 2
 
     # 8. Model inference
-    predefined(X, 610, "模型推理")
-    arrow(CX, 660, CX, 688)         # 690 - 2
+    predefined(X, 583, "模型推理")
+    arrow(CX, 633, CX, 661)         # 690 - 2
 
     # 9. Save results & update DB
-    rect(X, 690, "保存结果更新库")
-    arrow(CX, 740, CX, 768)         # 770 - 2
+    rect(X, 663, "保存结果更新库")
+    arrow(CX, 713, CX, 741)         # 770 - 2
 
     # 10. Push notification
-    rect(X, 770, "推送完成通知")
-    arrow(CX, 820, CX, 848)         # 850 - 2
+    rect(X, 743, "推送完成通知")
+    arrow(CX, 793, CX, 821)         # 850 - 2
 
     # 11. Display results
-    parallelogram(X, 850, "展示检测结果")
-    arrow(CX, 900, CX, 928)         # 930 - 2
+    parallelogram(X, 823, "展示检测结果")
+    arrow(CX, 873, CX, 901)         # 930 - 2
 
     # 12. End
-    ellipse(CX, 955, "结束")
+    ellipse(CX, 928, "结束")
 
     a('</svg>')
     return "\n".join(lines)

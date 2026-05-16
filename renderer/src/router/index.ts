@@ -15,13 +15,13 @@ const router = createRouter({
       meta: { keepAlive: true, titleKey: 'homepage' },
     },
     {
-      path: '/edit',
+      path: '/detect',
       name: 'edit',
       component: () => import('../views/edit/index.vue'),
       meta: { keepAlive: true, titleKey: 'edit' },
     },
     {
-      path: '/batch-edit',
+      path: '/batch-detect',
       name: 'batch-edit',
       component: () => import('../views/batch-edit/index.vue'),
       meta: { keepAlive: true, titleKey: 'batch-edit' },

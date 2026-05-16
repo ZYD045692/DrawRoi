@@ -1634,22 +1634,22 @@ def main():
         print("[跳过] 无 Word 实例。")
     print(f"[耗时] {time.time() - step_start:.2f}s")
 
-    # 步骤 6：转 PDF
-    step_start = time.time()
-    print("\n" + "=" * 60)
-    print("步骤 6: 转 PDF...")
-    print("=" * 60)
-    if word_app:
-        try:
-            pdf_path = os.path.splitext(abs_out)[0] + ".pdf"
-            doc.SaveAs2(pdf_path, FileFormat=17)
-            doc.Close()
-            print(f"[成功] PDF 已保存至: {pdf_path}")
-        except Exception as e:
-            print(f"[警告] 转 PDF 失败: {e}")
-    else:
-        print("[跳过] 无 Word 实例。")
-    print(f"[耗时] {time.time() - step_start:.2f}s")
+    # # 步骤 6：转 PDF
+    # step_start = time.time()
+    # print("\n" + "=" * 60)
+    # print("步骤 6: 转 PDF...")
+    # print("=" * 60)
+    # if word_app:
+    #     try:
+    #         pdf_path = os.path.splitext(abs_out)[0] + ".pdf"
+    #         doc.SaveAs2(pdf_path, FileFormat=17)
+    #         doc.Close()
+    #         print(f"[成功] PDF 已保存至: {pdf_path}")
+    #     except Exception as e:
+    #         print(f"[警告] 转 PDF 失败: {e}")
+    # else:
+    #     print("[跳过] 无 Word 实例。")
+    # print(f"[耗时] {time.time() - step_start:.2f}s")
 
     # 关闭 Word
     if word_app:

@@ -1,13 +1,10 @@
 <template>
   <el-dialog v-model="visible" :width="width" destroy-on-close class="premium-inspection-dialog" align-center>
-    <!-- 主展示区域：包含工业边框的容器 -->
     <div class="inspection-layout">
-      <!-- 负责关闭的叉号 (内置封装) -->
       <el-icon class="workstation-close-btn" @click="visible = false">
         <Close />
       </el-icon>
 
-      <!-- 顶部信息区 (已封装结构，内容由 Slot 传入) -->
       <div class="dialog-header-in-box">
         <div class="header-main">
           <div class="icon-orb">
@@ -39,7 +36,6 @@
         </div>
       </div>
 
-      <!-- 核心业务内容插槽 -->
       <div class="workstation-content">
         <slot></slot>
       </div>
@@ -70,7 +66,6 @@ const visible = computed({
 </script>
 
 <style>
-/* —— 工作站基础布局全域样式 —— */
 .premium-inspection-dialog.el-dialog {
   background: rgba(8, 8, 8, 0.98) !important;
   backdrop-filter: blur(40px) saturate(150%) !important;
@@ -90,7 +85,6 @@ const visible = computed({
   background: transparent !important;
 }
 
-/* —— 业务变量 —— */
 .premium-inspection-dialog {
   --neon-blue: #00f2fe;
   --neon-green: #00f5a0;
@@ -98,27 +92,24 @@ const visible = computed({
   --border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* —— 主布局规划 —— */
 .inspection-layout {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  height: 70vh;
+  gap: 20px;
+  height: 80vh;
   width: 100%;
   box-sizing: border-box;
   border: 2px solid var(--muted-grey);
   border-radius: 8px;
-  padding: 32px;
+  padding: 28px 32px;
   background: rgba(0, 0, 0, 0.4);
   overflow: hidden;
-  /* 防止内容撑开弹窗 */
 }
 
-/* —— 基础关闭按钮 —— */
 .workstation-close-btn {
   position: absolute;
-  top: 24px;
+  top: 20px;
   right: 24px;
   font-size: 20px;
   color: #666;
@@ -133,7 +124,7 @@ const visible = computed({
 }
 
 .dialog-header-in-box {
-  padding-bottom: 20px;
+  padding-bottom: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -164,7 +155,6 @@ const visible = computed({
   color: #ddd;
   letter-spacing: 1px;
   padding-left: 10px;
-  /* Align with meta-badge padding */
 }
 
 .header-meta {
@@ -198,5 +188,6 @@ const visible = computed({
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 </style>

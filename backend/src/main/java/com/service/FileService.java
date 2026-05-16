@@ -215,14 +215,7 @@ public class FileService {
                 if (detail.getResultHeatmapUrl() != null) {
                     Path src = resolvePath(detail.getResultHeatmapUrl());
                     if (Files.exists(src)) {
-                        String hmName = pngName;
-                        int dot = hmName.lastIndexOf('.');
-                        if (dot > 0) {
-                            hmName = hmName.substring(0, dot) + "_heatmap" + hmName.substring(dot);
-                        } else {
-                            hmName = hmName + "_heatmap";
-                        }
-                        Files.write(heatmapDir.resolve(hmName), FileUtil.webpToPngBytes(src));
+                        Files.write(heatmapDir.resolve(pngName), FileUtil.webpToPngBytes(src));
                     }
                 }
             }
@@ -262,14 +255,7 @@ public class FileService {
                 if (detail.getResultHeatmapUrl() != null) {
                     Path src = resolvePath(detail.getResultHeatmapUrl());
                     if (Files.exists(src)) {
-                        String hmName = name;
-                        int dot = hmName.lastIndexOf('.');
-                        if (dot > 0) {
-                            hmName = hmName.substring(0, dot) + "_heatmap" + hmName.substring(dot);
-                        } else {
-                            hmName = hmName + "_heatmap";
-                        }
-                        Files.write(heatmapDir.resolve(hmName), FileUtil.webpToPngBytes(src));
+                        Files.write(heatmapDir.resolve(name), FileUtil.webpToPngBytes(src));
                     }
                 }
             }

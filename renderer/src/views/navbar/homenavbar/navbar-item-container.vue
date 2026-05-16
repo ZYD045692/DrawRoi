@@ -31,7 +31,7 @@ const baseUrl = import.meta.env.BASE_URL;
 
 // 跳转路由
 function gotoOption(ident: string) {
-  router.push(`${baseUrl}${ident}`);
+  router.push({ name: ident });
 }
 </script>
 

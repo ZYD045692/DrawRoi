@@ -42,21 +42,27 @@
     <div class="inspection-panel">
       <div class="preview-box" :class="{ 'has-content': hoveredPair }">
         <template v-if="hoveredPair">
-          <el-image class="main-preview" :src="hoveredUrl" fit="contain" :preview-src-list="[hoveredUrl]"
-            :teleported="true" />
+          <div class="image-wrapper">
+            <el-image class="main-preview" :src="hoveredUrl" fit="contain" />
+            <div class="image-actions" v-if="(fileStatuses[hoveredPair.name] ?? 0) === 2">
+              <button class="img-btn" @click="openPreview">
+                <el-icon>
+                  <FullScreen />
+                </el-icon>
+              </button>
+              <button class="img-btn" @click="handleDownloadSingle(hoveredPair)">
+                <el-icon>
+                  <Download />
+                </el-icon>
+              </button>
+            </div>
+          </div>
           <div class="file-overlay">
             <span class="label">{{ t('batchEdit.file') }}:</span>
             <span class="name">{{ hoveredPair.name }}</span>
             <span class="status-tag" :class="statusClass(fileStatuses[hoveredPair.name] ?? 0)">
               {{ statusText(fileStatuses[hoveredPair.name] ?? 0) }}
             </span>
-            <!-- 单个下载按钮 -->
-            <button v-if="fileStatuses[hoveredPair.name] === 2" class="download-icon-btn"
-              @click="handleDownloadSingle(hoveredPair)" :title="t('batchEdit.download')">
-              <el-icon>
-                <Download />
-              </el-icon>
-            </button>
           </div>
         </template>
         <template v-else>
@@ -81,16 +87,20 @@
       </div>
     </div>
   </div>
+
+  <EditDetailDialog v-model="previewVisible" :task="previewTask" :onDownload="handlePreviewDownload" />
 </template>
 
 <script setup lang="ts">
 import { computed, ref, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Download, Loading } from '@element-plus/icons-vue'
+import { Download, Loading, FullScreen } from '@element-plus/icons-vue'
 import type { FilePair } from '@/api/model/batchEditModel'
-import type { BaseRecord } from '@/api/model/editTaskModel'
+import type { BaseRecord, EditTask } from '@/api/model/editTaskModel'
 import { consoleLogger } from '@/utils/console'
 import { useMessage } from '@/utils/message'
+import { downloadFile } from '@/utils/download'
+import EditDetailDialog from '@/components/EditDetailDialog.vue'
 
 const msg = useMessage()
 const { t } = useI18n()
@@ -110,13 +120,18 @@ const props = defineProps<{
 const hoveredPair = ref<FilePair | null>(null)
 const hoveredUrl = ref<string>('')
 const isZipping = ref(false)
+const previewVisible = ref(false)
+const previewTask = ref<EditTask | null>(null)
 
 const handleHover = (pair: FilePair) => {
-  hoveredPair.value = pair
-  if (hoveredUrl.value) URL.revokeObjectURL(hoveredUrl.value)
+  if (hoveredUrl.value && hoveredUrl.value.startsWith('blob:')) {
+    URL.revokeObjectURL(hoveredUrl.value)
+  }
 
-  // 优先显示后端返回的结果图，否则显示本地原图
+  hoveredPair.value = pair
   const resultItem = props.resultDetails?.find(d => d.name === pair.name)
+
+  // 优先显示结果图，否则显示本地原图
   if (resultItem?.result) {
     hoveredUrl.value = resultItem.result
   } else {
@@ -132,18 +147,12 @@ const handleLeave = () => {
  * 下载单个文件的结果图
  */
 const handleDownloadSingle = (pair: FilePair) => {
-  const resultItem = props.resultDetails?.find(d => d.name === pair.name)
-  const url = resultItem?.result
-  if (!url) {
+  const item = props.resultDetails?.find(d => d.name === pair.name)
+  if (!item?.result) {
     msg.warning('结果尚未生成')
     return
   }
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `result_${pair.name}`
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
+  downloadFile(item.result, item.name.replace(/\.[^.]+$/, '') + '.png')
 }
 
 /**
@@ -168,15 +177,41 @@ const handleDownloadAll = async () => {
   }
 }
 
+/**
+ * 打开单项预览弹窗（复用 EditDetailDialog）
+ */
+const openPreview = () => {
+  if (!hoveredPair.value) return
+  const item = props.resultDetails?.find(d => d.name === hoveredPair.value!.name)
+  if (!item) return
+  previewTask.value = { ...item, model: '', taskType: 'single' } as EditTask
+  previewVisible.value = true
+}
+
+/**
+ * 预览弹窗下载：直接下载 result 图片 URL，跳过 API（batch detail ID 不是 Task ID）
+ */
+const handlePreviewDownload = (task: EditTask) => {
+  if (task.result) downloadFile(task.result, task.name.replace(/\.[^.]+$/, '') + '.png')
+}
+
 // 清理 URL 资源
 onUnmounted(() => {
-  if (hoveredUrl.value) URL.revokeObjectURL(hoveredUrl.value)
+  if (hoveredUrl.value && hoveredUrl.value.startsWith('blob:')) URL.revokeObjectURL(hoveredUrl.value)
 })
 
 // 监听文件列表变化，重置悬停
 watch(() => props.files, () => {
   hoveredPair.value = null
 })
+
+// 检测完成后自动选中第一张结果预览
+watch(() => props.resultDetails, (details) => {
+  if (details && details.length > 0 && props.files.length > 0) {
+    const first = props.files[0]
+    if (first) handleHover(first)
+  }
+}, { immediate: true })
 
 // 样式工具
 const statusClass = (status: number) => {
@@ -216,11 +251,9 @@ const gridStyle = computed(() => {
   flex-direction: column;
   gap: 24px;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  /* 强制使用科技感等宽字体 */
   color: var(--muted-white);
 }
 
-/* 顶部状态栏：数字指令感 */
 .status-bar {
   background-color: rgba(0, 0, 0, 0.4);
   padding: 12px 24px;
@@ -286,7 +319,6 @@ const gridStyle = computed(() => {
   cursor: not-allowed;
 }
 
-/* 巡检面板 */
 .inspection-panel {
   display: flex;
   flex-direction: column;
@@ -315,7 +347,50 @@ const gridStyle = computed(() => {
 .main-preview {
   width: 100%;
   height: 100%;
-  padding: 10px;
+}
+
+.image-wrapper {
+  height: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.image-actions {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1;
+}
+
+.preview-box:hover .image-actions {
+  opacity: 1;
+}
+
+.img-btn {
+  background-color: rgba(0, 0, 0, 0.6);
+  color: var(--muted-grey);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.img-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--muted-white);
 }
 
 .file-overlay {
@@ -343,26 +418,6 @@ const gridStyle = computed(() => {
   white-space: nowrap;
 }
 
-.download-icon-btn {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--muted-white);
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  margin-left: auto;
-  transition: all 0.2s;
-}
-
-.download-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--muted-white);
-}
-
 .status-tag {
   padding: 2px 8px;
   border-radius: 4px;
@@ -385,10 +440,8 @@ const gridStyle = computed(() => {
   color: var(--muted-grey);
 }
 
-/* 矩阵网格 */
 .matrix-container {
   height: 300px;
-  /* 进一步调小高度 */
   background-color: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 8px;
@@ -409,7 +462,6 @@ const gridStyle = computed(() => {
   background-size: 20px 20px;
 }
 
-/* 隐藏滚动条 */
 .matrix-container::-webkit-scrollbar {
   width: 4px;
 }
@@ -449,7 +501,6 @@ const gridStyle = computed(() => {
   height: 100%;
 }
 
-/* 单元格状态颜色 */
 .cell-success {
   background-color: rgba(255, 255, 255, 0.8);
   border-color: var(--muted-white);
@@ -465,7 +516,6 @@ const gridStyle = computed(() => {
   from {
     opacity: 0.3;
   }
-
   to {
     opacity: 1;
     background-color: var(--muted-white);
@@ -476,7 +526,6 @@ const gridStyle = computed(() => {
   from {
     opacity: 0.5;
   }
-
   to {
     opacity: 1;
     color: var(--muted-white);
@@ -502,22 +551,5 @@ const gridStyle = computed(() => {
 
 :deep(.el-empty__image svg) {
   opacity: 0.5;
-}
-
-@keyframes pulse-scale {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-
-  50% {
-    transform: scale(1.2);
-    opacity: 1;
-  }
-
-  100% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
 }
 </style>

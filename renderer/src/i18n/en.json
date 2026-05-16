@@ -1,7 +1,7 @@
 {
     "homepage": "Home",
     "homePage": {
-        "heroTitle": "Detect Every Flood Change",
+        "heroTitle": "Discover Every Flood Change",
         "heroDesc": "Cross-modal flood inundation change detection powered by deep learning",
         "startBtn": "Get Started",
         "stats": {
@@ -33,11 +33,18 @@
             "detect": { "title": "AI Inference", "desc": "Select a detection model and the system performs change detection automatically" },
             "result": { "title": "View Results", "desc": "Get change masks and probability heatmaps, download for further analysis" }
         },
+        "demo": {
+            "title": "Demo",
+            "opt": "Pre-disaster image (OPT)",
+            "sar": "Post-disaster image (SAR)",
+            "result": "Change Detection Result",
+            "heatmap": "Probability Heatmap"
+        },
         "ctaTitle": "Ready to Get Started?",
         "footerDesc": "Cross-modal Flood Inundation Change Detection Platform"
     },
-    "edit": "Edit",
-    "batch-edit": "Batch Edit",
+    "edit": "Detect",
+    "batch-edit": "Batch Detect",
     "console": "Console",
     "task-history": "Task History",
     "sign-in": "Sign In",
@@ -79,9 +86,9 @@
         }
     },
     "editPage": {
-        "title": "Draw Your Region of Interest",
+        "title": "Flood Inundation Change Detection",
         "historyEmpty": "Your recent creations will be displayed here",
-        "subtitle": "Use AI for easy comparison and intelligent extraction of change regions",
+        "subtitle": "Upload pre-disaster optical and post-disaster SAR images, get change detection results in one click",
         "imageUpload": "Image Upload",
         "uploadDesc": "Upload OPT and SAR images",
         "optLabel": "OPT",
@@ -104,9 +111,9 @@
         "previewTitle": "Preview"
     },
     "batchEdit": {
-        "subtitle": "Upload a folder of images and process them using our powerful models.",
+        "subtitle": "Upload a ZIP archive for batch flood inundation change detection.",
         "uploadFolder": "Upload ZIP",
-        "uploadFolderDesc": "Upload a ZIP file containing folders 'A' and 'B' for batch processing.",
+        "uploadFolderDesc": "Upload a ZIP file containing folders A (pre-disaster) and B (post-disaster) for batch change detection.",
         "dragFolder": "Drop ZIP here or <em>click to select</em>",
         "imagesSelected": "pairs of images selected",
         "clearSelection": "Clear Selection",
@@ -130,7 +137,7 @@
         "zipping": "ZIPPING..."
     },
     "taskHistoryPage": {
-        "subtitle": "View your history of edited images and batch processes.",
+        "subtitle": "View history of all change detection tasks.",
         "tabs": {
             "all": "All Record",
             "single": "Single Tasks",

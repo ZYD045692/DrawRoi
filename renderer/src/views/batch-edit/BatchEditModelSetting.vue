@@ -1,48 +1,48 @@
 <template>
   <div class="model-setting">
-    <!-- 1. 文件夹上传区域 -->
-    <div class="upload-section">
+    <!-- 文件已选：显示计数 -->
+    <div class="upload-section" v-if="filesCount && filesCount > 0">
       <h3 class="section-title">{{ t('batchEdit.uploadFolder') }}</h3>
       <p class="section-desc">{{ t('batchEdit.uploadFolderDesc') }}</p>
+      <div class="upload-row">
+        <div class="custom-upload">
+          <div class="upload-content">
+            <div class="preview-container">
+              <div class="folder-status-overlay">
+                <el-icon class="folder-checked-icon"><FolderChecked /></el-icon>
+                <div class="selected-text">
+                  <span class="count-badge">{{ filesCount }}</span> {{ t('batchEdit.imagesSelected') }}
+                </div>
+                <div class="clear-action" @click="clearFiles">
+                  <el-icon><Delete /></el-icon>
+                  {{ t('batchEdit.clearSelection') }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- 初始状态：上传拖拽区 -->
+    <div class="upload-section" v-else>
+      <h3 class="section-title">{{ t('batchEdit.uploadFolder') }}</h3>
+      <p class="section-desc">{{ t('batchEdit.uploadFolderDesc') }}</p>
       <div class="upload-row">
         <el-upload class="custom-upload" drag action="#" :auto-upload="false" :show-file-list="false" accept=".zip"
           @change="handleZipChange">
           <div class="upload-content">
-            <template v-if="filesCount > 0">
-              <div class="preview-container">
-                <div class="folder-status-overlay">
-                  <el-icon class="folder-checked-icon">
-                    <FolderChecked />
-                  </el-icon>
-                  <div class="selected-text">
-                    <span class="count-badge">{{ filesCount }}</span> {{ t('batchEdit.imagesSelected') }}
-                  </div>
-                  <div class="clear-action" @click.stop="clearFiles">
-                    <el-icon>
-                      <Delete />
-                    </el-icon>
-                    {{ t('batchEdit.clearSelection') }}
-                  </div>
-                </div>
-              </div>
-            </template>
-            <template v-else>
-              <el-icon class="el-icon--upload">
-                <Box />
-              </el-icon>
-              <div class="el-upload__text" v-html="t('batchEdit.dragFolder')"></div>
-            </template>
+            <el-icon class="el-icon--upload"><Box /></el-icon>
+            <div class="el-upload__text" v-html="t('batchEdit.dragFolder')"></div>
           </div>
         </el-upload>
       </div>
     </div>
 
-    <!-- 2. 模型选择区域 -->
+    <!-- 模型选择区域 -->
     <div class="model-section">
       <h3 class="section-title">{{ t('editPage.model') }}</h3>
       <p class="section-desc">{{ t('editPage.selectModel') }}</p>
-
       <el-select v-model="selectedModelValue" :placeholder="t('editPage.selectModel')" class="custom-select"
         size="large" :teleported="false">
         <el-option v-for="model in props.modelList" :key="model.name" :label="model.name" :value="model.name">
@@ -54,12 +54,10 @@
       </el-select>
     </div>
 
-    <!-- 3. 检测按钮区域 -->
+    <!-- 检测按钮区域 -->
     <div class="detect-section">
       <el-button type="primary" class="detect-btn" @click="handleDetect">
-        <el-icon>
-          <Aim />
-        </el-icon>
+        <el-icon><Aim /></el-icon>
         {{ t('editPage.detect') }}
       </el-button>
     </div>
@@ -71,61 +69,37 @@ import { Box, FolderChecked, Aim, Delete } from '@element-plus/icons-vue'
 import { consoleLogger } from '@/utils/console'
 import { useMessage } from '@/utils/message'
 import type { UploadFile } from 'element-plus'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import JSZip from 'jszip'
 import type { FilePair } from '@/api/model/batchEditModel'
 
-// Props 定义
 const props = defineProps<{
-  /** 当前选中的模型 */
   selectedModel: string
-  /** 模型列表 */
-  modelList: Array<{
-    /** 模型名称 */
-    name?: string
-    /** 模型描述 */
-    description?: string
-  }>
-  /** 原始 ZIP 文件 */
+  modelList: Array<{ name?: string; description?: string }>
   zipFile?: File
+  filesCount?: number
 }>()
 
-// Emits 定义
 const emit = defineEmits<{
-  /** 更新选中的模型 */
   (e: 'update:selectedModel', value: string): void
-  /** 更新原始 ZIP 文件 */
   (e: 'update:zipFile', value: File | undefined): void
-  /** 文件夹中选择的文件对 */
   (e: 'files-selected', filePairs: FilePair[]): void
-  /** 触发检测 */
   (e: 'detect'): void
 }>()
 
 const msg = useMessage()
-// I18n国际化
 const { t } = useI18n()
 
-// 处理检测按钮点击
-const handleDetect = () => {
-  emit('detect')
-}
+const handleDetect = () => emit('detect')
 
-// 计算属性：模型选择的双向绑定
 const selectedModelValue = computed({
   get: () => props.selectedModel,
   set: (value) => emit('update:selectedModel', value)
 })
 
-const filesCount = ref(0)
-
-/** 允许的压缩包 MIME 类型 */
 const ALLOWED_ZIP_TYPES = ['application/zip', 'application/x-zip-compressed']
 
-/**
- * 处理压缩包上传变化
- */
 const handleZipChange = async (uploadFile: UploadFile) => {
   if (!uploadFile.raw) return
   if (!ALLOWED_ZIP_TYPES.includes(uploadFile.raw.type)) {
@@ -138,16 +112,11 @@ const handleZipChange = async (uploadFile: UploadFile) => {
     const folderAFiles: Record<string, JSZip.JSZipObject> = {}
     const folderBFiles: Record<string, JSZip.JSZipObject> = {}
 
-    // 遍历 ZIP 文件
     zip.forEach((relativePath, file) => {
       if (file.dir) return
-
       const parts = relativePath.split('/')
-      // 寻找路径中包含 A/ 或 B/ 的部分
-      // 兼容直接根目录 A/img.png 或 data/A/img.png
       const aIdx = parts.indexOf('A')
       const bIdx = parts.indexOf('B')
-
       if (aIdx !== -1 && parts.length > aIdx + 1) {
         const fileName = parts.slice(aIdx + 1).join('/')
         if (fileName) folderAFiles[fileName] = file
@@ -160,29 +129,23 @@ const handleZipChange = async (uploadFile: UploadFile) => {
     const aNames = Object.keys(folderAFiles)
     const bNames = Object.keys(folderBFiles)
 
-    // 校验结构
     if (aNames.length === 0 || bNames.length === 0) {
       msg.error(t('batchEdit.invalidZipStructure'))
       return
     }
-
     if (aNames.length !== bNames.length) {
       msg.error(t('batchEdit.zipCountMismatch', { countA: aNames.length, countB: bNames.length }))
       return
     }
 
     const pairs: FilePair[] = []
-
     for (const name of aNames) {
       if (!folderBFiles[name]) {
         msg.error(t('batchEdit.zipNameMismatch', { name }))
         return
       }
-
-      // 提取文件
       const blobA = await folderAFiles[name]!.async('blob')
       const blobB = await folderBFiles[name]!.async('blob')
-
       pairs.push({
         name,
         fileA: new File([blobA], `A_${name}`, { type: blobA.type }),
@@ -190,21 +153,15 @@ const handleZipChange = async (uploadFile: UploadFile) => {
       })
     }
 
-    filesCount.value = pairs.length
     emit('files-selected', pairs)
     emit('update:zipFile', uploadFile.raw)
-
   } catch (error) {
     consoleLogger.error('ZIP', '解析ZIP失败', error)
     msg.error('Error parsing ZIP file')
   }
 }
 
-/**
- * 清除已选择的文件
- */
 const clearFiles = () => {
-  filesCount.value = 0
   emit('files-selected', [])
   emit('update:zipFile', undefined)
 }
@@ -242,7 +199,7 @@ const clearFiles = () => {
 .section-desc {
   font-size: 16px;
   color: var(--muted-grey);
-  margin: 0;
+  margin: 0 0 16px 0;
 }
 
 .upload-row {
@@ -250,8 +207,7 @@ const clearFiles = () => {
   gap: 0px;
 }
 
-.upload-row .custom-upload {
-  flex: 1;
+.custom-upload {
   width: 100%;
 }
 
@@ -290,7 +246,6 @@ const clearFiles = () => {
 
 .preview-container {
   width: 100%;
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -301,6 +256,7 @@ const clearFiles = () => {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  padding: 40px 0;
 }
 
 .folder-checked-icon {

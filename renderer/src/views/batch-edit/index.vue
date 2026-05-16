@@ -7,8 +7,8 @@
     <div class="page-content">
       <!-- 渲染左侧设置面板 -->
       <BatchEditModelSetting v-model:selectedModel="selectedModel" v-model:zipFile="zipFile"
-        :modelList="modelList" @files-selected="handleFilesSelected" @detect="handleDetect" />
-
+        :modelList="modelList" :filesCount="filePairs.length" :resultDetails="resultDetails"
+        @files-selected="handleFilesSelected" @detect="handleDetect" />
       <!-- 渲染右侧进度面板 -->
       <Record :files="filePairs" :isProcessing="isProcessing" :progress="progress" :processedCount="processedCount"
         :fileStatuses="fileStatuses" :resultDetails="resultDetails" :taskId="currentTaskId"
@@ -195,7 +195,6 @@ onUnmounted(() => {
   font-weight: 500;
   margin: 0 0 16px 0;
   letter-spacing: 2px;
-  /* 文字渐变颜色核心代码 */
   background-image: var(--main-content-title-color);
   -webkit-background-clip: text;
   background-clip: text;

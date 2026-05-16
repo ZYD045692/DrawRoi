@@ -5,9 +5,8 @@
       <div class="hero-content">
         <h1 class="hero-title">{{ t('homePage.heroTitle') }}</h1>
         <p class="hero-desc">{{ t('homePage.heroDesc') }}</p>
-        <router-link to="/edit" class="hero-cta">{{ t('homePage.startBtn') }}</router-link>
+        <router-link to="/detect" class="hero-cta">{{ t('homePage.startBtn') }}</router-link>
       </div>
-
     </section>
 
     <!-- Stats -->
@@ -39,6 +38,31 @@
       </div>
     </section>
 
+    <!-- Demo Result -->
+    <section class="demo">
+      <div class="demo-header">
+        <h2>{{ t('homePage.demo.title') }}</h2>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="demo-image"><img :src="optImg" alt="OPT" /></div>
+          <span class="demo-label">{{ t('homePage.demo.opt') }}</span>
+        </div>
+        <div class="demo-card">
+          <div class="demo-image"><img :src="sarImg" alt="SAR" /></div>
+          <span class="demo-label">{{ t('homePage.demo.sar') }}</span>
+        </div>
+        <div class="demo-card">
+          <div class="demo-image"><img :src="resImg" alt="Result" /></div>
+          <span class="demo-label">{{ t('homePage.demo.result') }}</span>
+        </div>
+        <div class="demo-card">
+          <div class="demo-image"><img :src="heatmapImg" alt="Heatmap" /></div>
+          <span class="demo-label">{{ t('homePage.demo.heatmap') }}</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Workflow -->
     <section class="workflow">
       <div class="workflow-header">
@@ -58,7 +82,7 @@
     <!-- CTA -->
     <section class="cta">
       <h2>{{ t('homePage.ctaTitle') }}</h2>
-      <router-link to="/edit" class="btn-primary">{{ t('homePage.startBtn') }}</router-link>
+      <router-link to="/detect" class="btn-primary">{{ t('homePage.startBtn') }}</router-link>
     </section>
 
     <!-- Footer -->
@@ -76,6 +100,10 @@ import bgImage from '@/assets/background.avif'
 import showcase1 from '@/assets/showcase-image1.avif'
 import showcase2 from '@/assets/showcase-image2.avif'
 import showcase3 from '@/assets/showcase-image3.avif'
+import optImg from '@/assets/opt.webp'
+import sarImg from '@/assets/sar.webp'
+import resImg from '@/assets/res.webp'
+import heatmapImg from '@/assets/heatmap.webp'
 
 const { t } = useI18n()
 
@@ -230,8 +258,8 @@ const steps = computed(() => [
    Showcase
    ==================== */
 .showcase {
-  padding: 0 48px 160px;
-  max-width: 1400px;
+  padding-bottom: 64px;
+  width: 80vw;
   margin: 0 auto;
 }
 
@@ -277,7 +305,7 @@ const steps = computed(() => [
 .showcase-text {
   display: flex;
   justify-content: center;
-  align-items: center; 
+  align-items: center;
 }
 
 .showcase-text-inner {
@@ -312,10 +340,71 @@ const steps = computed(() => [
 }
 
 /* ====================
+   Demo Result
+   ==================== */
+.demo {
+  padding: 48px 0;
+  background: #f6f6f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+.demo-header h2 {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin: 0;
+  text-align: center;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 80%;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-image {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e0e0e0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.demo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.demo-card:hover .demo-image img {
+  transform: scale(1.05);
+}
+
+.demo-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ====================
    Workflow
    ==================== */
 .workflow {
-  padding: 140px 48px;
+  padding: 64px 0 128px;
   background: #f6f6f6;
   display: flex;
   justify-content: center;
@@ -459,6 +548,14 @@ const steps = computed(() => [
     font-size: 32px;
   }
 
+  .demo {
+    padding: 80px 24px 100px;
+  }
+
+  .demo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
   .workflow {
     padding: 100px 24px;
   }
@@ -487,13 +584,17 @@ const steps = computed(() => [
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 32px;
     padding: 60px 24px;
   }
 
   .stat-num {
     font-size: 40px;
+  }
+
+  .demo-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

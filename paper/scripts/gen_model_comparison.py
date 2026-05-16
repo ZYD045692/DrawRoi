@@ -43,22 +43,22 @@ for i, model in enumerate(models):
     for bar, val in zip(bars, data[model]):
         ax.text(bar.get_x() + bar.get_width()/2., bar.get_height() + 0.8,
                 f'{val:.2f}', ha='center', va='bottom',
-                fontsize=8.5, color='#4A4A4A')
+                fontsize=11, color='black')
 
 # ==================== 样式设置 ====================
-ax.set_ylabel('Performance (%)', fontsize=13, color='#333333')
+ax.set_ylabel('Performance (%)', fontsize=14, color='black')
 ax.set_xticks(x)
-ax.set_xticklabels(metrics, fontsize=12, color='#333333')
+ax.set_xticklabels(metrics, fontsize=14, color='black')
 ax.set_ylim(70, 102)
 
 # 图例
-ax.legend(loc='upper right', fontsize=10, frameon=True,
+ax.legend(loc='upper right', fontsize=12, frameon=True,
           facecolor='white', edgecolor='#CCCCCC')
 
 # 边框美化
 for spine in ax.spines.values():
     spine.set_color('#CCCCCC')
-ax.tick_params(colors='#666666')
+ax.tick_params(colors='black')
 
 # ==================== 保存 ====================
 os.makedirs(OUT_DIR, exist_ok=True)

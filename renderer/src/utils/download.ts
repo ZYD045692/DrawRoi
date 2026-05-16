@@ -40,7 +40,6 @@ export const downloadFile = async (url: string, filename?: string) => {
     // Fallback to simple anchor click if fetch fails (e.g. CORS)
     const link = document.createElement('a')
     link.href = url
-    link.target = '_blank'
     link.setAttribute('download', filename || '')
     document.body.appendChild(link)
     link.click()
@@ -102,15 +101,17 @@ const downloadBlob = (blob: Blob, filename: string) => {
  * Handle single task results download
  * 优先通过后端 API 下载，失败则回退到直接 URL 下载
  */
+const toPngName = (name: string) => name.replace(/\.[^.]+$/, '') + '.png'
+
 export const handleSingleDownload = async (task: EditTask) => {
   try {
     const blob = await downloadTaskResult(task.id, 'result')
-    const filename = task.name ? `${task.name}.png` : `result_${task.id}.png`
+    const filename = task.name ? toPngName(task.name) : `result_${task.id}.png`
     downloadBlob(blob, filename)
   } catch {
     // 后端下载失败时回退到 URL 直链下载
     if (task.result) {
-      const filename = task.name ? `${task.name}.png` : `result_${task.id}.png`
+      const filename = task.name ? toPngName(task.name) : `result_${task.id}.png`
       downloadFile(task.result, filename)
     }
   }
@@ -136,7 +137,7 @@ export const handleBatchDownload = async (task: BatchEditTask) => {
       },
       {
         folder: 'resultHeatmap',
-        filename: `${item.name}_heatmap.png`,
+        filename: `${item.name}.png`,
         url: item.resultHeatmap,
       },
     ])

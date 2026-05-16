@@ -1,7 +1,7 @@
 {
     "homepage": "首页",
     "homePage": {
-        "heroTitle": "发现每一寸洪水变化",
+        "heroTitle": "发现每一处洪水变化",
         "heroDesc": "基于深度学习的跨模态洪水淹没范围变化检测",
         "startBtn": "开始使用",
         "stats": {
@@ -33,11 +33,18 @@
             "detect": { "title": "AI 推理", "desc": "选择检测模型，系统自动完成变化检测" },
             "result": { "title": "查看结果", "desc": "获取变化掩码图与概率热力图，下载用于后续分析" }
         },
+        "demo": {
+            "title": "效果示例",
+            "opt": "灾前影像 (OPT)",
+            "sar": "灾后影像 (SAR)",
+            "result": "变化检测结果",
+            "heatmap": "概率热力图"
+        },
         "ctaTitle": "准备好开始了吗？",
         "footerDesc": "跨模态洪水淹没范围变化检测平台"
     },
-    "edit": "编辑",
-    "batch-edit": "批量编辑",
+    "edit": "检测",
+    "batch-edit": "批量检测",
     "console": "控制台",
     "task-history": "任务历史",
     "sign-in": "登录",
@@ -79,9 +86,9 @@
         }
     },
     "editPage": {
-        "title": "绘制你感兴趣的区域",
+        "title": "洪水淹没变化检测",
         "historyEmpty": "您的最近创作将在此处显示",
-        "subtitle": "利用 AI 轻松比对，智能提取变化区域",
+        "subtitle": "上传灾前光学影像与灾后 SAR 影像，一键获取变化检测结果",
         "imageUpload": "图片上传",
         "uploadDesc": "上传OPT和SAR两张图片",
         "optLabel": "OPT",
@@ -103,11 +110,11 @@
         "previewTitle": "预览"
     },
     "batchEdit": {
-        "subtitle": "上传包含图片的文件夹并使用我们强大的模型进行批量处理。",
+        "subtitle": "上传 ZIP 压缩包，批量检测洪水淹没变化区域",
         "uploadFolder": "上传压缩包",
-        "uploadFolderDesc": "选择一个包含 A 和 B 文件夹的 ZIP 压缩包进行批量处理。",
+        "uploadFolderDesc": "选择一个包含 A（灾前）和 B（灾后）文件夹的 ZIP 压缩包进行批量变化检测。",
         "dragFolder": "将压缩包拖到此处，或 <em>点击上传</em>",
-        "imagesSelected": "组图片已选择",
+        "imagesSelected": "组影像已选择",
         "clearSelection": "清除选择",
         "unknownModel": "未知模型",
         "invalidZipStructure": "压缩包必须且仅包含 A 和 B 两个文件夹",
@@ -129,7 +136,7 @@
         "zipping": "打 包 中..."
     },
     "taskHistoryPage": {
-        "subtitle": "查看您编辑过的图片和批量处理的历史记录。",
+        "subtitle": "查看所有变化检测任务的历史记录",
         "tabs": {
             "all": "全部记录",
             "single": "单次任务",

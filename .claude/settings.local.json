@@ -27,7 +27,10 @@
       "Bash(python paper/scripts/plot_training_curves.py)",
       "Bash(Get-ChildItem \"d:\\\\Desktop\\\\drawRoi\\\\model\\\\weights\" -Recurse -Filter \"*.csv\")",
       "Bash(paper/rsvg/rsvg-convert.exe paper/scripts/backend_components.svg -o paper/output/diagrams/backend_components.png)",
-      "Bash(python scripts/gen_data_preprocessing.py)"
+      "Bash(python scripts/gen_data_preprocessing.py)",
+      "PowerShell(\\(Get-Content \"d:\\\\Desktop\\\\drawRoi\\\\renderer\\\\src\\\\i18n\\\\en.json\"\\) -replace '\"zipping\": \"ZIPPING...\"', '\"zipping\": \"ZIPPING...\",\\\\n        \"newTask\": \"New Task\"' | Set-Content \"d:\\\\Desktop\\\\drawRoi\\\\renderer\\\\src\\\\i18n\\\\en.json\")",
+      "Bash(sed -i 's|path: '\"'\"'/edit'\"'\"'|path: '\"'\"'/detect'\"'\"'|' renderer/src/router/index.ts)",
+      "Bash(sed -i 's|path: '\"'\"'/batch-edit'\"'\"'|path: '\"'\"'/batch-detect'\"'\"'|' renderer/src/router/index.ts)"
     ]
   }
 }
