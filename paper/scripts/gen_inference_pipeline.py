@@ -23,14 +23,13 @@ OUT_DIR = os.path.join(SCRIPT_DIR, "..", "output", "diagrams")
 OUT_FILE = os.path.join(OUT_DIR, "inference_pipeline.svg")
 
 # ── Style constants ──────────────────────────────────────────────────────────
-FONT = ('"Helvetica Neue", Helvetica, Arial, '
-        '"PingFang SC", "Microsoft YaHei", sans-serif')
+FONT = '"Times New Roman", SimSun, serif'
 BG = "#ffffff"
 NODE_FILL = "#ffffff"
 RX = 8
 SW = "1.5"
-TEXT_PRI = "#111827"
-TEXT_SEC = "#6b7280"
+TEXT_PRI = "#000000"
+TEXT_SEC = "#000000"
 
 # Palette
 GREEN = "#22c55e"        # 数据/存储
@@ -70,12 +69,12 @@ def _node(x, y, w, h, label, sublabel="", stroke=GRAY):
     cx, cy = x + w / 2, y + h / 2
     if sublabel:
         out.append(f'  <text x="{cx}" y="{cy - 2}" text-anchor="middle" '
-                   f'font-size="14" font-weight="600" fill="{TEXT_PRI}">{label}</text>')
+                   f'font-size="19" font-weight="600" fill="{TEXT_PRI}">{label}</text>')
         out.append(f'  <text x="{cx}" y="{cy + 14}" text-anchor="middle" '
-                   f'font-size="12" font-weight="500" fill="{TEXT_SEC}">{sublabel}</text>')
+                   f'font-size="18" font-weight="500" fill="{TEXT_SEC}">{sublabel}</text>')
     else:
         out.append(f'  <text x="{cx}" y="{cy + 5}" text-anchor="middle" '
-                   f'font-size="14" font-weight="600" fill="{TEXT_PRI}">{label}</text>')
+                   f'font-size="19" font-weight="600" fill="{TEXT_PRI}">{label}</text>')
     return "\n".join(out)
 
 
@@ -105,8 +104,8 @@ def _legend(x, y, items):
     out = [
         f'  <rect x="{x}" y="{y}" width="{lw}" height="{lh}" rx="6" '
         f'fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>',
-        f'  <text x="{x + 12}" y="{y + 22}" font-size="13" '
-        f'font-weight="600" fill="#374151">图例</text>',
+        f'  <text x="{x + 12}" y="{y + 22}" font-size="18" '
+        f'font-weight="600" fill="#000000">图例</text>',
     ]
     for i, (ck, lbl) in enumerate(items):
         ly = y + 42 + i * 22
@@ -115,8 +114,8 @@ def _legend(x, y, items):
             f'stroke="{ARROW_COLORS[ck]}" stroke-width="1.8" '
             f'marker-end="url(#arrow-{ck})"/>')
         out.append(
-            f'  <text x="{x + 52}" y="{ly + 4}" font-size="12px" '
-            f'fill="{TEXT_SEC}">{lbl}</text>')
+            f'  <text x="{x + 52}" y="{ly + 4}" font-size="18px" '
+            f'font-weight="500" fill="{TEXT_SEC}">{lbl}</text>')
     return "\n".join(out)
 
 
@@ -181,11 +180,11 @@ def generate():
     svg.append('')
 
     # ── Legend (bottom-right) ──────────────────────────────────────────────
-    svg.append(_legend(700, 240, [
-        ("neutral", "处理流程"),
-        ("data", "数据流"),
-        ("feedback", "清理/结束"),
-    ]))
+    # svg.append(_legend(630, 240, [
+    #     ("neutral", "处理流程"),
+    #     ("data", "数据流"),
+    #     ("feedback", "清理/结束"),
+    # ]))
 
     svg.append('</svg>')
 

@@ -1,12 +1,17 @@
 import csv
 import os
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
 
-plt.rcParams["font.sans-serif"] = ["SimHei"]
+TNR = FontProperties(family='Times New Roman', size=20)
+SIMSUN = FontProperties(family='SimSun', size=20)
+
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["font.sans-serif"] = ["SimSun"]
+plt.rcParams["font.size"] = 20
 
 MODELS = [
-    ("model_1", "BIT"),
+    ("model_1", "BGM-BIT"),
     ("model_2", "DSIFN"),
     ("model_3", "FC_EF"),
     ("model_4", "HAFF"),
@@ -60,8 +65,8 @@ for idx, (model_dir, model_name) in enumerate(MODELS):
                       solid_capstyle='round')
 
     # ---- 左Y轴（Loss）----
-    ax_loss.set_xlabel("Epoch", fontsize=11, color='black')
-    ax_loss.set_ylabel("Metric", fontsize=11, color='black')
+    ax_loss.set_xlabel("Epoch", fontproperties=TNR)
+    ax_loss.set_ylabel("Metric", fontproperties=TNR)
     ax_loss.tick_params(axis='y', labelcolor='black', colors='black')
     ax_loss.tick_params(axis='x', colors='black')
 
@@ -70,13 +75,12 @@ for idx, (model_dir, model_name) in enumerate(MODELS):
                        labelright=False, right=False)
 
     # ---- 标题 ----
-    ax_loss.set_title(model_name, fontsize=13, fontweight='bold',
-                      color='black', pad=12)
+    ax_loss.set_title(model_name, fontproperties=TNR, fontweight='bold', pad=12)
 
     # ---- 图例（文字黑色）----
     lines = [l1, l2, l3]
     labels = [l.get_label() for l in lines]
-    ax_loss.legend(lines, labels, loc='upper right', fontsize=9,
+    ax_loss.legend(lines, labels, loc='upper right',
                    frameon=True, facecolor='white', edgecolor='#DDDDDD',
                    fancybox=True, framealpha=0.92,
                    labelcolor='black')
@@ -93,11 +97,9 @@ for idx, (model_dir, model_name) in enumerate(MODELS):
         spine.set_color(COLOR_SPINE)
         spine.set_linewidth(0.8)
 
-    # ---- Y轴范围自适应 ----
-    loss_max = max(max(train_losses), max(val_losses))
-    iou_max = max(val_ious)
-    ax_loss.set_ylim(0, loss_max * 1.25)
-    ax_iou.set_ylim(0, min(iou_max * 1.25, 1.0))
+    # ---- Y轴范围统一为[0,1] ----
+    ax_loss.set_ylim(0, 1)
+    ax_iou.set_ylim(0, 1)
 
 plt.tight_layout(pad=2.5)
 

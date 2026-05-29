@@ -58,7 +58,8 @@ ADMIN_USECASES = [
 W, H = 1200, 720
 RX = 8
 STROKE_W = 1.5
-FONT = '"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif'
+MARGIN = 3  # 左右边距
+FONT = '"Times New Roman", SimSun, serif'
 
 # 根节点
 ROOT_CX, ROOT_CY = W // 2, 300
@@ -90,7 +91,7 @@ R_CASE_Y0 = ROLE_CY - ADMIN_CASES_H // 2
 
 def _rect(cx: int, cy: int, w: int, h: int, rx: int,
           fill: str, stroke: str, label: str,
-          font_size: int = 13, font_weight: str = "600",
+          font_size: int = 20, font_weight: str = "600",
           text_fill: str = "#374151") -> str:
     x, y = cx - w / 2, cy - h / 2
     return (
@@ -106,19 +107,24 @@ def build_svg() -> str:
     # 以管理员用例确定上下边界
     admin_top = R_CASE_Y0 - CASE_H // 2            # 管理员登录上边
     admin_bot = R_CASE_Y0 + (len(ADMIN_USECASES) - 1) * CASE_VGAP + CASE_H // 2  # 管理员管理下边
-    offset = admin_top - 2                            # 整体上移，留 2px 上边距
-    svg_h = admin_bot - admin_top + 4                 # 内容高度 + 上下 2px
+    offset = admin_top - MARGIN                       # 整体上移，留 MARGIN 上边距
+    svg_h = admin_bot - admin_top + MARGIN * 2         # 内容高度 + 上下 MARGIN
 
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {svg_h}" width="{W}" height="{svg_h}">']
+    # 计算内容水平边界（左右 MARGIN）
+    left = min(L_CASE_X - CASE_W // 2, L_ROLE_CX - ROLE_W // 2, ROOT_CX - ROOT_W // 2) - MARGIN
+    right = max(R_CASE_X + CASE_W // 2, R_ROLE_CX + ROLE_W // 2, ROOT_CX + ROOT_W // 2) + MARGIN
+    svg_w = right - left
+
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left} 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}">']
     parts.append(f'  <style>text {{ font-family: {FONT}; }}</style>')
-    parts.append(f'  <rect width="{W}" height="{svg_h}" fill="#ffffff"/>')
+    parts.append(f'  <rect width="{svg_w}" height="{svg_h}" fill="#ffffff"/>')
     parts.append(f'  <g transform="translate(0, {-offset})">')
 
     # ── 根节点 ─────────────────────────────────────────────────────
     parts.append('  ' + _rect(ROOT_CX, ROOT_CY, ROOT_W, ROOT_H, RX,
                                COLOR_ROOT_BG, COLOR_ROOT_S,
                                "跨模态洪水淹没范围变化检测系统",
-                               font_size=15, font_weight="700", text_fill=COLOR_ROOT_TEXT))
+                               font_size=22, font_weight="700", text_fill=COLOR_ROOT_TEXT))
 
     # 根 → 角色连线：竖直到角色水平线，再水平分叉
     parts.append(f'  <line x1="{ROOT_CX}" y1="{ROOT_CY + ROOT_H // 2}" x2="{ROOT_CX}" y2="{ROLE_CY}" stroke="{COLOR_LINE}" stroke-width="1.2"/>')
@@ -127,7 +133,7 @@ def build_svg() -> str:
     # ── 普通用户 ──────────────────────────────────────────────────
     parts.append('  ' + _rect(L_ROLE_CX, ROLE_CY, ROLE_W, ROLE_H, RX,
                                COLOR_USER_BG, COLOR_USER_S,
-                               "普通用户", font_size=14, text_fill=COLOR_USER_TEXT))
+                               "普通用户", font_size=21, text_fill=COLOR_USER_TEXT))
 
     # 用户用例向左竖直排列
     for i, label in enumerate(USER_USECASES):
@@ -143,7 +149,7 @@ def build_svg() -> str:
     # ── 系统管理员 ────────────────────────────────────────────────
     parts.append('  ' + _rect(R_ROLE_CX, ROLE_CY, ROLE_W, ROLE_H, RX,
                                COLOR_ADMIN_BG, COLOR_ADMIN_S,
-                               "系统管理员", font_size=14, text_fill=COLOR_ADMIN_TEXT))
+                               "系统管理员", font_size=21, text_fill=COLOR_ADMIN_TEXT))
 
     # 管理员用例向右竖直排列
     for i, label in enumerate(ADMIN_USECASES):

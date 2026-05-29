@@ -105,6 +105,8 @@ model/
 │                              # 路由: /health, /predict/{model}/single, /predict/{model}/batch
 ├── train.py                   # 训练脚本（YAML 配置文件驱动）
 ├── test.py                    # 测试/评估脚本（加载权重评估指标）
+├── preview.py                 # 推理预览：生成 TP/TN/FP/FN 彩色可视化图（单张或批量）
+├── make_grid.py               # 多模型对比网格图：6×6 网格对比 BIT/DSIFN/FC-EF/HAFF 预测
 ├── workflow.py                # 批量实验编排（扫描 train_config/ 下所有 YAML 顺序执行）
 ├── plot_lr.py                 # 学习率曲线绘制工具
 │
@@ -146,7 +148,9 @@ model/
 ├── data/                      # 数据集（train/val/test, 含 A/B/label 目录）
 ├── weights/                   # 历史权重存档
 ├── tensorboard/               # TensorBoard 训练日志
+├── pictures/                  # 推理预览与网格图输出目录
 ├── tmp/                       # 批量推理临时文件（自动生成与清理）
+│   └── convert_bia_to_bgm.py  # 权重 key 名 bia → bgm 转换工具
 │
 ├── pyproject.toml             # 项目配置（uv + setuptools）
 └── requirements.txt           # pip 依赖参考
@@ -212,6 +216,13 @@ optimizer: "AdamW"           # 可选: AdamW / Adam / SGD / RAdam
 | 自动版本管理 | `weights/model_1/` → `model_2/` → ... |
 | TensorBoard | 记录 loss、指标、学习率曲线、预测可视化 |
 | 实验编排 | `workflow.py` 自动遍历所有 YAML 配置顺序执行，适合对比实验 |
+
+## 可视化工具
+
+| 脚本 | 功能 | 用法示例 |
+|------|------|---------|
+| `preview.py` | 对指定数据文件夹进行推理，生成 TP/TN/FP/FN 彩色可视化图。支持单张或批量。配色：白=TN, 黑=TP, 红=FN, 绿=FP | `uv run preview.py --data_path D:/CAU/test --model_save_path weights/model_1 --name 102.png` |
+| `make_grid.py` | 多模型对比网格图：6 列（OPT、SAR、HAFF、DSIFN、FC-EF、BIT）× 6 行样本，输出学术论文级对比图。配色：白=TN, 黑=TP, 红=FN, 绿=FP | `uv run make_grid.py`（输出到 `pictures/grid_comparison.png` + `.svg`） |
 
 ## 依赖关系
 

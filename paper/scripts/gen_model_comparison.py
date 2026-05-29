@@ -11,13 +11,13 @@ OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "output
 RSVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rsvg", "rsvg-convert.exe")
 
 # ==================== 数据准备 ====================
-models = ['BIT', 'FC-EF', 'HAFF', 'DSIFN']
+models = ['BIT-BGM', 'FC-EF', 'HAFF', 'DSIFN']
 metrics = ['Acc', 'Pre', 'Recall', 'F1', 'IoU']
 data = {
-    'BIT':    [98.54, 89.70, 89.15, 89.61, 82.00],
-    'FC-EF':  [98.36, 88.40, 88.38, 88.39, 79.31],
-    'HAFF':   [97.71, 85.44, 87.56, 86.49, 79.39],
-    'DSIFN':  [97.13, 87.52, 86.59, 87.06, 78.51]
+    'BIT-BGM': [98.66, 90.87, 89.36, 90.11, 82.00],
+    'FC-EF':   [98.44, 89.43, 87.51, 88.46, 79.31],
+    'HAFF':    [98.43, 88.67, 88.35, 88.51, 79.39],
+    'DSIFN':   [98.37, 89.06, 86.88, 87.96, 78.51]
 }
 
 # 配色方案：低饱和度温暖色调，DSIFN用较深的橄榄绿以确保对比度

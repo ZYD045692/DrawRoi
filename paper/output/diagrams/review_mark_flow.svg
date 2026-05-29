@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 670" width="960" height="670">
-  <style>text { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
+  <style>text { font-family: "Times New Roman", SimSun, serif; }</style>
   <defs>
     <marker id="a-gray" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
       <path d="M0,0 L10,3.5 L0,7 Z" fill="#5a5a5a"/>
@@ -19,11 +19,11 @@
   </defs>
   <rect width="960" height="670" fill="#ffffff"/>
   <!-- 管理端泳道 -->
-  <rect x="40" y="3" width="880" height="337" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" stroke-dasharray="6,3"/>
-  <text x="56" y="25" fill="#5a5a5a" font-size="14" font-weight="600">管理端</text>
+  <rect x="40" y="3" width="880" height="337" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="56" y="25" fill="#000000" font-size="18" font-weight="600">管理端</text>
   <!-- 业务层泳道 -->
-  <rect x="40" y="380" width="880" height="287" rx="8" fill="#faf5ff" stroke="#d3adf7" stroke-width="1" stroke-dasharray="6,3"/>
-  <text x="56" y="402" fill="#722ed1" font-size="14" font-weight="600">业务层</text>
+  <rect x="40" y="380" width="880" height="287" rx="8" fill="#ffffff" stroke="#d3adf7" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="56" y="402" fill="#722ed1" font-size="18" font-weight="600">业务层</text>
 
   <!-- ================= 连线 ================= -->
   <line x1="190" y1="110" x2="230" y2="110" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-gray)"/>
@@ -32,67 +32,67 @@
   <line x1="740" y1="110" x2="780" y2="110" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-gray)"/>
   <polyline points="300,135 300,180 130,180 130,220" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-gray)"/>
   <polyline points="830,140 830,180 675,180 675,245" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-gray)"/>
-  <text x="812" y="162" fill="#5a5a5a" font-size="12">是</text>
+  <text x="812" y="162" fill="#000000" font-size="16">是</text>
   <polyline points="880,110 905,110 905,245 890,245" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-gray)"/>
-  <text x="885" y="100" fill="#5a5a5a" font-size="12">否</text>
+  <text x="885" y="100" fill="#000000" font-size="16">否</text>
   <polyline points="675,270 675,360 495,360 495,410" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a-blue)"/>
   <line x1="190" y1="245" x2="230" y2="245" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#a-gray)"/>
   <polyline points="295,270 295,360 495,360 495,410" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a-blue)"/>
-  <text x="470" y="352" fill="#2563eb" font-size="12">批量标记</text>
+  <text x="470" y="352" fill="#2563eb" font-size="14">批量标记</text>
   <line x1="495" y1="460" x2="495" y2="500" stroke="#722ed1" stroke-width="1.5" marker-end="url(#a-purple)"/>
   <line x1="495" y1="550" x2="495" y2="590" stroke="#15803d" stroke-width="1.5" marker-end="url(#a-green)"/>
   <line x1="390" y1="525" x2="310" y2="525" stroke="#722ed1" stroke-width="1.5" marker-end="url(#a-purple)"/>
   <line x1="610" y1="245" x2="570" y2="245" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a-gray)"/>
   <line x1="490" y1="220" x2="490" y2="155" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a-gray)"/>
-  <text x="500" y="190" fill="#5a5a5a" font-size="11">取消标记</text>
+  <text x="500" y="190" fill="#000000" font-size="15">取消标记</text>
 
   <!-- ================= 节点 ================= -->
   <rect x="70" y="85" width="120" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5"/>
-  <text x="130.0" y="114.0" text-anchor="middle" fill="#111827" font-size="13">管理员登录</text>
+  <text x="130.0" y="114.0" text-anchor="middle" fill="#000000" font-size="17">管理员登录</text>
   <rect x="230" y="85" width="140" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5"/>
-  <text x="300.0" y="114.0" text-anchor="middle" fill="#111827" font-size="13">进入任务详情页</text>
+  <text x="300.0" y="114.0" text-anchor="middle" fill="#000000" font-size="17">进入任务详情页</text>
   <rect x="410" y="65" width="160" height="90" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="490.0" y="90" text-anchor="middle" fill="#111827" font-size="13" font-weight="600">审核检测结果</text>
-  <text x="490.0" y="110" text-anchor="middle" fill="#4b5563" font-size="11">灾前影像  灾后影像</text>
-  <text x="490.0" y="128" text-anchor="middle" fill="#4b5563" font-size="11">变化掩码  热力图</text>
+  <text x="490.0" y="90" text-anchor="middle" fill="#000000" font-size="17" font-weight="600">审核检测结果</text>
+  <text x="490.0" y="110" text-anchor="middle" fill="#000000" font-size="15">灾前影像  灾后影像</text>
+  <text x="490.0" y="128" text-anchor="middle" fill="#000000" font-size="15">变化掩码  热力图</text>
   <rect x="610" y="85" width="130" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5"/>
-  <text x="675.0" y="114.0" text-anchor="middle" fill="#111827" font-size="13">逐条比对影像</text>
+  <text x="675.0" y="114.0" text-anchor="middle" fill="#000000" font-size="17">逐条比对影像</text>
   <polygon points="830,80 880,110 830,140 780,110" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="830" y="114" text-anchor="middle" fill="#111827" font-size="13">是否有误</text>
+  <text x="830" y="114" text-anchor="middle" fill="#000000" font-size="17">是否有误</text>
   <rect x="70" y="220" width="120" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5"/>
-  <text x="130.0" y="249.0" text-anchor="middle" fill="#111827" font-size="13">批量勾选任务</text>
+  <text x="130.0" y="249.0" text-anchor="middle" fill="#000000" font-size="17">批量勾选任务</text>
   <rect x="230" y="220" width="130" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5"/>
-  <text x="295.0" y="249.0" text-anchor="middle" fill="#111827" font-size="13">批量标记操作</text>
+  <text x="295.0" y="249.0" text-anchor="middle" fill="#000000" font-size="17">批量标记操作</text>
   <rect x="410" y="220" width="160" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="490.0" y="249.0" text-anchor="middle" fill="#111827" font-size="13">可再次取消标记</text>
+  <text x="490.0" y="249.0" text-anchor="middle" fill="#000000" font-size="17">可再次取消标记</text>
   <rect x="610" y="220" width="130" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5"/>
-  <text x="675.0" y="249.0" text-anchor="middle" fill="#111827" font-size="13">点击标记开关</text>
+  <text x="675.0" y="249.0" text-anchor="middle" fill="#000000" font-size="17">点击标记开关</text>
   <rect x="780" y="220" width="110" height="50" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="835.0" y="249.0" text-anchor="middle" fill="#111827" font-size="13">上一条/下一条</text>
+  <text x="835.0" y="249.0" text-anchor="middle" fill="#000000" font-size="17">上一条/下一条</text>
   <rect x="410" y="410" width="170" height="50" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="495.0" y="439.0" text-anchor="middle" fill="#111827" font-size="13">POST /admin/mark</text>
+  <text x="495.0" y="439.0" text-anchor="middle" fill="#000000" font-size="17">POST /admin/mark</text>
   <rect x="390" y="500" width="210" height="50" rx="8" fill="#ffffff" stroke="#722ed1" stroke-width="1.5"/>
-  <text x="495.0" y="529.0" text-anchor="middle" fill="#111827" font-size="13" font-weight="600">持久化标记记录</text>
+  <text x="495.0" y="529.0" text-anchor="middle" fill="#000000" font-size="17" font-weight="600">持久化标记记录</text>
   <rect x="100" y="500" width="210" height="60" rx="8" fill="#ffffff" stroke="#722ed1" stroke-width="1.5"/>
-  <text x="205.0" y="526" text-anchor="middle" fill="#111827" font-size="13" font-weight="600">标记管理页面</text>
-  <text x="205.0" y="546" text-anchor="middle" fill="#4b5563" font-size="11">查看 / 搜索 / 导出</text>
+  <text x="205.0" y="526" text-anchor="middle" fill="#000000" font-size="17" font-weight="600">标记管理页面</text>
+  <text x="205.0" y="546" text-anchor="middle" fill="#000000" font-size="15">查看 / 搜索 / 导出</text>
   <rect x="410" y="590" width="170" height="55" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-  <text x="495.0" y="618" text-anchor="middle" fill="#111827" font-size="13" font-weight="600">task_detail_mark</text>
-  <text x="495.0" y="638" text-anchor="middle" fill="#4b5563" font-size="11">标记记录表</text>
+  <text x="495.0" y="618" text-anchor="middle" fill="#000000" font-size="17" font-weight="600">task_detail_mark</text>
+  <text x="495.0" y="638" text-anchor="middle" fill="#000000" font-size="15">标记记录表</text>
 
   <!-- ================= 图例 ================= -->
   <g transform="translate(730,490)">
     <rect x="0" y="0" width="180" height="147" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
-    <text x="12" y="20" fill="#374151" font-size="13" font-weight="600">图例</text>
+    <text x="12" y="20" fill="#000000" font-size="17" font-weight="600">图例</text>
     <rect x="12" y="32" width="24" height="14" rx="3" fill="#ffffff" stroke="#5a5a5a" stroke-width="1.2"/>
-    <text x="44" y="44" fill="#6b7280" font-size="12">管理端操作</text>
+    <text x="44" y="44" fill="#000000" font-size="16">管理端操作</text>
     <rect x="12" y="54" width="24" height="14" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
-    <text x="44" y="66" fill="#6b7280" font-size="12">前端接口</text>
+    <text x="44" y="66" fill="#000000" font-size="16">前端接口</text>
     <rect x="12" y="76" width="24" height="14" rx="3" fill="#ffffff" stroke="#722ed1" stroke-width="1.2"/>
-    <text x="44" y="88" fill="#6b7280" font-size="12">业务层处理</text>
+    <text x="44" y="88" fill="#000000" font-size="16">业务层处理</text>
     <rect x="12" y="98" width="24" height="14" rx="3" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
-    <text x="44" y="110" fill="#6b7280" font-size="12">数据存储</text>
+    <text x="44" y="110" fill="#000000" font-size="16">数据存储</text>
     <rect x="12" y="120" width="24" height="14" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
-    <text x="44" y="132" fill="#6b7280" font-size="12">判断分支</text>
+    <text x="44" y="132" fill="#000000" font-size="16">判断分支</text>
   </g>
 </svg>

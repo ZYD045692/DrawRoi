@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 599" width="960" height="599">
+  <style>
+    text {
+      font-family: "Times New Roman", SimSun, serif;
+    }
+  </style>
+  <defs>
+    <marker id="a-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#3b82f6" />
+    </marker>
+    <marker id="a-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#64748b" />
+    </marker>
+    <marker id="a-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#059669" />
+    </marker>
+    <marker id="a-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="599" fill="#ffffff" />
+
+  <g transform="translate(0, -28)">
+  <rect x="50" y="30" width="860" height="130" rx="6" fill="none" stroke="#bfdbfe" stroke-width="1.5" stroke-dasharray="6,3" />
+  <text x="66" y="52" fill="#2563eb" font-size="22" font-weight="600">表现层</text>
+
+  <rect x="50" y="185" width="860" height="130" rx="6" fill="none" stroke="#ddd6fe" stroke-width="1.5" stroke-dasharray="6,3" />
+  <text x="66" y="207" fill="#7c3aed" font-size="22" font-weight="600">业务层</text>
+
+  <rect x="50" y="340" width="860" height="130" rx="6" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="6,3" />
+  <text x="66" y="362" fill="#059669" font-size="22" font-weight="600">数据层</text>
+
+  <rect x="50" y="495" width="860" height="130" rx="6" fill="none" stroke="#fed7aa" stroke-width="1.5" stroke-dasharray="6,3" />
+  <text x="66" y="517" fill="#d97706" font-size="22" font-weight="600">模型服务层</text>
+
+  <!-- ================= 节点 ================= -->
+  <rect x="100" y="60" width="280" height="70" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="240" y="97" text-anchor="middle" fill="#111827" font-size="23" font-weight="600">用户端（Vue）</text>
+
+  <rect x="520" y="60" width="280" height="70" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="660" y="97" text-anchor="middle" fill="#111827" font-size="23" font-weight="600">管理员端（Vue）</text>
+
+  <rect x="230" y="213" width="500" height="75" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" />
+  <text x="480" y="252" text-anchor="middle" fill="#111827" font-size="23" font-weight="600">后端服务（Spring Boot）</text>
+
+  <g transform="translate(370, 368)">
+    <rect x="0" y="4" width="220" height="64" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+    <path d="M28 4 A82 13 0 0 1 192 4" fill="none" stroke="#34d399" stroke-width="1.5" />
+    <ellipse cx="110" cy="22" rx="82" ry="13" fill="none" stroke="#34d399" stroke-width="1.5" opacity="0.4" />
+    <ellipse cx="110" cy="42" rx="82" ry="13" fill="none" stroke="#34d399" stroke-width="1.5" opacity="0.4" />
+    <text x="110" y="38" text-anchor="middle" fill="#111827" font-size="23" font-weight="600">数据库（MySQL）</text>
+    <ellipse cx="110" cy="68" rx="82" ry="13" fill="#ecfdf5" stroke="none" />
+    <ellipse cx="110" cy="68" rx="82" ry="13" fill="none" stroke="#34d399" stroke-width="1.5" />
+  </g>
+
+  <rect x="300" y="523" width="360" height="75" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" />
+  <text x="480" y="566" text-anchor="middle" fill="#111827" font-size="23" font-weight="600">推理服务（Flask + PyTorch）</text>
+
+  <!-- ================= 连接线 ================= -->
+  <line x1="240" y1="130" x2="240" y2="213" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#a-blue)" />
+  <line x1="660" y1="130" x2="660" y2="213" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#a-blue)" />
+  <line x1="340" y1="213" x2="340" y2="130" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#a-purple)" />
+
+  <rect x="205" y="163" width="78" height="20" rx="4" fill="none" />
+  <text x="244" y="177" text-anchor="middle" fill="#3b82f6" font-size="20">RESTful API</text>
+
+  <rect x="325" y="163" width="68" height="20" rx="4" fill="none" />
+  <text x="359" y="177" text-anchor="middle" fill="#64748b" font-size="20">WebSocket</text>
+
+  <rect x="625" y="163" width="78" height="20" rx="4" fill="none" />
+  <text x="664" y="177" text-anchor="middle" fill="#3b82f6" font-size="20">RESTful API</text>
+
+  <line x1="480" y1="290" x2="480" y2="365" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+  <rect x="485" y="318" width="48" height="20" rx="4" fill="none" />
+  <text x="509" y="332" text-anchor="middle" fill="#059669" font-size="20">JPA</text>
+
+  <line x1="630" y1="290" x2="630" y2="523" stroke="#d97706" stroke-width="1.8" marker-end="url(#a-orange)" />
+  <rect x="635" y="390" width="40" height="20" rx="4" fill="none" />
+  <text x="655" y="404" text-anchor="middle" fill="#d97706" font-size="20">HTTP</text>
+
+  <!-- ================= 图例 ================= -->
+  <g transform="translate(740,274)">
+    <rect x="0" y="0" width="160" height="108" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="12" y="20" fill="#374151" font-size="18" font-weight="600">图例</text>
+
+    <line x1="12" y1="44" x2="42" y2="44" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#a-blue)" />
+    <text x="50" y="48" fill="#6b7280" font-size="15">REST API 请求</text>
+
+    <line x1="12" y1="60" x2="42" y2="60" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#a-purple)" />
+    <text x="50" y="64" fill="#6b7280" font-size="15">WebSocket 推送</text>
+
+    <line x1="12" y1="76" x2="42" y2="76" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <text x="50" y="80" fill="#6b7280" font-size="15">JPA 数据访问</text>
+
+    <line x1="12" y1="92" x2="42" y2="92" stroke="#d97706" stroke-width="1.8" marker-end="url(#a-orange)" />
+    <text x="50" y="96" fill="#6b7280" font-size="15">HTTP 模型调用</text>
+  </g>
+  </g>
+</svg>

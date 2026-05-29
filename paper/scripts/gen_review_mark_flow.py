@@ -19,11 +19,10 @@ BLUE = "#2563eb"
 PURPLE = "#722ed1"
 GREEN = "#15803d"
 ORANGE = "#d97706"
-TEXT = "#111827"
-SUB_TEXT = "#4b5563"
+TEXT = "#000000"
+SUB_TEXT = "#000000"
 
-FONT = ('"Helvetica Neue", Helvetica, Arial, '
-        '"PingFang SC", "Microsoft YaHei", sans-serif')
+FONT = '"Times New Roman", SimSun, serif'
 
 W, H = 960, 670
 
@@ -52,16 +51,16 @@ def _mk() -> list[str]:
     # ── 泳道背景 ──
     p.append('  <!-- 管理端泳道 -->')
     p.append(f'  <rect x="40" y="3" width="880" height="337" rx="8" '
-             f'fill="#f9fafb" stroke="#d1d5db" stroke-width="1" '
+             f'fill="{WHITE}" stroke="#d1d5db" stroke-width="1" '
              f'stroke-dasharray="6,3"/>')
-    p.append(f'  <text x="56" y="25" fill="{GRAY}" font-size="14" '
+    p.append(f'  <text x="56" y="25" fill="#000000" font-size="18" '
              f'font-weight="600">管理端</text>')
 
     p.append('  <!-- 业务层泳道 -->')
     p.append(f'  <rect x="40" y="380" width="880" height="287" rx="8" '
-             f'fill="#faf5ff" stroke="#d3adf7" stroke-width="1" '
+             f'fill="{WHITE}" stroke="#d3adf7" stroke-width="1" '
              f'stroke-dasharray="6,3"/>')
-    p.append(f'  <text x="56" y="402" fill="{PURPLE}" font-size="14" '
+    p.append(f'  <text x="56" y="402" fill="{PURPLE}" font-size="18" '
              f'font-weight="600">业务层</text>')
 
     # ── 连线 ──
@@ -81,7 +80,7 @@ def _mk() -> list[str]:
                  f'stroke="{color}" stroke-width="1.5"{da} '
                  f'marker-end="url(#{marker})"/>')
 
-    def text(x, y, content, color=GRAY, size=12):
+    def text(x, y, content, color="#000000", size=16):
         p.append(f'  <text x="{x}" y="{y}" fill="{color}" '
                  f'font-size="{size}">{content}</text>')
 
@@ -108,7 +107,7 @@ def _mk() -> list[str]:
     line(190, 245, 230, 245)                                      # 勾选 → 操作
     poly([(295, 270), (295, 360), (495, 360), (495, 410)],
          color=BLUE, marker="a-blue")
-    text(470, 352, "批量标记", BLUE, 12)
+    text(470, 352, "批量标记", BLUE, 14)
 
     # ── 业务层内部 ──
     line(495, 460, 495, 500, color=PURPLE, marker="a-purple")    # POST → 持久化
@@ -118,7 +117,7 @@ def _mk() -> list[str]:
     # ── 取消标记循环（虚线）──
     line(610, 245, 570, 245, dash=True)                           # 点击开关 → 可再次取消
     line(490, 220, 490, 155, dash=True)                           # 可再次取消 → 审核检测
-    text(500, 190, "取消标记", size=11)
+    text(500, 190, "取消标记", size=15)
 
     # ── 节点 ──
     p.append('')
@@ -133,12 +132,12 @@ def _mk() -> list[str]:
                  f'{da}/>')
         ty = text_y if text_y is not None else y + h / 2 + 4
         p.append(f'  <text x="{x + w / 2}" y="{ty}" text-anchor="middle" '
-                 f'fill="{TEXT}" font-size="13"{fw}>{text}</text>')
+                 f'fill="{TEXT}" font-size="17"{fw}>{text}</text>')
         if sub:
             for i, s in enumerate(sub):
                 p.append(f'  <text x="{x + w / 2}" y="{ty + 20 + i * 18}" '
                          f'text-anchor="middle" fill="{SUB_TEXT}" '
-                         f'font-size="11">{s}</text>')
+                         f'font-size="15">{s}</text>')
 
     # 管理端 — Row 1
     rect_node(70, 85, 120, 50, GRAY, "管理员登录")
@@ -151,7 +150,7 @@ def _mk() -> list[str]:
     p.append(f'  <polygon points="830,80 880,110 830,140 780,110" '
              f'fill="{WHITE}" stroke="{ORANGE}" stroke-width="1.5"/>')
     p.append(f'  <text x="830" y="114" text-anchor="middle" '
-             f'fill="{TEXT}" font-size="13">是否有误</text>')
+             f'fill="{TEXT}" font-size="17">是否有误</text>')
 
     # 管理端 — Row 2
     rect_node(70, 220, 120, 50, GRAY, "批量勾选任务")
@@ -174,7 +173,7 @@ def _mk() -> list[str]:
     p.append('  <g transform="translate(730,490)">')
     p.append(f'    <rect x="0" y="0" width="180" height="147" rx="6" '
              f'fill="{WHITE}" stroke="#d1d5db" stroke-width="1"/>')
-    p.append('    <text x="12" y="20" fill="#374151" font-size="13" '
+    p.append('    <text x="12" y="20" fill="#000000" font-size="17" '
              'font-weight="600">图例</text>')
     legend_items = [
         (GRAY, "管理端操作"),
@@ -187,8 +186,8 @@ def _mk() -> list[str]:
         yy = 32 + i * 22
         p.append(f'    <rect x="12" y="{yy}" width="24" height="14" rx="3" '
                  f'fill="{WHITE}" stroke="{c}" stroke-width="1.2"/>')
-        p.append(f'    <text x="44" y="{yy + 12}" fill="#6b7280" '
-                 f'font-size="12">{t}</text>')
+        p.append(f'    <text x="44" y="{yy + 12}" fill="#000000" '
+                 f'font-size="16">{t}</text>')
     p.append('  </g>')
 
     p.append('</svg>')

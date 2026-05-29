@@ -30,7 +30,8 @@
       "Bash(python scripts/gen_data_preprocessing.py)",
       "PowerShell(\\(Get-Content \"d:\\\\Desktop\\\\drawRoi\\\\renderer\\\\src\\\\i18n\\\\en.json\"\\) -replace '\"zipping\": \"ZIPPING...\"', '\"zipping\": \"ZIPPING...\",\\\\n        \"newTask\": \"New Task\"' | Set-Content \"d:\\\\Desktop\\\\drawRoi\\\\renderer\\\\src\\\\i18n\\\\en.json\")",
       "Bash(sed -i 's|path: '\"'\"'/edit'\"'\"'|path: '\"'\"'/detect'\"'\"'|' renderer/src/router/index.ts)",
-      "Bash(sed -i 's|path: '\"'\"'/batch-edit'\"'\"'|path: '\"'\"'/batch-detect'\"'\"'|' renderer/src/router/index.ts)"
+      "Bash(sed -i 's|path: '\"'\"'/batch-edit'\"'\"'|path: '\"'\"'/batch-detect'\"'\"'|' renderer/src/router/index.ts)",
+      "PowerShell(Set-Location D:\\\\Desktop\\\\drawRoi\\\\model; $names = @\\('12013.png','18005.png','17808.png','340.png','11902.png','12879.png','17238.png','104.png','13041.png','17503.png','11975.png','108.png'\\); foreach \\($n in $names\\) { uv run preview.py --data_path D:\\\\Desktop\\\\CAU\\\\test --model_save_path weights\\\\model_1 --name $n })"
     ]
   }
 }

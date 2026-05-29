@@ -11,7 +11,7 @@ STROKE = "#374151"
 FILL   = "#ffffff"
 TEXT   = "#1f2937"
 FLOW   = "#374151"
-FONT   = '"SimHei", "Microsoft YaHei", sans-serif'
+FONT   = '"Times New Roman", SimSun, serif'
 
 X  = 310         # unified left edge
 W  = 180         # unified width (rect / para / predefined)
@@ -20,8 +20,8 @@ DH = 70          # diamond height
 SKEW = 15
 SIDE = 8
 CX = 400
-FS = 14
-LS = 13
+FS = 17
+LS = 16
 
 W_CANVAS, H_CANVAS = 800, 956
 

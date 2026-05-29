@@ -23,7 +23,8 @@
       "Bash(paper/rsvg/rsvg-convert.exe paper/output/diagrams/inference_pipeline.svg -o paper/output/diagrams/inference_pipeline.png)",
       "Bash(python paper/scripts/gen_review_mark_flow.py)",
       "Bash(paper/rsvg/rsvg-convert.exe paper/output/diagrams/review_mark_flow.svg -o paper/output/diagrams/review_mark_flow.png)",
-      "Bash(python paper/scripts/gen_inference_pipeline.py)"
+      "Bash(python paper/scripts/gen_inference_pipeline.py)",
+      "Bash(python make_grid.py)"
     ]
   }
 }

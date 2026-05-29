@@ -1,0 +1,32 @@
+device: cuda 
+model_save_dir: weights 
+tensorboard_dir: tensorboard 
+early_stop: 20 
+random_seed: 42 
+batch_size: 48 
+val_batch_size: 48 
+epochs: 250 
+learning_rate: 0.001 
+l2_weight_decay: 0.05 
+model: BGM_BIT 
+model_save_path: weights\model_14 
+optimizer: AdamW 
+scheduler: None 
+scheduler_eta_min: None 
+scheduler_T_max: None 
+scheduler_T_0: None 
+scheduler_T_mult: 2 
+scheduler_gamma: 0.5 
+scheduler_step_size: 10 
+scheduler_patience: 3 
+scheduler_min_lr: None 
+scheduler_power: 0.9 
+scheduler_total_steps: None 
+data: F:/data 
+Train Loss: 0.0321
+Train IoU: 0.8953
+Val Loss: 0.0755
+Val IoU: 0.8170
+Test Loss: 0.0764
+Test IoU: 0.8114
+

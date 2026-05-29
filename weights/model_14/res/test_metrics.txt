@@ -1,0 +1,7 @@
+Test Evaluation Metrics
+========================
+Acc（%）: 98.66
+Precision（%）: 90.87
+Recall（%）: 89.36
+F1（%）: 90.11
+IoU（%）: 82.00

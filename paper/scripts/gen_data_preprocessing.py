@@ -81,7 +81,7 @@ def build_figure():
 
             # column header on first row
             if row == 0:
-                ax.set_title(aug_name, fontsize=36, fontweight="bold",
+                ax.set_title(aug_name, fontsize=36, fontfamily="SimSun",
                              color=C_TEXT, pad=8)
 
         # no row labels

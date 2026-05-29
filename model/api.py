@@ -91,11 +91,11 @@ def get_model(model_name):
     else:
         img_size = tuple(img_size)
 
-    print(f"[INFO] 加载模型: {model_name}  image_size={img_size}")
+    print(f"[INFO] 加载模型: {config.get('model', model_name)}  image_size={img_size}")
     print(f"[INFO] 权重: {weight_path}")
     print(f"[INFO] 设备: {DEVICE}")
 
-    model = ModelFactory.prepare_model(model_name)
+    model = ModelFactory.prepare_model(config.get('model', model_name))
     model.load_state_dict(torch.load(weight_path, map_location=DEVICE))
     model.to(DEVICE)
     model.eval()

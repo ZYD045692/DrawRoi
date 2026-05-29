@@ -1,0 +1,165 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 定义阴影效果，增加立体感 -->
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/>
+        </filter>
+        <filter id="shadow-heavy" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1a202c" flood-opacity="0.15"/>
+        </filter>
+        
+        <!-- 箭头定义 -->
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#4A5568"/>
+        </marker>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3182CE"/>
+        </marker>
+    </defs>
+
+    <!-- 背景色 -->
+    <rect width="100%" height="100%" fill="#F7FAFC" />
+
+    <!-- 标题 -->
+    <text x="640" y="60" font-family="sans-serif" font-weight="bold" font-size="28" text-anchor="middle" fill="#2D3748" letter-spacing="1">Dual-Stream Feature Attention Module</text>
+
+    <!-- ======================= 输入层 ======================= -->
+    <!-- 顶部输入 -->
+    <g filter="url(#shadow)">
+        <rect x="30" y="120" width="170" height="150" rx="8" fill="#EDF2F7" stroke="#CBD5E0" stroke-width="2"/>
+        <text x="115" y="200" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#4A5568">Input Tensor</text>
+        <text x="115" y="225" font-family="sans-serif" font-weight="600" font-size="14" text-anchor="middle" fill="#A0AEC0">[B, C, H, W]</text>
+    </g>
+
+    <!-- 底部输入 -->
+    <g filter="url(#shadow)">
+        <rect x="30" y="440" width="170" height="150" rx="8" fill="#EDF2F7" stroke="#CBD5E0" stroke-width="2"/>
+        <text x="115" y="520" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#4A5568">Input Tensor</text>
+        <text x="115" y="545" font-family="sans-serif" font-weight="600" font-size="14" text-anchor="middle" fill="#A0AEC0">[B, C, H, W]</text>
+    </g>
+
+    <!-- ======================= 分支处理 (AvgPool + Sigmoid) ======================= -->
+    <!-- 顶部分支 -->
+    <g filter="url(#shadow)">
+        <rect x="340" y="125" width="90" height="140" rx="6" fill="#E2E8F0" stroke="#3182CE" stroke-width="2"/>
+        <text x="385" y="180" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Avg</text>
+        <text x="385" y="205" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Pool</text>
+        <text x="385" y="230" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">2d</text>
+    </g>
+    <g filter="url(#shadow)">
+        <rect x="440" y="125" width="90" height="140" rx="6" fill="#E2E8F0" stroke="#ED8936" stroke-width="2"/>
+        <text x="485" y="205" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Sigmoid</text>
+    </g>
+
+    <!-- 底部分支 -->
+    <g filter="url(#shadow)">
+        <rect x="340" y="445" width="90" height="140" rx="6" fill="#E2E8F0" stroke="#3182CE" stroke-width="2"/>
+        <text x="385" y="500" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Avg</text>
+        <text x="385" y="525" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Pool</text>
+        <text x="385" y="550" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">2d</text>
+    </g>
+    <g filter="url(#shadow)">
+        <rect x="440" y="445" width="90" height="140" rx="6" fill="#E2E8F0" stroke="#ED8936" stroke-width="2"/>
+        <text x="485" y="525" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Sigmoid</text>
+    </g>
+
+    <!-- ======================= 中间操作符 (Gamma, Element-wise Multiply, Add) ======================= -->
+    <!-- Gamma 节点 -->
+    <g filter="url(#shadow-heavy)">
+        <circle cx="585" cy="365" r="40" fill="#3182CE" />
+        <text x="585" y="376" font-family="Times New Roman, serif" font-weight="bold" font-size="30" text-anchor="middle" fill="#FFFFFF">γ</text>
+    </g>
+    <text x="585" y="425" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">(Learnable Parameter)</text>
+
+    <!-- Element-wise Multiply (⊙) 顶部 -->
+    <g filter="url(#shadow-heavy)">
+        <circle cx="585" cy="235" r="32" fill="#ED8936" />
+        <text x="585" y="245" font-family="Times New Roman, serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#FFFFFF">⊙</text>
+    </g>
+    <text x="585" y="285" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Element-wise</text>
+    <text x="585" y="300" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Multiplication</text>
+
+    <!-- Element-wise Multiply (⊙) 底部 -->
+    <g filter="url(#shadow-heavy)">
+        <circle cx="585" cy="475" r="32" fill="#ED8936" />
+        <text x="585" y="485" font-family="Times New Roman, serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#FFFFFF">⊙</text>
+    </g>
+    <text x="585" y="525" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Element-wise</text>
+    <text x="585" y="540" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Multiplication</text>
+
+    <!-- Element-wise Add (⊕) 顶部 -->
+    <g filter="url(#shadow-heavy)">
+        <circle cx="585" cy="595" r="32" fill="#38A169" />
+        <text x="585" y="605" font-family="Times New Roman, serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#FFFFFF">⊕</text>
+    </g>
+    <text x="585" y="645" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Element-wise</text>
+    <text x="585" y="660" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Addition</text>
+
+    <!-- Element-wise Add (⊕) 底部 -->
+    <g filter="url(#shadow-heavy)">
+        <circle cx="585" cy="445" r="32" fill="#38A169" />
+        <text x="585" y="455" font-family="Times New Roman, serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#FFFFFF">⊕</text>
+    </g>
+    <text x="585" y="495" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Element-wise</text>
+    <text x="585" y="510" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#718096">Addition</text>
+
+    <!-- ======================= 输出处理 (Conv2d + BatchNorm) ======================= -->
+    <!-- 顶部输出 -->
+    <g filter="url(#shadow)">
+        <rect x="890" y="115" width="110" height="160" rx="6" fill="#E2E8F0" stroke="#805AD5" stroke-width="2"/>
+        <text x="945" y="160" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Conv2d</text>
+        <text x="945" y="185" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">+</text>
+        <text x="945" y="210" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Batch</text>
+        <text x="945" y="235" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Norm</text>
+        <text x="945" y="260" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#A0AEC0">2d</text>
+    </g>
+    <g filter="url(#shadow)">
+        <rect x="1080" y="115" width="140" height="160" rx="8" fill="#EDF2F7" stroke="#CBD5E0" stroke-width="2"/>
+        <text x="1150" y="180" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#4A5568">Output</text>
+        <text x="1150" y="205" font-family="sans-serif" font-weight="600" font-size="14" text-anchor="middle" fill="#A0AEC0">[B', C', H', W']</text>
+    </g>
+
+    <!-- 底部输出 -->
+    <g filter="url(#shadow)">
+        <rect x="890" y="435" width="110" height="160" rx="6" fill="#E2E8F0" stroke="#805AD5" stroke-width="2"/>
+        <text x="945" y="480" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Conv2d</text>
+        <text x="945" y="505" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">+</text>
+        <text x="945" y="530" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Batch</text>
+        <text x="945" y="555" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#2D3748">Norm</text>
+        <text x="945" y="580" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#A0AEC0">2d</text>
+    </g>
+    <g filter="url(#shadow)">
+        <rect x="1080" y="435" width="140" height="160" rx="8" fill="#EDF2F7" stroke="#CBD5E0" stroke-width="2"/>
+        <text x="1150" y="500" font-family="sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#4A5568">Output</text>
+        <text x="1150" y="525" font-family="sans-serif" font-weight="600" font-size="14" text-anchor="middle" fill="#A0AEC0">[B', C', H', W']</text>
+    </g>
+
+    <!-- ======================= 连线 (主要逻辑流) ======================= -->
+    <!-- 顶部分支流 -->
+    <path d="M 200 195 L 330 195" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 530 195 L 553 195" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 617 235 L 653 235 L 660 235" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 660 235 L 660 580 L 880 580" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Gamma 连线 -->
+    <path d="M 585 325 L 585 267" fill="none" stroke="#3182CE" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <path d="M 585 405 L 585 443" fill="none" stroke="#3182CE" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <!-- 连接 Add 节点 -->
+    <path d="M 617 595 L 660 595" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 660 595 L 880 595" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- 底部分支流 -->
+    <path d="M 200 515 L 330 515" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 530 515 L 553 515" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 617 475 L 660 475" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 660 475 L 660 445 L 880 445" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 输出连线 -->
+    <path d="M 1000 195 L 1070 195" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 1000 515 L 1070 515" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- ======================= 图例与注释 (增加学术气息) ======================= -->
+    <!-- 添加一些注释虚线 -->
+    <!-- 残差连线的表示可以新增 -->
+</svg>

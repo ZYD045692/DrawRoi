@@ -1,0 +1,15 @@
+# 训练配置文件
+model: "FC_EF"
+device: "cuda"
+model_save_dir: "weights"
+tensorboard_dir: "tensorboard"
+data: "F:/data"
+early_stop: 20
+random_seed: 42
+batch_size: 96
+val_batch_size: 96
+epochs: 250
+learning_rate: 0.001
+l2_weight_decay: 0.05
+scheduler: null
+optimizer: "AdamW"

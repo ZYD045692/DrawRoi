@@ -32,12 +32,18 @@ Thumbs.db
 *.zip
 !renderer/public/data.zip
 !dist/**/data.zip
-data/             # 训练数据集（CAU-FLOOD 等）
+# data/ 是网站示例数据（data.zip）的演示数据，保留跟踪，不忽略
 model/data/           # 模型训练/验证数据
 backend/drawroi/data/
 
 # --- model weights (too large for git, exceeds GitHub 100 MB limit) ---
 model/weights/
+weights/
+model/predict_weights/
+model/pictures/
+model/tensorboard/
+*.pt
+*.pt.backup
 
 # --- temp ---
 tmp/
@@ -46,6 +52,13 @@ backend/drawroi/uploads/
 
 # --- Claude worktrees ---
 .claude/worktrees/
+
+# --- 毕业论文 / 答辩材料（不进代码仓库）---
+1_doc/
+
+# --- Office 临时文件 / 锁文件 ---
+~$*
+~WRL*.tmp
 
 # --- env ---
 .env

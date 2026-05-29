@@ -8,10 +8,10 @@ Parallelogram height increased to 60 px for visual balance.
 
 import os
 
-STROKE = "#374151"
+STROKE = "#000000"
 FILL   = "#ffffff"
-TEXT   = "#1f2937"
-FLOW   = "#374151"
+TEXT   = "#000000"
+FLOW   = "#000000"
 FONT   = '"SimHei", "Microsoft YaHei", sans-serif'
 
 X  = 310         # unified left edge
@@ -22,8 +22,8 @@ DH = 70          # diamond height
 SKEW = 15
 SIDE = 8
 CX = 400
-FS = 14
-LS = 13
+FS = 16
+LS = 15
 
 W_CANVAS, H_CANVAS = 800, 1146
 
@@ -37,7 +37,7 @@ def build_svg() -> str:
     a('  <defs>')
     a('    <marker id="arrow" viewBox="0 0 10 7" refX="9" refY="3.5" '
       'markerWidth="10" markerHeight="7" orient="auto">')
-    a('      <path d="M0,0 L10,3.5 L0,7 Z" fill="#374151"/>')
+    a('      <path d="M0,0 L10,3.5 L0,7 Z" fill="#000000"/>')
     a('    </marker>')
     a('  </defs>')
     a(f'  <rect width="{W_CANVAS}" height="{H_CANVAS}" fill="#ffffff"/>')

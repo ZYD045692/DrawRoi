@@ -19,14 +19,14 @@ OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "diagrams")
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "deploy_topology.svg")
 
 # ── Style constants ──────────────────────────────────────────────────────────
-FONT = '"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif'
+FONT = '"Times New Roman", SimSun, serif'
 BG = "#ffffff"
 SW = 1.5          # stroke-width
 RX = 8            # border radius
-TEXT_PRI = "#111827"
-TEXT_SEC = "#6b7280"
-LABEL_SIZE = 14
-SUBLABEL_SIZE = 12
+TEXT_PRI = "#000000"
+TEXT_SEC = "#000000"
+LABEL_SIZE = 20
+SUBLABEL_SIZE = 20
 
 # Color palette
 BLUE = "#3b82f6"      # 用户/前端
@@ -182,18 +182,18 @@ def _polyline_arrow(points, color_key="neutral", label="", dash=None):
         )
         lines.append(
             f'  <text x="{mx}" y="{my + 2}" text-anchor="middle" '
-            f'font-size="12px" font-weight="600" fill="{TEXT_SEC}">{label}</text>'
+            f'font-size="20px" font-weight="600" fill="{TEXT_SEC}">{label}</text>'
         )
     return lines
 
 
-def _container_box(x, y, w, h, label, stroke=GRAY):
+def _container_box(x, y, w, h, label, stroke=GRAY, label_color=None):
     """Dashed container box with label."""
     lines = [
         f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
-        f'fill="#f9fafb" stroke="{stroke}" stroke-width="1.5" stroke-dasharray="6 4"/>',
-        f'  <text x="{x + 12}" y="{y + 20}" font-size="13px" font-weight="700" '
-        f'fill="{stroke}">{label}</text>',
+        f'fill="#ffffff" stroke="{stroke}" stroke-width="1.5" stroke-dasharray="6 4"/>',
+        f'  <text x="{x + 12}" y="{y + 20}" font-size="20px" font-weight="700" '
+        f'fill="{label_color or TEXT_PRI}">{label}</text>',
     ]
     return lines
 
@@ -205,7 +205,7 @@ def _legend(x, y, items):
     lines = [
         f'  <rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="6" '
         f'fill="{BG}" stroke="#d1d5db" stroke-width="1"/>',
-        f'  <text x="{x + 12}" y="{y + 18}" font-size="13px" font-weight="600" '
+        f'  <text x="{x + 12}" y="{y + 18}" font-size="20px" font-weight="600" '
         f'fill="{TEXT_PRI}">图例</text>',
     ]
     for i, (ck, lbl) in enumerate(items):
@@ -217,7 +217,7 @@ def _legend(x, y, items):
             f'stroke="{color}" stroke-width="2" marker-end="url(#{mid})"/>'
         )
         lines.append(
-            f'  <text x="{x + 44}" y="{ly + 4}" font-size="12px" font-weight="500" '
+            f'  <text x="{x + 44}" y="{ly + 4}" font-size="20px" font-weight="500" '
             f'fill="{TEXT_SEC}">{lbl}</text>'
         )
     return lines
@@ -229,7 +229,7 @@ def gen_deploy_topology():
     lines = _svg_start()
 
     # ── Internet cloud ──
-    cloud_cx, cloud_cy = 305, 48
+    cloud_cx, cloud_cy = 310, 48
     lines += _cloud(cloud_cx, cloud_cy, "Internet")
 
     # ── Main server container (docker-compose) ──
@@ -237,20 +237,20 @@ def gen_deploy_topology():
     lines += _container_box(ms_x, ms_y, ms_w, ms_h, "主服务器（docker-compose）", stroke=GRAY)
 
     # Nginx
-    ngx_x, ngx_y, ngx_w, ngx_h = 160, 128, 260, 50
+    ngx_x, ngx_y, ngx_w, ngx_h = 160, 131, 300, 50
     lines += _node(ngx_x, ngx_y, ngx_w, ngx_h, "Nginx 反向代理网关",
                    "SSL 终结 / 静态资源 / 路由分发", stroke=AMBER)
 
     # 用户端
-    usr_x, usr_y, usr_w, usr_h = 60, 248, 145, 50
+    usr_x, usr_y, usr_w, usr_h = 60, 280, 145, 50
     lines += _node(usr_x, usr_y, usr_w, usr_h, "用户端", "Vue 3 静态资源", stroke=BLUE)
 
     # 管理端
-    adm_x, adm_y, adm_w, adm_h = 225, 248, 145, 50
+    adm_x, adm_y, adm_w, adm_h = 237.5, 280, 145, 50
     lines += _node(adm_x, adm_y, adm_w, adm_h, "管理端", "Vue 3 静态资源", stroke=GRAY)
 
     # 业务层
-    biz_x, biz_y, biz_w, biz_h = 395, 248, 165, 50
+    biz_x, biz_y, biz_w, biz_h = 395, 280, 165, 50
     lines += _node(biz_x, biz_y, biz_w, biz_h, "业务层", "Spring Boot :8080", stroke=PURPLE)
 
     # MySQL
@@ -258,11 +258,11 @@ def gen_deploy_topology():
     lines += _cylinder(db_x, db_y, db_w, db_h, "MySQL", stroke=GREEN)
 
     # ── GPU server container ──
-    gpu_x, gpu_y, gpu_w, gpu_h = 630, 160, 300, 260
-    lines += _container_box(gpu_x, gpu_y, gpu_w, gpu_h, "GPU 服务器（趋动云）", stroke=ORANGE)
+    gpu_x, gpu_y, gpu_w, gpu_h = 630, 175, 300, 260
+    lines += _container_box(gpu_x, gpu_y, gpu_w, gpu_h, "GPU 服务器（AutoDL）", stroke=ORANGE, label_color=ORANGE)
 
     # 模型服务层
-    mdl_x, mdl_y, mdl_w, mdl_h = 670, 248, 220, 50
+    mdl_x, mdl_y, mdl_w, mdl_h = 670, 280, 220, 50
     lines += _node(mdl_x, mdl_y, mdl_w, mdl_h, "模型服务层",
                    "Flask + PyTorch :5000", stroke=ORANGE)
 
@@ -275,15 +275,13 @@ def gen_deploy_topology():
     ngx_bot_left = (ngx_x + 40, ngx_y + ngx_h)      # (200, 178)
     usr_top_mid = (usr_x + usr_w / 2, usr_y)          # (132.5, 248)
     lines += _polyline_arrow(
-        [ngx_bot_left, (ngx_bot_left[0], 213), (usr_top_mid[0], 213), usr_top_mid],
+        [ngx_bot_left, (ngx_bot_left[0], 210), (usr_top_mid[0], 210), usr_top_mid],
         color_key="blue", label="静态资源",
     )
 
-    # Nginx -> 管理端 (nearly straight down)
-    ngx_bot_mid = (adm_x + adm_w / 2, ngx_y + ngx_h)  # (297.5, 178)
-    adm_top_mid = (adm_x + adm_w / 2, adm_y)           # (297.5, 248)
+    # Nginx -> 管理端 (L-shape through horizontal line)
     lines += _polyline_arrow(
-        [ngx_bot_mid, adm_top_mid],
+        [(ngx_x + ngx_w / 2, ngx_y + ngx_h), (ngx_x + ngx_w / 2, adm_y)],
         color_key="gray", label="静态资源",
     )
 
@@ -291,7 +289,7 @@ def gen_deploy_topology():
     ngx_bot_right = (ngx_x + ngx_w - 40, ngx_y + ngx_h)  # (380, 178)
     biz_top_mid = (biz_x + biz_w / 2, biz_y)               # (477.5, 248)
     lines += _polyline_arrow(
-        [ngx_bot_right, (ngx_bot_right[0], 213), (biz_top_mid[0], 213), biz_top_mid],
+        [ngx_bot_right, (ngx_bot_right[0], 210), (biz_top_mid[0], 210), biz_top_mid],
         color_key="purple", label="REST API",
     )
 
@@ -304,23 +302,23 @@ def gen_deploy_topology():
     )
 
     # 业务层 -> 模型服务层 (straight line, same Y center)
-    biz_right_mid = (biz_x + biz_w, biz_y + biz_h / 2)  # (560, 273)
-    mdl_left_mid = (mdl_x, mdl_y + mdl_h / 2)            # (670, 273)
+    biz_right_mid = (biz_x + biz_w, mdl_y + mdl_h / 2)   # (560, 288)
+    mdl_left_mid = (mdl_x, mdl_y + mdl_h / 2)            # (670, 288)
     lines += _polyline_arrow(
         [biz_right_mid, mdl_left_mid],
         color_key="orange", label="HTTP",
     )
 
     # ── Legend (bottom-right) ──
-    legend_x = 700
-    legend_y = 340
-    lines += _legend(legend_x, legend_y, [
-        ("blue", "前端静态资源"),
-        ("gray", "管理端静态资源"),
-        ("purple", "REST API 请求"),
-        ("green", "JPA 数据访问"),
-        ("orange", "HTTP 模型调用"),
-    ])
+    # legend_x = 700
+    # legend_y = 340
+    # lines += _legend(legend_x, legend_y, [
+    #     ("blue", "前端静态资源"),
+    #     ("gray", "管理端静态资源"),
+    #     ("purple", "REST API 请求"),
+    #     ("green", "JPA 数据访问"),
+    #     ("orange", "HTTP 模型调用"),
+    # ])
 
     lines += _svg_end()
 

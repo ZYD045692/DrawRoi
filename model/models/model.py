@@ -7,6 +7,8 @@ from .DTCDSCN import DTCDSCN
 from .FC_EF import FC_EF
 from .HAFF import HAFF
 from .simple_cnn import SimpleCNN, SimpleCDNet
+from .BGM_BIT import BGM_BIT
+from .BGM_BIT_gamma2 import BGM_BIT_gamma2
 
 
 # ──────────────────────────────────────────────
@@ -20,6 +22,8 @@ model_dict = {
     "HAFF":        HAFF,
     "SimpleCNN":   SimpleCNN,
     "SimpleCDNet": SimpleCDNet,
+    "BIT-BGM":    BGM_BIT,
+    "BGM_BIT_gamma2": BGM_BIT_gamma2,
 }
 
 # ──────────────────────────────────────────────
