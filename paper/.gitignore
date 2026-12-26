@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# --- 论文文档、文献 PDF、论文 Markdown 原稿（图片仍保留跟踪）---
+*.pdf
+*.doc
+*.docx
+doc/**/*.md
